@@ -7,6 +7,15 @@ namespace CatDogTD
 {
     public class WaveSpawner : MonoBehaviour
     {
+        private sealed class SpawnGroupState
+        {
+            public WaveSpawnGroup Group;
+            public PathManager.Lane Lane;
+            public int RemainingCount;
+            public float SpawnInterval;
+            public float NextSpawnTime;
+        }
+
         public static WaveSpawner Instance { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -103,7 +112,7 @@ namespace CatDogTD
             {
                 foreach (WaveSpawnGroup group in nextWave.groups)
                 {
-                    if (group == null || group.enemyData == null) continue;
+                    if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
                     PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
                     if (groupLane == lane) return true;
                 }
@@ -184,22 +193,18 @@ namespace CatDogTD
             waitingForWaveClear = true;
             CampaignLevelInfo levelInfo = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel);
 
-            List<WaveSpawnGroup> orderedGroups = GetGroupsWithPreferredLaneFirst(
-                wave, preferredLaneIndex, out WaveSpawnGroup fallbackLaneGroup);
+            List<WaveSpawnGroup> orderedGroups = GetGroupsWithPreferredLaneFirst(wave, preferredLaneIndex);
             PathManager.Lane preferredLane = PathManager.Instance != null && preferredLaneIndex >= 0
                 ? PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false)
                 : null;
 
+            var spawnGroups = new List<SpawnGroupState>();
+            float waveStartTime = Time.time;
             foreach (WaveSpawnGroup group in orderedGroups)
             {
                 if (group == null || group.enemyData == null) continue;
 
-                if (group.delayBeforeGroup > 0f)
-                {
-                    yield return new WaitForSeconds(group.delayBeforeGroup);
-                }
-
-                PathManager.Lane lane = group == fallbackLaneGroup && preferredLane != null
+                PathManager.Lane lane = !group.enemyData.isFlying && preferredLane != null
                     ? preferredLane
                     : (PathManager.Instance != null
                         ? PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying)
@@ -207,11 +212,62 @@ namespace CatDogTD
 
                 int scaledCount = Mathf.Max(1, Mathf.CeilToInt(group.count * levelInfo.enemyCountScale));
                 float scaledInterval = group.spawnInterval / Mathf.Max(1f, levelInfo.enemyCountScale);
-                for (int i = 0; i < scaledCount; i++)
+                spawnGroups.Add(new SpawnGroupState
                 {
-                    SpawnSingleEnemy(group.enemyData, lane, group.hpMultiplier);
-                    yield return new WaitForSeconds(Mathf.Max(0.1f, scaledInterval));
+                    Group = group,
+                    Lane = lane,
+                    RemainingCount = scaledCount,
+                    SpawnInterval = Mathf.Max(0.1f, scaledInterval),
+                    NextSpawnTime = waveStartTime + Mathf.Max(0f, group.delayBeforeGroup)
+                });
+            }
+
+            EnemyData lastSpawnedType = null;
+            float nextWaveSpawnTime = waveStartTime;
+            while (spawnGroups.Exists(state => state.RemainingCount > 0))
+            {
+                float currentTime = Time.time;
+                var readyGroups = new List<SpawnGroupState>();
+                float nextGroupSpawnTime = float.PositiveInfinity;
+                foreach (SpawnGroupState state in spawnGroups)
+                {
+                    if (state.RemainingCount <= 0) continue;
+                    if (state.NextSpawnTime <= currentTime)
+                        readyGroups.Add(state);
+                    else
+                        nextGroupSpawnTime = Mathf.Min(nextGroupSpawnTime, state.NextSpawnTime);
                 }
+
+                if (readyGroups.Count > 0 && currentTime >= nextWaveSpawnTime)
+                {
+                    SpawnGroupState selected;
+                    if (lastSpawnedType == null)
+                    {
+                        selected = readyGroups[0];
+                    }
+                    else
+                    {
+                        var differentTypes = readyGroups.FindAll(state => state.Group.enemyData != lastSpawnedType);
+                        List<SpawnGroupState> choices = differentTypes.Count > 0 ? differentTypes : readyGroups;
+                        selected = choices[UnityEngine.Random.Range(0, choices.Count)];
+                    }
+
+                    SpawnSingleEnemy(selected.Group.enemyData, selected.Lane, selected.Group.hpMultiplier);
+                    selected.RemainingCount--;
+                    selected.NextSpawnTime = currentTime + selected.SpawnInterval;
+                    lastSpawnedType = selected.Group.enemyData;
+                    nextWaveSpawnTime = currentTime + selected.SpawnInterval;
+                    yield return null;
+                    continue;
+                }
+
+                float resumeAt = Mathf.Max(nextWaveSpawnTime, nextGroupSpawnTime);
+                if (readyGroups.Count > 0)
+                    resumeAt = nextWaveSpawnTime;
+                if (float.IsPositiveInfinity(resumeAt))
+                    break;
+
+                yield return new WaitForSeconds(Mathf.Max(0.01f, resumeAt - currentTime));
             }
 
             if (CurrentWaveIndex == TotalWaves - 1)
@@ -233,11 +289,9 @@ namespace CatDogTD
             IsSpawning = false;
         }
 
-        private List<WaveSpawnGroup> GetGroupsWithPreferredLaneFirst(
-            WaveEntry wave, int preferredLaneIndex, out WaveSpawnGroup fallbackLaneGroup)
+        private List<WaveSpawnGroup> GetGroupsWithPreferredLaneFirst(WaveEntry wave, int preferredLaneIndex)
         {
             var ordered = new List<WaveSpawnGroup>();
-            fallbackLaneGroup = null;
             if (wave == null || wave.groups == null) return ordered;
             if (preferredLaneIndex < 0 || PathManager.Instance == null)
             {
@@ -246,26 +300,20 @@ namespace CatDogTD
             }
 
             PathManager.Lane preferredLane = PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false);
-            bool foundPreferredGroup = false;
             foreach (WaveSpawnGroup group in wave.groups)
             {
-                if (group == null || group.enemyData == null) continue;
+                if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
                 PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
                 if (groupLane == preferredLane)
-                {
                     ordered.Add(group);
-                    foundPreferredGroup = true;
-                }
             }
 
-            // Some waves do not include every lane. Still honor the tapped skull by sending
-            // the first ground group down that lane, while leaving the remaining wave routes intact.
-            if (!foundPreferredGroup)
+            // A tapped skull routes the mixed ground wave through that lane; flying groups keep their air lane.
+            if (ordered.Count == 0)
             {
                 foreach (WaveSpawnGroup group in wave.groups)
                 {
                     if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
-                    fallbackLaneGroup = group;
                     ordered.Add(group);
                     break;
                 }
@@ -273,9 +321,8 @@ namespace CatDogTD
 
             foreach (WaveSpawnGroup group in wave.groups)
             {
-                if (group == null || group.enemyData == null || group == fallbackLaneGroup) continue;
-                PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
-                if (groupLane != preferredLane) ordered.Add(group);
+                if (group != null && !ordered.Contains(group))
+                    ordered.Add(group);
             }
 
             return ordered;

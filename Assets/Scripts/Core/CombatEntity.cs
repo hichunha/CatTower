@@ -39,7 +39,7 @@ namespace CatDogTD
             MaxHP = Mathf.Max(1f, maxHp);
             CurrentHP = MaxHP;
             IsAlive = true;
-            if (hpBarRoot != null) hpBarRoot.SetActive(true);
+            if (hpBarRoot != null) hpBarRoot.SetActive(false);
             UpdateHealthBar();
         }
 
@@ -50,6 +50,7 @@ namespace CatDogTD
             float armor = ignoreArmor ? 0f : GetEffectiveArmor();
             float finalDamage = Mathf.Max(1f, rawDamage - armor);
             CurrentHP = Mathf.Max(0f, CurrentHP - finalDamage);
+            if (hpBarRoot != null) hpBarRoot.SetActive(true);
             UpdateHealthBar();
 
             if (playHitAnim)

@@ -25,8 +25,10 @@ namespace CatDogTD
         }
 
         private static readonly int AnimIsMoving = Animator.StringToHash("IsMoving");
+        private static readonly int AnimAttackState = Animator.StringToHash("Attack");
         private static readonly int AnimAttackTrigger = Animator.StringToHash("Attack");
         private static readonly int AnimAttackType = Animator.StringToHash("AttackType");
+        private static readonly int AnimThrustState = Animator.StringToHash("Thrust");
         private static readonly int AnimHitTrigger = Animator.StringToHash("Hit");
         private static readonly int AnimDieTrigger = Animator.StringToHash("Die");
 
@@ -67,6 +69,7 @@ namespace CatDogTD
         private float poisonTimer;
         private float slowMultiplier = 1f;
         private float slowTimer;
+        private float darkTimer;
         private float stunTimer;
         private float armorBreakPercent;
         private float armorBreakTimer;
@@ -92,6 +95,7 @@ namespace CatDogTD
 
         public virtual void Initialize(EnemyData data, PathManager.Lane lane, float hpMultiplier = 1f)
         {
+            darkTimer = 0f;
             Data = data;
             defaultFacingLeft = data.defaultFacingLeft;
             var campaignLevel = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel);
@@ -211,6 +215,9 @@ namespace CatDogTD
                 if (slowTimer <= 0f) slowMultiplier = 1f;
             }
 
+            if (darkTimer > 0f)
+                darkTimer -= Time.deltaTime;
+
             if (stunTimer > 0f)
             {
                 stunTimer -= Time.deltaTime;
@@ -230,7 +237,7 @@ namespace CatDogTD
             }
 
             // Periodic elemental particles (fire embers, ice glints, poison bubbles)
-            if (burnTimer > 0f || poisonTimer > 0f || slowTimer > 0f)
+            if (burnTimer > 0f || poisonTimer > 0f || slowTimer > 0f || darkTimer > 0f)
             {
                 vfxTickTimer -= Time.deltaTime;
                 if (vfxTickTimer <= 0f)
@@ -239,6 +246,7 @@ namespace CatDogTD
                     if (burnTimer > 0f) ElementVfx.SpawnStatusTick(transform.position, ElementType.Fire);
                     if (poisonTimer > 0f) ElementVfx.SpawnStatusTick(transform.position, ElementType.Earth);
                     if (slowTimer > 0f) ElementVfx.SpawnStatusTick(transform.position, ElementType.Ice);
+                    if (darkTimer > 0f) ElementVfx.SpawnStatusTick(transform.position, ElementType.Dark);
                 }
             }
 
@@ -246,6 +254,7 @@ namespace CatDogTD
             {
                 if (stunTimer > 0f) spriteRenderer.color = new Color(0.92f, 0.84f, 0.52f, 1f);
                 else if (poisonTimer > 0f) spriteRenderer.color = new Color(0.55f, 1f, 0.52f, 1f);
+                else if (darkTimer > 0f) spriteRenderer.color = new Color(0.76f, 0.55f, 0.94f, 1f);
                 else if (slowTimer > 0f) spriteRenderer.color = new Color(0.5f, 0.85f, 1f, 1f);
                 else if (burnTimer > 0f) spriteRenderer.color = new Color(1f, 0.55f, 0.35f, 1f);
                 else spriteRenderer.color = baseColor;
@@ -254,7 +263,6 @@ namespace CatDogTD
 
         private void UpdateBlockerCombat()
         {
-            SetMovingAnim(false);
             if (spriteRenderer != null && CurrentBlocker != null &&
                 Mathf.Abs(CurrentBlocker.transform.position.x - transform.position.x) > 0.02f)
             {
@@ -262,14 +270,40 @@ namespace CatDogTD
                 spriteRenderer.flipX = defaultFacingLeft ? blockerOnRight : !blockerOnRight;
             }
 
+            bool isRangedAttacker = Data.attackMotion != AttackMotionType.Slash;
+            if (isRangedAttacker)
+            {
+                if (Vector2.Distance(transform.position, CurrentBlocker.transform.position) > Data.attackRange)
+                {
+                    SetMovingAnim(false);
+                    return;
+                }
+            }
+            else
+            {
+                Vector3 attackPosition = CurrentBlocker.GetEnemyAttackPosition(this);
+                if (Vector2.Distance(transform.position, attackPosition) > 0.08f)
+                {
+                    SetMovingAnim(true);
+                    float speed = Data.moveSpeed * campaignSpeedScale * bossSpeedMultiplier * slowMultiplier * StageMovementSpeedScale;
+                    transform.position = Vector3.MoveTowards(transform.position, attackPosition, speed * Time.deltaTime);
+                    return;
+                }
+            }
+
+            SetMovingAnim(false);
             attackCooldown -= Time.deltaTime;
             if (attackCooldown <= 0f)
             {
                 PlayAttackSound();
                 if (animator != null && animator.runtimeAnimatorController != null)
+                    PlayAttackAnimation();
+
+                if (Data.showProjectileWhenAttackingBlocker && Data.enemyProjectilePrefab != null)
                 {
-                    animator.SetInteger(AnimAttackType, (int)Data.attackMotion);
-                    animator.SetTrigger(AnimAttackTrigger);
+                    Projectile projectile = Instantiate(
+                        Data.enemyProjectilePrefab, attackOrigin.position, Quaternion.identity);
+                    projectile.InitVisualOnly(CurrentBlocker.transform.position, Data.attackMotion);
                 }
 
                 float defenderDamage = Mathf.Max(8f, ScaledBaseDamage * 12f);
@@ -370,8 +404,7 @@ namespace CatDogTD
             PlayAttackSound();
             if (animator != null && animator.runtimeAnimatorController != null)
             {
-                animator.SetInteger(AnimAttackType, (int)Data.attackMotion);
-                animator.SetTrigger(AnimAttackTrigger);
+                PlayAttackAnimation();
 
                 waitingForAttackEvent = true;
                 CancelInvoke(nameof(FallbackDealBaseDamage));
@@ -381,6 +414,45 @@ namespace CatDogTD
             {
                 ExecuteBaseAttack();
             }
+        }
+
+        private void PlayAttackAnimation()
+        {
+            if (IsAttackAnimationActive())
+                return;
+
+            bool useThrust = Data.randomizeMeleeAttackAnimation &&
+                Random.value < 0.5f &&
+                animator.HasState(0, AnimThrustState);
+
+            animator.SetInteger(AnimAttackType, (int)Data.attackMotion);
+            int attackState = useThrust ? AnimThrustState : AnimAttackState;
+            if (animator.HasState(0, attackState))
+            {
+                animator.Play(attackState, 0, 0f);
+                return;
+            }
+
+            animator.SetTrigger(AnimAttackTrigger);
+        }
+
+        private bool IsAttackAnimationActive()
+        {
+            if (animator == null || animator.runtimeAnimatorController == null)
+                return false;
+
+            AnimatorStateInfo currentState = animator.GetCurrentAnimatorStateInfo(0);
+            if (IsAttackState(currentState))
+                return true;
+
+            return animator.IsInTransition(0) &&
+                IsAttackState(animator.GetNextAnimatorStateInfo(0));
+        }
+
+        private static bool IsAttackState(AnimatorStateInfo state)
+        {
+            return state.shortNameHash == AnimAttackState ||
+                state.shortNameHash == AnimThrustState;
         }
 
         public void OnEnemyAttackAnimationRelease()
@@ -442,7 +514,12 @@ namespace CatDogTD
             // Boss impact sheets contain a standalone flash effect, not character frames.
             // Playing that clip on the boss SpriteRenderer replaces the boss sprite with a burst,
             // making it look like the boss repeatedly vanishes and flashes when attacked.
-            if ((Data == null || !Data.isBoss) && playHitAnim && animator != null && animator.runtimeAnimatorController != null && Time.time - lastHitAnimTime >= HitAnimThrottle)
+            if ((Data == null || !Data.isBoss) &&
+                playHitAnim &&
+                animator != null &&
+                animator.runtimeAnimatorController != null &&
+                !IsAttackAnimationActive() &&
+                Time.time - lastHitAnimTime >= HitAnimThrottle)
             {
                 lastHitAnimTime = Time.time;
                 animator.SetTrigger(AnimHitTrigger);
@@ -477,6 +554,17 @@ namespace CatDogTD
             {
                 stunTimer = Mathf.Max(stunTimer, duration);
             }
+        }
+
+        public void ApplyDarkMark(float power, float duration)
+        {
+            float clampedPower = Mathf.Clamp01(power);
+            armorBreakPercent = Mathf.Max(armorBreakPercent, clampedPower);
+            armorBreakTimer = Mathf.Max(armorBreakTimer, duration * 2f);
+            darkTimer = Mathf.Max(darkTimer, Mathf.Max(0.35f, duration * 2f));
+
+            if (Random.value <= clampedPower)
+                stunTimer = Mathf.Max(stunTimer, duration);
         }
 
         protected override void Die()

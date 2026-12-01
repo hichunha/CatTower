@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_DogRiderMouse
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "Chu\u1ED9t C\u01B0\u1EE1i Ch\xF3"
+  isFlying: 0
+  maxHP: 125
+  moveSpeed: 2
+  armor: 1
+  goldReward: 20
+  despawnOnReachBase: 1
+  damageToBase: 2
+  attackMotion: 1
+  attackRange: 0.55
+  attackInterval: 1.25
+  enemyProjectilePrefab: {fileID: 0}
+  showProjectileWhenAttackingBlocker: 0
+  randomizeMeleeAttackAnimation: 0
+  defaultSprite: {fileID: -5119324570904090924, guid: ab5da9a2ce8fcc64f94b9270c8a34e28, type: 3}
+  animatorController: {fileID: 22100000, guid: 66bc181b094a5b04b81505b09f90a3b9, type: 2}
+  visualScale: 0.3
+  isBoss: 0
+  bossOrder: 0
+  bossSkill: 0
+  bossSkillInterval: 8
+  defaultFacingLeft: 0

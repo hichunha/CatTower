@@ -23,13 +23,15 @@ namespace CatDogTD
         public int goldReward = 15;
 
         [Header("Base Siege / Attack Behaviour")]
-        [Tooltip("False = stops at attackRange from Base and loops Shoot/Slash/Throw animations; True = deals damage once and despawns.")]
+        [Tooltip("False = stops at attackRange from Base and loops its attack animation; True = deals damage once and despawns. Also sets range for attacking KnightDefenders.")]
         public bool despawnOnReachBase = false;
         public int damageToBase = 1;
         public AttackMotionType attackMotion = AttackMotionType.Slash;
         public float attackRange = 0.8f;
         public float attackInterval = 1.4f;
         public Projectile enemyProjectilePrefab;
+        public bool showProjectileWhenAttackingBlocker;
+        public bool randomizeMeleeAttackAnimation;
 
         [Header("Visuals & SVG Animation")]
         public Sprite defaultSprite;
@@ -40,7 +42,7 @@ namespace CatDogTD
         public int bossOrder;
         public BossSkillType bossSkill;
         public float bossSkillInterval = 8f;
-        [Tooltip("True nếu sprite gốc vẽ quay mặt sang TRÁI (mặc định cho chuột). False nếu vẽ quay mặt sang PHẢI.")]
+        [Tooltip("True nếu sprite gốc vẽ quay mặt sang TRÁI; false nếu vẽ quay mặt sang PHẢI.")]
         public bool defaultFacingLeft = true;
     }
 }

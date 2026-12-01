@@ -21,7 +21,7 @@ namespace CatDogTD
         public AttackMotionType attackMotion = AttackMotionType.Shoot;
 
         [Header("Elemental Effect (Level 3)")]
-        [Tooltip("Fire: Burn DPS | Ice: Slow % (0.4 = 40%) | Earth: Stun chance & Armor shred %")]
+        [Tooltip("Fire: Burn DPS | Ice: Slow % (0.4 = 40%) | Earth: Poison/stun | Dark: Armor shred & stun chance")]
         public float elementPower = 0f;
         public float elementDuration = 2.5f;
 
@@ -54,7 +54,7 @@ namespace CatDogTD
         public TowerTierStats level1 = new TowerTierStats { tierName = "Cấp 1", cost = 80, sellRefund = 50 };
         public TowerTierStats level2 = new TowerTierStats { tierName = "Cấp 2", cost = 110, sellRefund = 120 };
 
-        [Header("Tier 3 Elemental Branches (Fire, Ice, Earth)")]
+        [Header("Tier 3 Elemental Branches (Fire, Ice, Earth or Dark)")]
         public List<TowerTierStats> level3Branches = new List<TowerTierStats>
         {
             new TowerTierStats { tierName = "Lửa", element = ElementType.Fire, cost = 160, sellRefund = 220, elementPower = 12f, elementDuration = 3f, aoeRadius = 1.1f },

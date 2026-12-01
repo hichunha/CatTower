@@ -104,7 +104,7 @@ namespace CatDogTD
                 upgradeIceButton.onClick.AddListener(() => OnUpgradeLv3Clicked(ElementType.Ice));
 
             if (upgradeEarthButton != null)
-                upgradeEarthButton.onClick.AddListener(() => OnUpgradeLv3Clicked(ElementType.Earth));
+                upgradeEarthButton.onClick.AddListener(() => OnUpgradeLv3Clicked(GetThirdBranchElement()));
 
             if (sellButton != null)
                 sellButton.onClick.AddListener(OnSellClicked);
@@ -364,12 +364,14 @@ namespace CatDogTD
 
             if (canLv3)
             {
+                ElementType thirdBranchElement = GetThirdBranchElement();
+                string thirdBranchLabel = thirdBranchElement == ElementType.Dark ? "Bóng tối" : "Đất";
                 SetupBranchButton(ElementType.Fire, upgradeFireButton, fireCostText, "Lửa");
                 SetupBranchButton(ElementType.Ice, upgradeIceButton, iceCostText, "Băng");
-                SetupBranchButton(ElementType.Earth, upgradeEarthButton, earthCostText, "Đất");
+                SetupBranchButton(thirdBranchElement, upgradeEarthButton, earthCostText, thirdBranchLabel);
                 ConfigureAnimatedPreview(upgradeFireButton, selectedTower.Data.GetLevel3Branch(ElementType.Fire));
                 ConfigureAnimatedPreview(upgradeIceButton, selectedTower.Data.GetLevel3Branch(ElementType.Ice));
-                ConfigureAnimatedPreview(upgradeEarthButton, selectedTower.Data.GetLevel3Branch(ElementType.Earth));
+                ConfigureAnimatedPreview(upgradeEarthButton, selectedTower.Data.GetLevel3Branch(thirdBranchElement));
             }
 
             if (canLv4)
@@ -481,6 +483,15 @@ namespace CatDogTD
             {
                 RefreshUpgradePanel();
             }
+        }
+
+        private ElementType GetThirdBranchElement()
+        {
+            return selectedTower != null &&
+                selectedTower.Data != null &&
+                selectedTower.Data.category == TowerCategory.DogArcher
+                ? ElementType.Dark
+                : ElementType.Earth;
         }
 
         private void OnUpgradeLv3Clicked(ElementType element)

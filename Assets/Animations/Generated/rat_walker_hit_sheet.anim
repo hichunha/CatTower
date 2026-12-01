@@ -21,21 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 1782236160299376894, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.071428575
-      value: {fileID: -6606369766362662261, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.14285715
-      value: {fileID: 5660223123740215690, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.21428573
-      value: {fileID: -1108795078061669335, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.2857143
-      value: {fileID: 2502459860326030664, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.35714287
-      value: {fileID: 2763327647433876019, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.42857146
-      value: {fileID: -2632141115758729078, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - time: 0.5
-      value: {fileID: -3728767351084830301, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
+      value: {fileID: -159075349636435223, guid: f3f4aabed72b2a44faa1aa46bb744865, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -59,20 +45,13 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: 1782236160299376894, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: -6606369766362662261, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: 5660223123740215690, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: -1108795078061669335, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: 2502459860326030664, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: 2763327647433876019, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: -2632141115758729078, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
-    - {fileID: -3728767351084830301, guid: 1f4396316c2778f4b9d6a5497f0d121f, type: 3}
+    - {fileID: -159075349636435223, guid: f3f4aabed72b2a44faa1aa46bb744865, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.5714286
+    m_StopTime: 0.071428575
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

@@ -86,37 +86,6 @@ namespace CatDogTD
                 lane?.RefreshCache();
         }
 
-        public void ApplyCampaignPathVariation(int levelNumber, Vector2 minBounds, Vector2 maxBounds)
-        {
-            for (int laneIndex = 0; laneIndex < lanes.Count; laneIndex++)
-            {
-                Lane lane = lanes[laneIndex];
-                Transform root = lane != null ? lane.waypointsRoot : null;
-                if (root == null || root.childCount < 3) continue;
-
-                // Keep the painted entrance and castle endpoints fixed, while reshaping
-                // the bends between them so each stage has a recognizably different route.
-                for (int i = 1; i < root.childCount - 1; i++)
-                {
-                    Transform point = root.GetChild(i);
-                    Vector3 tangent = root.GetChild(i + 1).position - root.GetChild(i - 1).position;
-                    tangent.z = 0f;
-                    if (tangent.sqrMagnitude < 0.0001f) continue;
-                    tangent.Normalize();
-                    Vector3 normal = new Vector3(-tangent.y, tangent.x, 0f);
-                    float phase = levelNumber * 1.37f + laneIndex * 2.11f + i * 1.83f;
-                    float bend = Mathf.Sin(phase) * 0.72f + Mathf.Cos(phase * 0.67f) * 0.24f;
-
-                    Vector3 varied = point.position + normal * bend;
-                    varied.x = Mathf.Clamp(varied.x, minBounds.x + 0.45f, maxBounds.x - 0.45f);
-                    varied.y = Mathf.Clamp(varied.y, minBounds.y + 0.45f, maxBounds.y - 0.45f);
-                    point.position = varied;
-                }
-            }
-
-            RefreshLaneCaches();
-        }
-
         public Lane GetLane(int index, bool preferFlying = false)
         {
             if (lanes.Count == 0) return null;

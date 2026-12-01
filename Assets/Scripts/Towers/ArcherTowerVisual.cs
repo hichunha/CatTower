@@ -13,16 +13,31 @@ namespace CatDogTD
         private const float Level2TowerWidthRatio = 1.5f;
         private const float Level3FireTowerWidthRatio = 1.5f;
         private const float Level3IceTowerWidthRatio = 1.5f;
+        private const float Level3DarkTowerWidthRatio = 2.0f;
         private const float Level1PlatformHeightRatio = 0.8f;
         private const float Level2PlatformHeightRatio = 0.68f;
         private const float Level3FirePlatformHeightRatio = 0.68f;
         private const float Level3IcePlatformHeightRatio = 0.68f;
+        private const float Level3DarkPlatformHeightRatio = 0.68f;
         // Level 1-2 cat frames are 200x160 px; level 3 has its own art scale.
         private const float CatScale = 0.38f;
         private const float Level3FireCatScale = 0.3f;
+        private const float Level3IceCatScale = 0.3f;
+        private const float Level3DarkCatScale = 0.27f;
         private const float Level3FireMuzzleScale = 0.5f;
+        private const float Level3IceMuzzleScale = 0.5f;
+        private const float Level3DarkMuzzleScale = 0.5f;
+        private const int Level3FireTowerFrameCount = 40;
+        private const float Level3FireTowerFps = 20f;
+        private const int Level3FireArrowFrameCount = 3;
+        private const int Level3FireImpactFrameCount = 3;
         private const int Level3IceTowerFrameCount = 40;
         private const float Level3IceTowerFps = 20f;
+        private const int Level3IceArrowFrameCount = 3;
+        private const int Level3IceImpactFrameCount = 3;
+        private const int Level3DarkArrowFrameCount = 4;
+        private const int Level3DarkTowerFrameCount = 24;
+        private const float Level3DarkTowerFps = 8f;
         private const float IdleFps = 6f;
         private const float AimFps = 8f;           // ready_01..ready_03 aim-in
         private const float AttackFps = 12f;       // draw -> aim -> shoot -> recover
@@ -33,7 +48,27 @@ namespace CatDogTD
 
         private static Sprite glowSprite;
         private static Sprite fireWispSprite;
+        private static Sprite[] fireTowerFrames;
+        private static Sprite[] fireArrowFrames;
+        private static Sprite[] fireArrowTrailFrames;
+        private static Sprite[] fireImpactFrames;
         private static Sprite[] iceTowerFrames;
+        private static Sprite[] iceArrowFrames;
+        private static Sprite[] iceArrowTrailFrames;
+        private static Sprite[] iceImpactFrames;
+        private static Sprite[] darkTowerFrames;
+        private static Sprite[] darkArrowFrames;
+        private static Sprite[] darkArrowTrailFrames;
+        private static Sprite fireArrowSprite;
+        private static Sprite fireMuzzleSprite;
+        private static Sprite fireSmallImpactSprite;
+        private static Sprite fireLargeImpactSprite;
+        private static Sprite iceArrowSprite;
+        private static Sprite iceMuzzleSprite;
+        private static Sprite iceSmallImpactSprite;
+        private static Sprite iceLargeImpactSprite;
+        private static Sprite darkArrowSprite;
+        private static Sprite darkMuzzleSprite;
 
         private Sprite[] idleFrames;   // idle_a_01..06
         private Sprite[] aimFrames;    // ready_01..03  : aiming at the target
@@ -89,6 +124,35 @@ namespace CatDogTD
         public float FirePointX => visualBaseOffset.x + (lastFaceDir < 0 ? -0.22f : 0.22f);
         public float FirePointHeight => visualBaseOffset.y + platformHeight + 0.26f;
         public static Sprite SharedGroundShadowSprite => GlowSprite();
+        public static Sprite LavaArrowSprite => LoadLevel3EffectSprite(
+            ref fireArrowSprite, "Lv3Fire", "fx/mui_ten_lua", 300f);
+        public static Sprite LavaMuzzleSprite => LoadLevel3EffectSprite(
+            ref fireMuzzleSprite, "Lv3Fire", "fx/tia_lua_dau_cung", 100f);
+        public static Sprite LavaSmallImpactSprite => LoadLevel3EffectSprite(
+            ref fireSmallImpactSprite, "Lv3Fire", "fx/no_trung_nho", 100f);
+        public static Sprite LavaLargeImpactSprite => LoadLevel3EffectSprite(
+            ref fireLargeImpactSprite, "Lv3Fire", "fx/no_trung_lon", 100f);
+        public static Sprite[] LavaArrowFrames => LoadLavaArrowFrames();
+        public static Sprite[] LavaImpactFrames => LoadLevel3EffectFrames(
+            ref fireImpactFrames, "Lv3Fire", "fx", "ten_ban_",
+            Level3FireArrowFrameCount + 1, Level3FireImpactFrameCount);
+        public static Sprite IceArrowSprite => LoadIceEffectSprite(
+            ref iceArrowSprite, "fx_bang/mui_ten_lua", 300f);
+        public static Sprite IceMuzzleSprite => LoadIceEffectSprite(
+            ref iceMuzzleSprite, "fx_bang/tia_lua_dau_cung", 100f);
+        public static Sprite IceSmallImpactSprite => LoadIceEffectSprite(
+            ref iceSmallImpactSprite, "fx_bang/no_trung_nho", 100f);
+        public static Sprite IceLargeImpactSprite => LoadIceEffectSprite(
+            ref iceLargeImpactSprite, "fx_bang/no_trung_lon", 100f);
+        public static Sprite[] IceArrowFrames => LoadIceArrowFrames();
+        public static Sprite[] IceImpactFrames => LoadLevel3EffectFrames(
+            ref iceImpactFrames, "Lv3Ice", "fx_bang", "ten_ban_",
+            Level3IceArrowFrameCount + 1, Level3IceImpactFrameCount);
+        public static Sprite DarkArrowSprite => LoadLevel3EffectSprite(
+            ref darkArrowSprite, "Lv3Shadow", "fx/mui_ten_bong", 300f);
+        public static Sprite DarkMuzzleSprite => LoadLevel3EffectSprite(
+            ref darkMuzzleSprite, "Lv3Shadow", "fx/tia_bong_dau_cung", 100f);
+        public static Sprite[] DarkArrowFrames => LoadDarkArrowFrames();
 
         public void Build(float footprintDiameter, float towerScale, Vector2 baseOffset)
         {
@@ -145,7 +209,8 @@ namespace CatDogTD
             element = stats.element;
 
             int requestedVisualLevel = currentLevel >= 3 &&
-                (stats.element == ElementType.Fire || stats.element == ElementType.Ice)
+                (stats.element == ElementType.Fire || stats.element == ElementType.Ice ||
+                 stats.element == ElementType.Dark)
                 ? 3
                 : Mathf.Clamp(currentLevel, 1, 2);
             if (requestedVisualLevel != visualLevel && towerRenderer != null)
@@ -282,7 +347,7 @@ namespace CatDogTD
             if (archerRenderer == null) return;
             UpdateFireWisps();
             if (isBuilding) return;
-            UpdateIceTowerAnimation();
+            UpdateLevel3TowerAnimation();
             float dt = Time.deltaTime;
             stateTime += dt;
 
@@ -367,14 +432,34 @@ namespace CatDogTD
             return frames[Mathf.Clamp(index, 0, frames.Length - 1)];
         }
 
-        private void UpdateIceTowerAnimation()
+        private void UpdateLevel3TowerAnimation()
         {
-            if (visualLevel != 3 || element != ElementType.Ice || towerRenderer == null ||
-                iceTowerFrames == null || iceTowerFrames.Length == 0)
-                return;
+            if (visualLevel != 3 || towerRenderer == null) return;
 
-            int frame = Mathf.FloorToInt(Time.time * Level3IceTowerFps) % iceTowerFrames.Length;
-            Sprite currentFrame = Frame(iceTowerFrames, frame);
+            if (element == ElementType.Dark)
+            {
+                UpdateDarkTowerAnimation();
+                return;
+            }
+
+            Sprite[] frames = element == ElementType.Ice
+                ? iceTowerFrames
+                : element == ElementType.Fire ? fireTowerFrames : null;
+            if (frames == null || frames.Length == 0) return;
+
+            float fps = element == ElementType.Ice ? Level3IceTowerFps : Level3FireTowerFps;
+            int frame = Mathf.FloorToInt(Time.time * fps) % frames.Length;
+            Sprite currentFrame = Frame(frames, frame);
+            if (currentFrame != null && towerRenderer.sprite != currentFrame)
+                towerRenderer.sprite = currentFrame;
+        }
+
+        private void UpdateDarkTowerAnimation()
+        {
+            if (darkTowerFrames == null || darkTowerFrames.Length == 0) return;
+
+            int frame = Mathf.FloorToInt(Time.time * Level3DarkTowerFps) % darkTowerFrames.Length;
+            Sprite currentFrame = Frame(darkTowerFrames, frame);
             if (currentFrame != null && towerRenderer.sprite != currentFrame)
                 towerRenderer.sprite = currentFrame;
         }
@@ -386,17 +471,74 @@ namespace CatDogTD
                 if (element == ElementType.Ice)
                 {
                     const string iceRoot = "CatArcher/Lv3Ice";
-                    iceTowerFrames = LoadTowerFrames($"{iceRoot}/thap/frames/f_", Level3IceTowerFrameCount);
+                    iceTowerFrames = LoadTowerFrames(
+                        ref iceTowerFrames,
+                        $"{iceRoot}/thap/thap_bang_anim_sheet_8x5",
+                        Level3IceTowerFrameCount,
+                        "Ice",
+                        $"{iceRoot}/thap/thap_bang");
                     towerSprite = Frame(iceTowerFrames, 0);
-                    muzzleSprite = LoadSingle("CatArcher/Lv1/muzzle_burst");
+                    muzzleSprite = IceMuzzleSprite;
                     baseDetailSprite = null;
-                    LoadArcherFrames("CatArcher/Lv2");
+                    idleFrames = Load($"{iceRoot}/meo_bang/meo_1_dung_yen_", 6);
+                    aimFrames = Load($"{iceRoot}/meo_bang/meo_3_ngam_", 4);
+
+                    Sprite[] iceDrawFrames = Load($"{iceRoot}/meo_bang/meo_2_rut_ten_", 4);
+                    Sprite[] iceAttackAimFrames = Load($"{iceRoot}/meo_bang/meo_3_ngam_", 4);
+                    Sprite[] iceShootFrames = Load($"{iceRoot}/meo_bang/meo_4_ban_", 4);
+                    attackFrames = new Sprite[
+                        iceDrawFrames.Length + iceAttackAimFrames.Length + iceShootFrames.Length + 2];
+                    int iceAttackFrameIndex = 0;
+                    for (int i = 0; i < iceDrawFrames.Length; i++)
+                        attackFrames[iceAttackFrameIndex++] = iceDrawFrames[i];
+                    for (int i = 0; i < iceAttackAimFrames.Length; i++)
+                        attackFrames[iceAttackFrameIndex++] = iceAttackAimFrames[i];
+                    for (int i = 0; i < iceShootFrames.Length; i++)
+                        attackFrames[iceAttackFrameIndex++] = iceShootFrames[i];
+                    attackFrames[iceAttackFrameIndex++] = Frame(idleFrames, idleFrames.Length - 1);
+                    attackFrames[iceAttackFrameIndex] = Frame(idleFrames, 0);
+                    catFallback = FirstAvailable(idleFrames);
+                    return;
+                }
+
+                if (element == ElementType.Dark)
+                {
+                    const string darkRoot = "CatArcher/Lv3Shadow";
+                    towerSprite = LoadTowerSprite($"{darkRoot}/thap/thap_bong_toi");
+                    darkTowerFrames = LoadDarkTowerFrames($"{darkRoot}/thap/thap_bong_toi_anim_sheet");
+                    towerSprite = Frame(darkTowerFrames, 0) ?? towerSprite;
+                    muzzleSprite = DarkMuzzleSprite;
+                    baseDetailSprite = null;
+                    idleFrames = Load($"{darkRoot}/meo/meo_1_dung_yen_", 6);
+                    aimFrames = Load($"{darkRoot}/meo/meo_3_ngam_", 4);
+
+                    Sprite[] darkDrawFrames = Load($"{darkRoot}/meo/meo_2_rut_ten_", 4);
+                    Sprite[] darkAttackAimFrames = Load($"{darkRoot}/meo/meo_3_ngam_", 4);
+                    Sprite[] darkShootFrames = Load($"{darkRoot}/meo/meo_4_ban_", 4);
+                    attackFrames = new Sprite[
+                        darkDrawFrames.Length + darkAttackAimFrames.Length + darkShootFrames.Length + 2];
+                    int darkAttackFrameIndex = 0;
+                    for (int i = 0; i < darkDrawFrames.Length; i++)
+                        attackFrames[darkAttackFrameIndex++] = darkDrawFrames[i];
+                    for (int i = 0; i < darkAttackAimFrames.Length; i++)
+                        attackFrames[darkAttackFrameIndex++] = darkAttackAimFrames[i];
+                    for (int i = 0; i < darkShootFrames.Length; i++)
+                        attackFrames[darkAttackFrameIndex++] = darkShootFrames[i];
+                    attackFrames[darkAttackFrameIndex++] = Frame(idleFrames, idleFrames.Length - 1);
+                    attackFrames[darkAttackFrameIndex] = Frame(idleFrames, 0);
+                    catFallback = FirstAvailable(idleFrames);
                     return;
                 }
 
                 const string fireRoot = "CatArcher/Lv3Fire";
-                towerSprite = LoadTowerSprite($"{fireRoot}/thap/thap_nham_thach");
-                muzzleSprite = LoadSingle($"{fireRoot}/fx/tia_lua_dau_cung");
+                fireTowerFrames = LoadTowerFrames(
+                    ref fireTowerFrames,
+                    $"{fireRoot}/thap/thap_nham_thach_anim_sheet_8x5",
+                    Level3FireTowerFrameCount,
+                    "Lava",
+                    $"{fireRoot}/thap/thap_nham_thach");
+                towerSprite = Frame(fireTowerFrames, 0);
+                muzzleSprite = LavaMuzzleSprite;
                 if (muzzleSprite == null)
                     muzzleSprite = LoadSingle("CatArcher/Lv1/muzzle_burst");
                 baseDetailSprite = null;
@@ -439,45 +581,201 @@ namespace CatDogTD
             catFallback = FirstAvailable(idleFrames);
         }
 
-        private void LoadArcherFrames(string resourceRoot)
+        private static Sprite[] LoadTowerFrames(
+            ref Sprite[] cache, string resourcePath, int count, string towerName, string fallbackPath)
         {
-            idleFrames = Load($"{resourceRoot}/idle_a_", 6);
-            aimFrames = Load($"{resourceRoot}/ready_", 3);
-            attackFrames = new[]
-            {
-                LoadSingle($"{resourceRoot}/draw"),
-                LoadSingle($"{resourceRoot}/aim"),
-                LoadSingle($"{resourceRoot}/shoot"),
-                LoadSingle($"{resourceRoot}/recover"),
-            };
-            catFallback = FirstAvailable(idleFrames);
-        }
+            if (cache != null && cache.Length == count && cache[0] != null)
+                return cache;
 
-        private static Sprite[] LoadTowerFrames(string prefix, int count)
-        {
-            if (iceTowerFrames != null && iceTowerFrames.Length == count && iceTowerFrames[0] != null)
-                return iceTowerFrames;
+            Texture2D sheet = Resources.Load<Texture2D>(resourcePath);
+            if (sheet == null)
+            {
+                Debug.LogError($"Missing {towerName.ToLowerInvariant()} archer tower animation sheet at Resources/{resourcePath}.png.");
+                Sprite fallback = LoadTowerSprite(fallbackPath);
+                return fallback != null ? new[] { fallback } : null;
+            }
+
+            const int columns = 8;
+            const int rows = 5;
+            if (sheet.width < columns || sheet.height < rows || columns * rows != count)
+            {
+                Debug.LogError($"{towerName} archer tower sheet dimensions {sheet.width}x{sheet.height} are too small for an 8x5 layout.");
+                return null;
+            }
 
             var frames = new Sprite[count];
             for (int i = 0; i < count; i++)
             {
-                string path = $"{prefix}{i:D2}";
+                int column = i % columns;
+                int rowFromTop = i / columns;
+                int xMin = Mathf.RoundToInt(column * sheet.width / (float)columns);
+                int xMax = Mathf.RoundToInt((column + 1) * sheet.width / (float)columns);
+                int yMin = Mathf.RoundToInt((rows - rowFromTop - 1) * sheet.height / (float)rows);
+                int yMax = Mathf.RoundToInt((rows - rowFromTop) * sheet.height / (float)rows);
+                frames[i] = Sprite.Create(
+                    sheet,
+                    new Rect(xMin, yMin, xMax - xMin, yMax - yMin),
+                    new Vector2(0.5f, 0f),
+                    100f);
+                frames[i].name = $"Archer{towerName}Tower_{i:D2}";
+            }
+
+            cache = frames;
+            return cache;
+        }
+
+        private static Sprite[] LoadDarkTowerFrames(string resourcePath)
+        {
+            if (darkTowerFrames != null && darkTowerFrames.Length == Level3DarkTowerFrameCount &&
+                darkTowerFrames[0] != null)
+                return darkTowerFrames;
+
+            Texture2D sheet = Resources.Load<Texture2D>(resourcePath);
+            if (sheet == null)
+            {
+                Debug.LogError($"Missing Shadow archer tower animation sheet at Resources/{resourcePath}.png.");
+                return null;
+            }
+
+            const int columns = 6;
+            const int rows = 4;
+            if (sheet.width % columns != 0 || sheet.height % rows != 0)
+            {
+                Debug.LogError(
+                    $"Shadow archer tower sheet dimensions {sheet.width}x{sheet.height} do not fit a 6x4 layout.");
+                return null;
+            }
+
+            int frameWidth = sheet.width / columns;
+            int frameHeight = sheet.height / rows;
+            var frames = new Sprite[Level3DarkTowerFrameCount];
+            for (int i = 0; i < frames.Length; i++)
+            {
+                int column = i % columns;
+                int rowFromTop = i / columns;
+                int xMin = column * frameWidth;
+                int yMin = (rows - rowFromTop - 1) * frameHeight;
+                frames[i] = Sprite.Create(
+                    sheet,
+                    new Rect(xMin, yMin, frameWidth, frameHeight),
+                    new Vector2(0.5f, 0f),
+                    100f);
+                frames[i].name = $"ArcherShadowTower_{i:D2}";
+            }
+
+            darkTowerFrames = frames;
+            return darkTowerFrames;
+        }
+
+        private static Sprite[] LoadLavaArrowFrames()
+        {
+            if (fireArrowFrames != null && fireArrowFrames.Length == Level3FireArrowFrameCount + 1 &&
+                fireArrowFrames[0] != null)
+                return fireArrowFrames;
+
+            Sprite[] trailFrames = LoadLevel3EffectFrames(
+                ref fireArrowTrailFrames, "Lv3Fire", "fx", "ten_ban_", 1, Level3FireArrowFrameCount);
+            Sprite arrowSprite = LavaArrowSprite;
+            if (trailFrames == null || arrowSprite == null) return null;
+
+            fireArrowFrames = new Sprite[trailFrames.Length + 1];
+            fireArrowFrames[0] = arrowSprite;
+            for (int i = 0; i < trailFrames.Length; i++)
+                fireArrowFrames[i + 1] = trailFrames[i];
+            return fireArrowFrames;
+        }
+
+        private static Sprite[] LoadDarkArrowFrames()
+        {
+            if (darkArrowFrames != null && darkArrowFrames.Length == Level3DarkArrowFrameCount + 1 &&
+                darkArrowFrames[0] != null)
+                return darkArrowFrames;
+
+            Sprite[] trailFrames = LoadLevel3EffectFrames(
+                ref darkArrowTrailFrames, "Lv3Shadow", "fx", "ten_ban_", 1,
+                Level3DarkArrowFrameCount, 600f);
+            Sprite arrowSprite = DarkArrowSprite;
+            if (trailFrames == null || arrowSprite == null) return null;
+
+            darkArrowFrames = new Sprite[trailFrames.Length + 1];
+            darkArrowFrames[0] = arrowSprite;
+            for (int i = 0; i < trailFrames.Length; i++)
+                darkArrowFrames[i + 1] = trailFrames[i];
+            return darkArrowFrames;
+        }
+
+        private static Sprite[] LoadIceArrowFrames()
+        {
+            if (iceArrowFrames != null && iceArrowFrames.Length == Level3IceArrowFrameCount + 1 &&
+                iceArrowFrames[0] != null)
+                return iceArrowFrames;
+
+            Sprite[] trailFrames = LoadLevel3EffectFrames(
+                ref iceArrowTrailFrames, "Lv3Ice", "fx_bang", "ten_ban_", 1, Level3IceArrowFrameCount);
+            Sprite arrowSprite = IceArrowSprite;
+            if (trailFrames == null || arrowSprite == null) return null;
+
+            iceArrowFrames = new Sprite[trailFrames.Length + 1];
+            iceArrowFrames[0] = arrowSprite;
+            for (int i = 0; i < trailFrames.Length; i++)
+                iceArrowFrames[i + 1] = trailFrames[i];
+            return iceArrowFrames;
+        }
+
+        private static Sprite LoadIceEffectSprite(ref Sprite cache, string relativePath, float pixelsPerUnit)
+        {
+            return LoadLevel3EffectSprite(ref cache, "Lv3Ice", relativePath, pixelsPerUnit);
+        }
+
+        private static Sprite LoadLevel3EffectSprite(
+            ref Sprite cache, string resourceFolder, string relativePath, float pixelsPerUnit)
+        {
+            if (cache != null) return cache;
+            string path = $"CatArcher/{resourceFolder}/{relativePath}";
+            Texture2D texture = Resources.Load<Texture2D>(path);
+            if (texture == null)
+            {
+                Debug.LogError($"Missing level-3 archer effect at Resources/{path}.png.");
+                return null;
+            }
+
+            cache = Sprite.Create(
+                texture,
+                new Rect(0f, 0f, texture.width, texture.height),
+                new Vector2(0.5f, 0.5f),
+                pixelsPerUnit);
+            cache.name = $"Archer{resourceFolder}_{System.IO.Path.GetFileNameWithoutExtension(relativePath)}";
+            return cache;
+        }
+
+        private static Sprite[] LoadLevel3EffectFrames(
+            ref Sprite[] cache, string resourceFolder, string effectsFolder,
+            string filePrefix, int firstFrame, int count, float pixelsPerUnit = 400f)
+        {
+            if (cache != null && cache.Length == count && cache[0] != null)
+                return cache;
+
+            var frames = new Sprite[count];
+            for (int i = 0; i < count; i++)
+            {
+                string path = $"CatArcher/{resourceFolder}/{effectsFolder}/{filePrefix}{firstFrame + i:D2}";
                 Texture2D texture = Resources.Load<Texture2D>(path);
                 if (texture == null)
                 {
-                    Debug.LogError($"Missing ice archer tower animation frame at Resources/{path}.png.");
+                    Debug.LogError($"Missing level-3 archer effect frame at Resources/{path}.png.");
                     return null;
                 }
+
                 frames[i] = Sprite.Create(
                     texture,
                     new Rect(0f, 0f, texture.width, texture.height),
-                    new Vector2(0.5f, 0f),
-                    100f);
-                frames[i].name = $"ArcherIceTower_{i:D2}";
+                    new Vector2(0.5f, 0.5f),
+                    pixelsPerUnit);
+                frames[i].name = $"Archer{resourceFolder}_{filePrefix}{firstFrame + i:D2}";
             }
 
-            iceTowerFrames = frames;
-            return iceTowerFrames;
+            cache = frames;
+            return cache;
         }
 
         private void LoadSharedEffects()
@@ -569,7 +867,9 @@ namespace CatDogTD
                 : visualLevel == 3
                     ? element == ElementType.Ice
                         ? Level3IcePlatformHeightRatio
-                        : Level3FirePlatformHeightRatio
+                        : element == ElementType.Dark
+                            ? Level3DarkPlatformHeightRatio
+                            : Level3FirePlatformHeightRatio
                     : Level2PlatformHeightRatio;
             platformHeight = towerHeight * platformHeightRatio;
             if (archerTransform != null)
@@ -602,18 +902,26 @@ namespace CatDogTD
         {
             if (tier == 1) return Level1TowerWidthRatio;
             if (tier == 3)
-                return element == ElementType.Ice ? Level3IceTowerWidthRatio : Level3FireTowerWidthRatio;
+                return element == ElementType.Ice
+                    ? Level3IceTowerWidthRatio
+                    : element == ElementType.Dark ? Level3DarkTowerWidthRatio : Level3FireTowerWidthRatio;
             return Level2TowerWidthRatio;
         }
 
         private float GetCatScale(int tier)
         {
-            return tier == 3 && element == ElementType.Fire ? Level3FireCatScale : CatScale;
+            if (tier != 3) return CatScale;
+            return element == ElementType.Ice
+                ? Level3IceCatScale
+                : element == ElementType.Dark ? Level3DarkCatScale : Level3FireCatScale;
         }
 
         private float GetMuzzleScale(int tier)
         {
-            return tier == 3 && element == ElementType.Fire ? Level3FireMuzzleScale : 0.28f;
+            if (tier != 3) return 0.28f;
+            return element == ElementType.Ice
+                ? Level3IceMuzzleScale
+                : element == ElementType.Dark ? Level3DarkMuzzleScale : Level3FireMuzzleScale;
         }
 
         private SpriteRenderer CreateTransitionRenderer(

@@ -18,17 +18,19 @@ MonoBehaviour:
   moveSpeed: 2.3
   armor: 0
   goldReward: 18
-  despawnOnReachBase: 1
+  despawnOnReachBase: 0
   damageToBase: 1
-  attackMotion: 1
-  attackRange: 0.8
+  attackMotion: 0
+  attackRange: 3
   attackInterval: 1
-  enemyProjectilePrefab: {fileID: 0}
-  defaultSprite: {fileID: -7399706086075081229, guid: 979739ae83cdf5d4b8f71e35e0a5cf17, type: 3}
+  enemyProjectilePrefab: {fileID: 2688271713431270403, guid: 5c4ad114b1f9a8c49b691a3230ca9032, type: 3}
+  showProjectileWhenAttackingBlocker: 1
+  randomizeMeleeAttackAnimation: 0
+  defaultSprite: {fileID: -1690380639405872408, guid: cd0f401bcf188904fab8082b6496e2f9, type: 3}
   animatorController: {fileID: 22100000, guid: f69580bb2a1a8c14eaa70efcf5b8410b, type: 2}
-  visualScale: 1
+  visualScale: 0.35
   isBoss: 0
   bossOrder: 0
   bossSkill: 0
   bossSkillInterval: 8
-  defaultFacingLeft: 1
+  defaultFacingLeft: 0

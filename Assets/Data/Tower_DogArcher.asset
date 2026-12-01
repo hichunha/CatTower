@@ -15,7 +15,7 @@ MonoBehaviour:
   category: 0
   displayName: "M\xE8o Cung Th\u1EE7"
   isBarracksTower: 0
-  description: "X\u1EA1 th\u1EE7 m\xE8o b\u1EAFn t\xEAn nhanh. N\xE2ng c\u1EA5p t\u1EDBi C\u1EA5p 3 \u0111\u1EC3 ch\u1ECDn k\u1EF9 n\u0103ng nguy\xEAn t\u1ED1: L\u1EEDa (thi\xEAu \u0111\u1ED1t), B\u0103ng (l\xE0m ch\u1EADm), \u0110\u1EA5t (cho\xE1ng + ph\xE1 gi\xE1p)."
+  description: "X\u1EA1 th\u1EE7 m\xE8o b\u1EAFn t\xEAn nhanh. N\xE2ng c\u1EA5p t\u1EDBi C\u1EA5p 3 \u0111\u1EC3 ch\u1ECDn k\u1EF9 n\u0103ng nguy\xEAn t\u1ED1: L\u1EEDa (thi\xEAu \u0111\u1ED1t), B\u0103ng (l\xE0m ch\u1EADm), B\xF3ng t\u1ED1i."
   level1:
     tierName: "C\u1EA5p 1"
     element: 0
@@ -208,7 +208,7 @@ MonoBehaviour:
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   - tierName: "Cấp 4 - Cường Hóa"
-    element: 3
+    element: 4
     variantIndex: 0
     projectileCount: 1
     cost: 230
@@ -225,14 +225,14 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: edf2f17972d24c0b803283e955a7fec4, type: 3}
-    skillSprite: {fileID: 21300000, guid: 7417f8fc6b724d9c8e89a9e7940924b5, type: 3}
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   - tierName: "Cấp 4 - Đa Mục Tiêu"
-    element: 3
+    element: 4
     variantIndex: 1
     projectileCount: 3
     cost: 240
@@ -249,14 +249,14 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: edf2f17972d24c0b803283e955a7fec4, type: 3}
-    skillSprite: {fileID: 21300000, guid: 7417f8fc6b724d9c8e89a9e7940924b5, type: 3}
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   - tierName: "Cấp 4 - Đạn Xuyên"
-    element: 3
+    element: 4
     variantIndex: 2
     projectileCount: 1
     cost: 250
@@ -273,10 +273,10 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: edf2f17972d24c0b803283e955a7fec4, type: 3}
-    skillSprite: {fileID: 21300000, guid: 7417f8fc6b724d9c8e89a9e7940924b5, type: 3}
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   level3Branches:
@@ -324,8 +324,8 @@ MonoBehaviour:
     skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "\u0110\u1EA5t"
-    element: 3
+  - tierName: "B\u00F3ng t\u1ED1i"
+    element: 4
     cost: 160
     sellRefund: 215
     damage: 48
@@ -340,9 +340,9 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: edf2f17972d24c0b803283e955a7fec4, type: 3}
-    skillSprite: {fileID: 21300000, guid: 7417f8fc6b724d9c8e89a9e7940924b5, type: 3}
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}

@@ -13,7 +13,8 @@ namespace CatDogTD
         None,
         Fire,
         Ice,
-        Earth
+        Earth,
+        Dark
     }
 
     /// <summary>

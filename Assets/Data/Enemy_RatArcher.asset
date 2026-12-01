@@ -24,6 +24,7 @@ MonoBehaviour:
   attackRange: 3.2
   attackInterval: 1.5
   enemyProjectilePrefab: {fileID: 7224571235171195168, guid: 540839d82a89ebd4c93f6ba7e3ffd2fb, type: 3}
+  showProjectileWhenAttackingBlocker: 1
   defaultSprite: {fileID: -3464899021028861833, guid: 005940d05a189ec47a0b656d8e8d60eb, type: 3}
   animatorController: {fileID: 22100000, guid: 324f2c0b19eccfa4a8c150e5124e5c66, type: 2}
   visualScale: 1

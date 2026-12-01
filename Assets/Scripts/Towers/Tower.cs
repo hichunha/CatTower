@@ -470,6 +470,41 @@ namespace CatDogTD
         private void FireProjectileAt(Enemy target)
         {
             Projectile proj = Instantiate(CurrentStats.projectilePrefab, firePoint.position, Quaternion.identity);
+            bool useIceArcherArt = archerVisual != null &&
+                CurrentLevel >= 3 &&
+                CurrentStats.element == ElementType.Ice;
+            bool useLavaArcherArt = archerVisual != null &&
+                CurrentLevel >= 3 &&
+                CurrentStats.element == ElementType.Fire;
+            bool useDarkArcherArt = archerVisual != null &&
+                CurrentLevel >= 3 &&
+                CurrentStats.element == ElementType.Dark;
+            Sprite projectileSprite = useIceArcherArt
+                ? ArcherTowerVisual.IceArrowSprite
+                : useLavaArcherArt
+                    ? ArcherTowerVisual.LavaArrowSprite
+                    : useDarkArcherArt ? ArcherTowerVisual.DarkArrowSprite : CurrentStats.projectileSprite;
+            Sprite impactSprite = useIceArcherArt
+                ? (CurrentStats.aoeRadius >= 1f
+                    ? ArcherTowerVisual.IceLargeImpactSprite
+                    : ArcherTowerVisual.IceSmallImpactSprite)
+                : useLavaArcherArt
+                    ? (CurrentStats.aoeRadius >= 1f
+                        ? ArcherTowerVisual.LavaLargeImpactSprite
+                        : ArcherTowerVisual.LavaSmallImpactSprite)
+                    : useDarkArcherArt
+                        ? null
+                    : CurrentStats.skillSprite;
+            Sprite[] projectileFrames = useIceArcherArt
+                ? ArcherTowerVisual.IceArrowFrames
+                : useLavaArcherArt
+                    ? ArcherTowerVisual.LavaArrowFrames
+                    : useDarkArcherArt ? ArcherTowerVisual.DarkArrowFrames : null;
+            Sprite[] impactFrames = useIceArcherArt
+                ? ArcherTowerVisual.IceImpactFrames
+                : useLavaArcherArt
+                    ? ArcherTowerVisual.LavaImpactFrames
+                    : null;
             proj.InitForEnemy(
                 target,
                 CurrentStats.damage,
@@ -478,8 +513,10 @@ namespace CatDogTD
                 CurrentStats.elementPower,
                 CurrentStats.elementDuration,
                 CurrentStats.attackMotion,
-                CurrentStats.projectileSprite,
-                CurrentStats.skillSprite
+                projectileSprite,
+                impactSprite,
+                projectileFrames,
+                impactFrames
             );
         }
 
@@ -517,6 +554,7 @@ namespace CatDogTD
             if (CurrentStats.element == ElementType.Fire) e.ApplyBurn(CurrentStats.elementPower, CurrentStats.elementDuration);
             else if (CurrentStats.element == ElementType.Ice) e.ApplySlow(CurrentStats.elementPower, CurrentStats.elementDuration);
             else if (CurrentStats.element == ElementType.Earth) e.ApplyStunOrArmorBreak(CurrentStats.elementPower, CurrentStats.elementDuration);
+            else if (CurrentStats.element == ElementType.Dark) e.ApplyDarkMark(CurrentStats.elementPower, CurrentStats.elementDuration);
         }
 
         public bool CanUpgradeToLevel2() => CurrentLevel == 1 && Data != null;

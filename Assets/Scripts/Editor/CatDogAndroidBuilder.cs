@@ -9,34 +9,70 @@ using UnityEngine;
 namespace CatDogTD.EditorTools
 {
     /// <summary>
-    /// 1-click Android APK exporter for mobile testing.
-    /// Menu: Tools -> CatDog TD -> 7. Build Android APK (Mobile Test)
+    /// Full-game Android APK exporter.
+    /// Menu: Tools -> CatDog TD -> Xuất file APK
     /// </summary>
     public static class CatDogAndroidBuilder
     {
-        private static List<string> GetMobileTestScenes()
+        private const int FullGameSceneCount = 49;
+
+        private static bool TryGetFullGameScenes(out List<string> scenes, out string error)
         {
-            var scenes = new List<string>();
-            AddSceneIfPresent(scenes, "Lobby");
-            AddSceneIfPresent(scenes, "WorldMap");
-            for (int i = 1; i <= 7; i++) AddSceneIfPresent(scenes, $"Level{i}");
-            for (int i = 1; i <= 40; i++) AddSceneIfPresent(scenes, $"CampaignLevel{i:00}");
-            return scenes;
+            scenes = new List<string>();
+            var missingScenes = new List<string>();
+            var sceneNames = new List<string> { "Lobby", "WorldMap" };
+            for (int i = 1; i <= 7; i++) sceneNames.Add($"Level{i}");
+            for (int i = 1; i <= 40; i++) sceneNames.Add($"CampaignLevel{i:00}");
+
+            foreach (string sceneName in sceneNames)
+            {
+                string path = $"Assets/Scenes/{sceneName}.unity";
+                string absolutePath = Path.Combine(Application.dataPath, "Scenes", $"{sceneName}.unity");
+                if (File.Exists(absolutePath))
+                    scenes.Add(path);
+                else
+                    missingScenes.Add(path);
+            }
+
+            if (missingScenes.Count > 0 || scenes.Count != FullGameSceneCount)
+            {
+                error = "Xuất APK đầy đủ cần đủ 49 scene. Không tìm thấy:\n" +
+                    (missingScenes.Count > 0 ? string.Join("\n", missingScenes) : "Số scene không đúng.");
+                return false;
+            }
+
+            error = string.Empty;
+            return true;
         }
 
-        private static void AddSceneIfPresent(List<string> scenes, string sceneName)
+        private static bool TryCheckAndroidSupport(out string error)
         {
-            string path = $"Assets/Scenes/{sceneName}.unity";
-            if (File.Exists(path)) scenes.Add(path);
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
+            {
+                error = "Unity chưa cài Android Build Support. Mở Unity Hub > Installs > Add modules, " +
+                    "rồi cài Android Build Support cùng Android SDK & NDK Tools và OpenJDK.";
+                return false;
+            }
+
+            error = string.Empty;
+            return true;
         }
 
-        /// <summary>Batch-mode entry point used to make a repeatable mobile test APK.</summary>
-        public static void BuildAndroidApkBatch()
+        private static bool TrySwitchToAndroid(out string error)
         {
-            var scenes = GetMobileTestScenes();
-            if (scenes.Count == 0)
-                throw new BuildFailedException("No test scenes found under Assets/Scenes.");
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android &&
+                !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android))
+            {
+                error = "Không chuyển được Unity sang Android Build Target. Kiểm tra Android Build Support.";
+                return false;
+            }
 
+            error = string.Empty;
+            return true;
+        }
+
+        private static void ConfigureAndroidBuild(List<string> scenes)
+        {
             PlayerSettings.companyName = "CatDogTD";
             PlayerSettings.productName = "CatDog Tower Defense";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.catdogtd.towerdefense");
@@ -49,91 +85,15 @@ namespace CatDogTD.EditorTools
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             EditorUserBuildSettings.buildAppBundle = false;
             EditorBuildSettings.scenes = scenes.ConvertAll(s => new EditorBuildSettingsScene(s, true)).ToArray();
-
-            string outputPath = Path.GetFullPath("Builds/CatDogTD_Test.apk");
-            Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
-            var options = new BuildPlayerOptions
-            {
-                scenes = scenes.ToArray(),
-                locationPathName = outputPath,
-                target = BuildTarget.Android,
-                options = BuildOptions.None
-            };
-
-            BuildReport report = BuildPipeline.BuildPlayer(options);
-            if (report.summary.result != BuildResult.Succeeded)
-                throw new BuildFailedException($"Android build failed: {report.summary.result}. See the Unity build log.");
-
-            Debug.Log($"Android test APK created: {outputPath} ({report.summary.totalSize} bytes)");
         }
 
-        [MenuItem("Tools/CatDog TD/7. Build Android APK (Mobile Test)")]
-        public static void BuildAndroidApk()
+        private static BuildReport BuildFullGameApk(string apkPath, List<string> scenes)
         {
-            // 1. Kiểm tra Android Build Support đã cài chưa
-            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
-            {
-                EditorUtility.DisplayDialog(
-                    "Chưa cài Android Build Support",
-                    "Unity Editor hiện tại chưa có module Android.\n\n" +
-                    "Cách cài:\n" +
-                    "1. Mở Unity Hub -> Installs\n" +
-                    "2. Bấm bánh răng ở bản Unity 6.6 -> Add Modules\n" +
-                    "3. Tick chọn 'Android Build Support' (kèm OpenJDK & Android SDK/NDK)\n" +
-                    "4. Cài xong mở lại Unity rồi chạy lại menu này!",
-                    "OK");
-                return;
-            }
+            ConfigureAndroidBuild(scenes);
+            string outputDirectory = Path.GetDirectoryName(apkPath);
+            if (!string.IsNullOrEmpty(outputDirectory))
+                Directory.CreateDirectory(outputDirectory);
 
-            // 2. Include lobby, world map, all legacy levels, and the full campaign.
-            var scenes = GetMobileTestScenes();
-
-            if (scenes.Count == 0)
-            {
-                EditorUtility.DisplayDialog("Thiếu Scene", "Không tìm thấy scene nào trong Assets/Scenes!", "OK");
-                return;
-            }
-
-            var buildScenes = new List<EditorBuildSettingsScene>();
-            foreach (string s in scenes)
-            {
-                buildScenes.Add(new EditorBuildSettingsScene(s, true));
-            }
-            EditorBuildSettings.scenes = buildScenes.ToArray();
-
-            // 3. Cấu hình chuẩn Mobile Landscape
-            PlayerSettings.companyName = "CatDogTD";
-            PlayerSettings.productName = "CatDog Tower Defense";
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.catdogtd.towerdefense");
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
-            PlayerSettings.allowedAutorotateToLandscapeLeft = true;
-            PlayerSettings.allowedAutorotateToLandscapeRight = true;
-            PlayerSettings.allowedAutorotateToPortrait = false;
-            PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
-
-            // ARM64 + IL2CPP chuẩn điện thoại Android hiện đại (hoặc Mono nếu muốn build nhanh test)
-            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-
-            // 4. Chọn nơi lưu file APK
-            string defaultDir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds");
-            if (!Directory.Exists(defaultDir)) Directory.CreateDirectory(defaultDir);
-
-            string apkPath = EditorUtility.SaveFilePanel(
-                "Lưu file APK để cài lên điện thoại",
-                defaultDir,
-                "CatDogTD_Test.apk",
-                "apk");
-
-            if (string.IsNullOrEmpty(apkPath)) return;
-
-            // Chuyển sang Android target nếu đang ở PC
-            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
-            {
-                EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
-            }
-
-            // 5. Build APK
             var options = new BuildPlayerOptions
             {
                 scenes = scenes.ToArray(),
@@ -141,24 +101,95 @@ namespace CatDogTD.EditorTools
                 target = BuildTarget.Android,
                 options = BuildOptions.None
             };
+            return BuildPipeline.BuildPlayer(options);
+        }
 
-            BuildReport report = BuildPipeline.BuildPlayer(options);
-            if (report.summary.result == BuildResult.Succeeded)
+        private static bool TryValidateApk(BuildReport report, string apkPath, out string error)
+        {
+            if (report.summary.result != BuildResult.Succeeded)
+            {
+                error = $"Unity build result: {report.summary.result}; errors: {report.summary.totalErrors}.";
+                return false;
+            }
+
+            if (!File.Exists(apkPath) || new FileInfo(apkPath).Length == 0)
+            {
+                error = "Unity reported success, but the APK is missing or empty.";
+                return false;
+            }
+
+            error = string.Empty;
+            return true;
+        }
+
+        /// <summary>Batch-mode entry point for repeatable full-game APK builds.</summary>
+        public static void BuildAndroidApkBatch()
+        {
+            if (!TryGetFullGameScenes(out List<string> scenes, out string error))
+                throw new BuildFailedException(error);
+            if (!TryCheckAndroidSupport(out error) || !TrySwitchToAndroid(out error))
+                throw new BuildFailedException(error);
+
+            string projectDirectory = Directory.GetParent(Application.dataPath).FullName;
+            string outputPath = Path.Combine(projectDirectory, "Builds", "CatDogTD.apk");
+            BuildReport report = BuildFullGameApk(outputPath, scenes);
+            if (!TryValidateApk(report, outputPath, out error))
+                throw new BuildFailedException(error);
+
+            Debug.Log($"Full-game APK created: {outputPath} ({report.summary.totalSize} bytes, {scenes.Count} scenes).");
+        }
+
+        [MenuItem("Tools/CatDog TD/Xuất file APK")]
+        public static void BuildAndroidApk()
+        {
+            if (!TryCheckAndroidSupport(out string error))
+            {
+                Debug.LogError(error);
+                EditorUtility.DisplayDialog("Thiếu Android Build Support", error, "OK");
+                return;
+            }
+
+            if (!TryGetFullGameScenes(out List<string> scenes, out error))
+            {
+                Debug.LogError(error);
+                EditorUtility.DisplayDialog("Thiếu scene", error, "OK");
+                return;
+            }
+
+            string defaultDir = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds");
+            Directory.CreateDirectory(defaultDir);
+            string apkPath = EditorUtility.SaveFilePanel(
+                "Lưu APK đầy đủ",
+                defaultDir,
+                "CatDogTD.apk",
+                "apk");
+            if (string.IsNullOrEmpty(apkPath))
+                return;
+
+            if (!TrySwitchToAndroid(out error))
+            {
+                Debug.LogError(error);
+                EditorUtility.DisplayDialog("Không chuyển được sang Android", error, "OK");
+                return;
+            }
+
+            BuildReport report = BuildFullGameApk(apkPath, scenes);
+            if (TryValidateApk(report, apkPath, out error))
             {
                 EditorUtility.RevealInFinder(apkPath);
                 EditorUtility.DisplayDialog(
-                    "✅ Xuất APK thành công!",
-                    $"File APK đã tạo tại:\n{apkPath}\n\n" +
+                    "Xuất APK thành công",
+                    $"Đã tạo APK đầy đủ ({scenes.Count} scene):\n{apkPath}\n\n" +
                     "Cách cài lên điện thoại Android:\n" +
-                    "• Cách 1: Gửi file .apk qua Zalo/Drive/cáp USB vào điện thoại, bấm vào file để cài.\n" +
-                    "• Cách 2: Cắm cáp USB bật 'USB Debugging', vào File -> Build And Run để cài thẳng.",
-                    "Tuyệt vời!");
+                    "Chép file APK vào điện thoại rồi mở để cài.",
+                    "OK");
             }
             else
             {
+                Debug.LogError(error);
                 EditorUtility.DisplayDialog(
-                    "❌ Build APK thất bại",
-                    $"Lỗi: {report.summary.result}\nXem chi tiết lỗi màu đỏ ở cửa sổ Console.",
+                    "Xuất APK thất bại",
+                    $"{error}\nXem thêm chi tiết trong Unity Console.",
                     "OK");
             }
         }

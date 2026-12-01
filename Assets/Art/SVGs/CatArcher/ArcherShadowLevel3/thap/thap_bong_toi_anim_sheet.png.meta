@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 599f82870f838cbab17d01d97b1c3bee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7345073390270048100
+    second: thap_bong_toi_anim_sheet_0
+  - first:
+      213: 9219888720843683298
+    second: thap_bong_toi_anim_sheet_1
+  - first:
+      213: 727530862812315307
+    second: thap_bong_toi_anim_sheet_2
+  - first:
+      213: -1090069122061154450
+    second: thap_bong_toi_anim_sheet_3
+  - first:
+      213: -7818675085247265998
+    second: thap_bong_toi_anim_sheet_4
+  - first:
+      213: 1081703906521333259
+    second: thap_bong_toi_anim_sheet_5
+  - first:
+      213: -7099106891132900967
+    second: thap_bong_toi_anim_sheet_6
+  - first:
+      213: -6154585134468072394
+    second: thap_bong_toi_anim_sheet_7
+  - first:
+      213: -6052261252882243397
+    second: thap_bong_toi_anim_sheet_8
+  - first:
+      213: 6314902018853949461
+    second: thap_bong_toi_anim_sheet_9
+  - first:
+      213: -4644907422326123272
+    second: thap_bong_toi_anim_sheet_10
+  - first:
+      213: 2598912681833450134
+    second: thap_bong_toi_anim_sheet_11
+  - first:
+      213: 5823536068221151889
+    second: thap_bong_toi_anim_sheet_12
+  - first:
+      213: 8308791667908260064
+    second: thap_bong_toi_anim_sheet_13
+  - first:
+      213: 7306359228219607184
+    second: thap_bong_toi_anim_sheet_14
+  - first:
+      213: -3288526836361310555
+    second: thap_bong_toi_anim_sheet_15
+  - first:
+      213: 291674689216502643
+    second: thap_bong_toi_anim_sheet_16
+  - first:
+      213: 3690378860060207073
+    second: thap_bong_toi_anim_sheet_17
+  - first:
+      213: 5147232974195906374
+    second: thap_bong_toi_anim_sheet_18
+  - first:
+      213: -2871111812522327494
+    second: thap_bong_toi_anim_sheet_19
+  - first:
+      213: 5460116438888734694
+    second: thap_bong_toi_anim_sheet_20
+  - first:
+      213: 7359841618614778520
+    second: thap_bong_toi_anim_sheet_21
+  - first:
+      213: 4854357267558516569
+    second: thap_bong_toi_anim_sheet_22
+  - first:
+      213: 990826779802636920
+    second: thap_bong_toi_anim_sheet_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.500000, y: 0.500000}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9897cbdaae011a90800000000000000
+      internalID: -7345073390270048100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5b48a41ff93ff70800000000000000
+      internalID: 9219888720843683298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baebf011775b81a00800000000000000
+      internalID: 727530862812315307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e674ceea8eb4fd0f0800000000000000
+      internalID: -1090069122061154450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233c3a16f6c7e7390800000000000000
+      internalID: -7818675085247265998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 1530
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e3b5cc8fbf20f00800000000000000
+      internalID: 1081703906521333259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999ee7b25e7ea7d90800000000000000
+      internalID: -7099106891132900967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c7128bd65869aa0800000000000000
+      internalID: -6154585134468072394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0e71ee47c020ca0800000000000000
+      internalID: -6052261252882243397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 510df29ade903a750800000000000000
+      internalID: 6314902018853949461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f41da52f49f98fb0800000000000000
+      internalID: -4644907422326123272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 1020
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ac0f28051311420800000000000000
+      internalID: 2598912681833450134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a2ffa133b51d050800000000000000
+      internalID: 5823536068221151889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0b5660002ce4370800000000000000
+      internalID: 8308791667908260064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0984d6fd107656560800000000000000
+      internalID: 7306359228219607184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae4854044ecc52d0800000000000000
+      internalID: -3288526836361310555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37bd8b0a59c3c0400800000000000000
+      internalID: 291674689216502643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 510
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7ef70550cd63330800000000000000
+      internalID: 3690378860060207073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647df1b6e15ae6740800000000000000
+      internalID: 5147232974195906374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32cd20b403c728d0800000000000000
+      internalID: -2871111812522327494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6efdb34e8fa36cb40800000000000000
+      internalID: 5460116438888734694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a7ba045f8632660800000000000000
+      internalID: 7359841618614778520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 2492
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95749a127342e5340800000000000000
+      internalID: 4854357267558516569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: thap_bong_toi_anim_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 0
+        width: 623
+        height: 510
+      alignment: 0
+      pivot: {x: 0.500000, y: 0.500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8729414e4bf10cd00800000000000000
+      internalID: 990826779802636920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      thap_bong_toi_anim_sheet_0: -7345073390270048100
+      thap_bong_toi_anim_sheet_1: 9219888720843683298
+      thap_bong_toi_anim_sheet_2: 727530862812315307
+      thap_bong_toi_anim_sheet_3: -1090069122061154450
+      thap_bong_toi_anim_sheet_4: -7818675085247265998
+      thap_bong_toi_anim_sheet_5: 1081703906521333259
+      thap_bong_toi_anim_sheet_6: -7099106891132900967
+      thap_bong_toi_anim_sheet_7: -6154585134468072394
+      thap_bong_toi_anim_sheet_8: -6052261252882243397
+      thap_bong_toi_anim_sheet_9: 6314902018853949461
+      thap_bong_toi_anim_sheet_10: -4644907422326123272
+      thap_bong_toi_anim_sheet_11: 2598912681833450134
+      thap_bong_toi_anim_sheet_12: 5823536068221151889
+      thap_bong_toi_anim_sheet_13: 8308791667908260064
+      thap_bong_toi_anim_sheet_14: 7306359228219607184
+      thap_bong_toi_anim_sheet_15: -3288526836361310555
+      thap_bong_toi_anim_sheet_16: 291674689216502643
+      thap_bong_toi_anim_sheet_17: 3690378860060207073
+      thap_bong_toi_anim_sheet_18: 5147232974195906374
+      thap_bong_toi_anim_sheet_19: -2871111812522327494
+      thap_bong_toi_anim_sheet_20: 5460116438888734694
+      thap_bong_toi_anim_sheet_21: 7359841618614778520
+      thap_bong_toi_anim_sheet_22: 4854357267558516569
+      thap_bong_toi_anim_sheet_23: 990826779802636920
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

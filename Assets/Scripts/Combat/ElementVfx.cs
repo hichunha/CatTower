@@ -93,6 +93,7 @@ namespace CatDogTD
                 case ElementType.Fire:  return new Color(1f, 0.42f, 0.12f, 1f);
                 case ElementType.Ice:   return new Color(0.35f, 0.88f, 1f, 1f);
                 case ElementType.Earth: return new Color(0.48f, 0.92f, 0.25f, 1f);
+                case ElementType.Dark:  return new Color(0.56f, 0.28f, 0.82f, 1f);
                 default:                return Color.white;
             }
         }
@@ -159,7 +160,8 @@ namespace CatDogTD
                 SpawnAnimatedParticle(
                     pos, sparkColor, 0.22f, 0.04f, Random.Range(0.25f, 0.42f),
                     vel, gravity: element == ElementType.Earth ? 2.5f : -0.8f,
-                    sortingOrder: 69, useStar: element == ElementType.Ice, unscaledTime: unscaledTime
+                    sortingOrder: 69, useStar: element == ElementType.Ice || element == ElementType.Dark,
+                    unscaledTime: unscaledTime
                 );
             }
         }

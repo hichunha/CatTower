@@ -44,3 +44,9 @@ desktop.ini
 # Crash reports
 sysinfo.txt
 crashlytics-build.properties
+
+# Build logs
+build_log*.txt
+
+# Node modules (tools)
+Tools/node_modules/

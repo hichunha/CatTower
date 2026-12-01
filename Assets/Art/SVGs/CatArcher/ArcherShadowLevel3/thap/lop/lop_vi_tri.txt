@@ -1,0 +1,15 @@
+# Vi tri cac lop thap (px, goc tren-trai cua anh thap_bong_toi.png / thap_than.png, 458x495)
+thap_than.png        : (0,0)
+den_long_trai.png    : vi tri (58,172), diem treo (pivot) tren anh thap = (88.5,181.0), nghieng +-5.5 do
+den_long_phai.png    : vi tri (336,186), diem treo (pivot) tren anh thap = (369.0,193.0), nghieng +-5.5 do
+# tinh_the_01..08: bay quanh tam thap x=229 theo quy dao elip nghieng + song sin (xem thap_bong_toi_anim_sheet.png)
+# Quy dao: x = 229 + Rx*cos(a); y = cy + Ry*sin(a) + A*sin(3a+psi); z = sin(a) (z>=0: ve phia truoc thap, z<0: phia sau)
+# (Rx, Ry, cy, A) tung tinh the:
+tinh_the_01: Rx=205 Ry=34 cy=95 A=16 pha=0.0
+tinh_the_02: Rx=225 Ry=38 cy=175 A=18 pha=2.1
+tinh_the_03: Rx=236 Ry=40 cy=255 A=20 pha=4.0
+tinh_the_04: Rx=255 Ry=42 cy=335 A=16 pha=1.0
+tinh_the_05: Rx=268 Ry=40 cy=405 A=14 pha=3.2
+tinh_the_06: Rx=232 Ry=38 cy=215 A=22 pha=5.3
+tinh_the_07: Rx=246 Ry=40 cy=300 A=18 pha=0.6
+tinh_the_08: Rx=214 Ry=36 cy=140 A=14 pha=3.7

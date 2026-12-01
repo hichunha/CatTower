@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,8 @@ namespace CatDogTD
     /// </summary>
     public class KnightDefender : MonoBehaviour
     {
+        private const int MaxBlockedEnemies = 5;
+        private const float FlyingAggroRadius = 4.5f;
         private static readonly int AnimAttackTrigger = Animator.StringToHash("Attack");
         private static readonly int AnimHitTrigger = Animator.StringToHash("Hit");
         private static readonly int AnimDieTrigger = Animator.StringToHash("Die");
@@ -32,7 +35,7 @@ namespace CatDogTD
         private float currentHP;
         private float attackCooldown;
         private float lastHitAnimTime = -10f;
-        private Enemy blockedEnemy;
+        private readonly List<Enemy> blockedEnemies = new List<Enemy>(MaxBlockedEnemies);
         private Action<KnightDefender> onDiedCallback;
         private float manualMoveTimer;
 
@@ -85,7 +88,7 @@ namespace CatDogTD
             rallyPoint = newRallyPos;
             if (forceMove)
             {
-                ReleaseBlockedEnemy();
+                ReleaseBlockedEnemies();
                 manualMoveTimer = 1.25f;
             }
         }
@@ -114,22 +117,25 @@ namespace CatDogTD
                 manualMoveTimer = 0f;
             }
 
-            if (blockedEnemy == null || !blockedEnemy.IsAlive || Vector2.Distance(rallyPoint, blockedEnemy.transform.position) > aggroRadius * 1.4f)
+            RemoveInvalidBlockedEnemies();
+            while (blockedEnemies.Count < MaxBlockedEnemies)
             {
-                ReleaseBlockedEnemy();
-                blockedEnemy = FindGroundEnemyToBlock();
-                if (blockedEnemy != null)
-                {
-                    blockedEnemy.AssignBlocker(this);
-                }
+                Enemy enemy = FindEnemyToBlock();
+                if (enemy == null) break;
+                blockedEnemies.Add(enemy);
+                enemy.AssignBlocker(this);
             }
 
+            Enemy blockedEnemy = blockedEnemies.Count > 0 ? blockedEnemies[0] : null;
             if (blockedEnemy != null)
             {
                 Vector3 fightPos = blockedEnemy.transform.position + Vector3.left * 0.45f;
                 float dist = Vector2.Distance(transform.position, blockedEnemy.transform.position);
+                float stopDistance = blockedEnemy.Data != null
+                    ? Mathf.Min(engageRange, blockedEnemy.Data.attackRange)
+                    : engageRange;
 
-                if (dist > engageRange)
+                if (dist > stopDistance)
                 {
                     transform.position = Vector3.MoveTowards(transform.position, fightPos, moveSpeed * Time.deltaTime);
                 }
@@ -158,20 +164,50 @@ namespace CatDogTD
             }
         }
 
-        private Enemy FindGroundEnemyToBlock()
+        public Vector3 GetEnemyAttackPosition(Enemy enemy)
+        {
+            int slot = blockedEnemies.IndexOf(enemy);
+            if (slot < 0) slot = 0;
+            float angle = Mathf.PI * 2f * slot / MaxBlockedEnemies;
+            float attackRange = enemy != null && enemy.Data != null ? enemy.Data.attackRange : 0.45f;
+            float maxRadius = enemy != null && enemy.Data != null &&
+                enemy.Data.attackMotion != AttackMotionType.Slash
+                ? Mathf.Max(0.05f, engageRange - 0.1f)
+                : 0.4f;
+            float radius = Mathf.Clamp(attackRange * 0.75f, 0.05f, maxRadius);
+            return transform.position + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
+        }
+
+        private void RemoveInvalidBlockedEnemies()
+        {
+            for (int i = blockedEnemies.Count - 1; i >= 0; i--)
+            {
+                Enemy enemy = blockedEnemies[i];
+                if (enemy != null && enemy.IsAlive && enemy.CurrentBlocker == this &&
+                    Vector2.Distance(rallyPoint, enemy.transform.position) <= GetAggroRadius(enemy) * 1.4f)
+                {
+                    continue;
+                }
+
+                if (enemy != null) enemy.ClearBlocker(this);
+                blockedEnemies.RemoveAt(i);
+            }
+        }
+
+        private Enemy FindEnemyToBlock()
         {
             var enemies = Enemy.ActiveEnemies;
             Enemy best = null;
-            float bestDist = aggroRadius;
+            float bestDist = float.MaxValue;
 
             for (int i = 0; i < enemies.Count; i++)
             {
                 Enemy e = enemies[i];
-                if (e == null || !e.IsAlive || e.IsFlying) continue;
+                if (e == null || !e.IsAlive || blockedEnemies.Contains(e)) continue;
                 if (e.CurrentBlocker != null && e.CurrentBlocker != this) continue;
 
                 float d = Vector2.Distance(rallyPoint, e.transform.position);
-                if (d <= bestDist)
+                if (d <= GetAggroRadius(e) && d < bestDist)
                 {
                     bestDist = d;
                     best = e;
@@ -179,6 +215,11 @@ namespace CatDogTD
             }
 
             return best;
+        }
+
+        private float GetAggroRadius(Enemy enemy)
+        {
+            return enemy.IsFlying ? Mathf.Max(aggroRadius, FlyingAggroRadius) : aggroRadius;
         }
 
         private void PerformSlash(Enemy target)
@@ -229,7 +270,7 @@ namespace CatDogTD
         {
             if (!IsAlive) return;
             IsAlive = false;
-            ReleaseBlockedEnemy();
+            ReleaseBlockedEnemies();
             if (hpBarRoot != null) hpBarRoot.SetActive(false);
 
             onDiedCallback?.Invoke(this);
@@ -254,18 +295,18 @@ namespace CatDogTD
             }
         }
 
-        private void ReleaseBlockedEnemy()
+        private void ReleaseBlockedEnemies()
         {
-            if (blockedEnemy != null)
+            foreach (Enemy enemy in blockedEnemies)
             {
-                blockedEnemy.ClearBlocker(this);
-                blockedEnemy = null;
+                if (enemy != null) enemy.ClearBlocker(this);
             }
+            blockedEnemies.Clear();
         }
 
         private void OnDestroy()
         {
-            ReleaseBlockedEnemy();
+            ReleaseBlockedEnemies();
         }
 
         private void FaceTarget(Vector3 pos)

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace CatDogTD
@@ -27,11 +28,18 @@ namespace CatDogTD
         private float elementPower;
         private float elementDuration;
         private Sprite skillSprite;
+        private SpriteRenderer projectileRenderer;
+        private Sprite[] flightFrames;
+        private Sprite[] impactFrames;
         private AttackMotionType motionType;
         private bool targetsBase;
+        private bool detonated;
 
         private float flightDuration;
         private float elapsed;
+        private float animationTime;
+        private const float FlightAnimationFps = 18f;
+        private const float ImpactAnimationFps = 18f;
         private bool initialized;
 
         private float EffectiveSpeed => Mathf.Max(1f, speed * FlightSpeedScale);
@@ -45,7 +53,9 @@ namespace CatDogTD
             float elemDuration,
             AttackMotionType motion,
             Sprite projectileSprite = null,
-            Sprite skillEffectSprite = null)
+            Sprite skillEffectSprite = null,
+            Sprite[] projectileFrames = null,
+            Sprite[] impactAnimationFrames = null)
         {
             targetEnemy = target;
             startPos = transform.position;
@@ -56,6 +66,11 @@ namespace CatDogTD
             elementPower = elemPower;
             elementDuration = elemDuration;
             skillSprite = skillEffectSprite;
+            flightFrames = projectileFrames;
+            impactFrames = impactAnimationFrames;
+            projectileRenderer = GetComponentInChildren<SpriteRenderer>();
+            animationTime = 0f;
+            detonated = false;
             motionType = motion;
             targetsBase = false;
 
@@ -66,22 +81,23 @@ namespace CatDogTD
 
             if (elem != ElementType.None)
             {
-                var sr = GetComponentInChildren<SpriteRenderer>();
-                if (sr != null)
+                if (projectileRenderer != null)
                 {
                     if (projectileSprite != null)
                     {
-                        sr.sprite = projectileSprite;
-                        sr.color = Color.white;
+                        projectileRenderer.sprite = projectileSprite;
+                        projectileRenderer.color = Color.white;
                     }
-                    else sr.color = Color.Lerp(Color.white, ElementVfx.GetElementColor(elem), 0.75f);
+                    else projectileRenderer.color = Color.Lerp(Color.white, ElementVfx.GetElementColor(elem), 0.75f);
                 }
             }
             else if (projectileSprite != null)
             {
-                var sr = GetComponentInChildren<SpriteRenderer>();
-                if (sr != null) sr.sprite = projectileSprite;
+                if (projectileRenderer != null) projectileRenderer.sprite = projectileSprite;
             }
+
+            if (projectileRenderer != null && flightFrames != null && flightFrames.Length > 0)
+                projectileRenderer.sprite = flightFrames[0];
 
             Destroy(gameObject, maxLifetime);
         }
@@ -104,9 +120,37 @@ namespace CatDogTD
             Destroy(gameObject, maxLifetime);
         }
 
+        public void InitVisualOnly(Vector3 destination, AttackMotionType motion)
+        {
+            targetEnemy = null;
+            startPos = transform.position;
+            targetPos = destination;
+            damage = 0f;
+            aoeRadius = 0f;
+            element = ElementType.None;
+            elementPower = 0f;
+            elementDuration = 0f;
+            skillSprite = null;
+            flightFrames = null;
+            impactFrames = null;
+            projectileRenderer = GetComponentInChildren<SpriteRenderer>();
+            animationTime = 0f;
+            detonated = false;
+            motionType = motion;
+            targetsBase = false;
+
+            float dist = Mathf.Max(0.5f, Vector3.Distance(startPos, targetPos));
+            flightDuration = dist / EffectiveSpeed;
+            elapsed = 0f;
+            initialized = true;
+            Destroy(gameObject, maxLifetime);
+        }
+
         private void Update()
         {
-            if (!initialized) return;
+            if (!initialized || detonated) return;
+
+            AnimateFlightSprite();
 
             if (!targetsBase && targetEnemy != null && targetEnemy.IsAlive)
             {
@@ -171,6 +215,9 @@ namespace CatDogTD
 
         private void Detonate()
         {
+            if (detonated) return;
+            detonated = true;
+
             if (targetsBase)
             {
                 if (GameManager.Instance != null)
@@ -205,6 +252,31 @@ namespace CatDogTD
                     ElementVfx.SpawnSpriteImpact(transform.position, skillSprite, Mathf.Max(0.6f, aoeRadius));
             }
 
+            if (!targetsBase && impactFrames != null && impactFrames.Length > 0 && projectileRenderer != null)
+                StartCoroutine(PlayImpactAnimation());
+            else
+                Destroy(gameObject);
+        }
+
+        private void AnimateFlightSprite()
+        {
+            if (projectileRenderer == null || flightFrames == null || flightFrames.Length == 0) return;
+
+            animationTime += Time.deltaTime;
+            int frame = Mathf.FloorToInt(animationTime * FlightAnimationFps) % flightFrames.Length;
+            if (flightFrames[frame] != null)
+                projectileRenderer.sprite = flightFrames[frame];
+        }
+
+        private IEnumerator PlayImpactAnimation()
+        {
+            for (int i = 0; i < impactFrames.Length; i++)
+            {
+                if (projectileRenderer != null && impactFrames[i] != null)
+                    projectileRenderer.sprite = impactFrames[i];
+                yield return new WaitForSeconds(1f / ImpactAnimationFps);
+            }
+
             Destroy(gameObject);
         }
 
@@ -222,6 +294,9 @@ namespace CatDogTD
                     break;
                 case ElementType.Earth:
                     enemy.ApplyStunOrArmorBreak(elementPower, elementDuration);
+                    break;
+                case ElementType.Dark:
+                    enemy.ApplyDarkMark(elementPower, elementDuration);
                     break;
             }
         }

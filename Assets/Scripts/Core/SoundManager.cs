@@ -103,6 +103,7 @@ namespace CatDogTD
                 case ElementType.Fire: PlayTone("FireImpact", 760f, 170f, 0.19f, 0.23f, true); break;
                 case ElementType.Ice: PlayTone("IceImpact", 1240f, 620f, 0.2f, 0.22f, true); break;
                 case ElementType.Earth: PlayTone("EarthImpact", 180f, 68f, 0.26f, 0.28f, true); break;
+                case ElementType.Dark: PlayTone("DarkImpact", 320f, 78f, 0.24f, 0.24f, true); break;
             }
         }
 

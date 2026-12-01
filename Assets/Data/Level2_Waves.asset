@@ -22,11 +22,17 @@ MonoBehaviour:
       delayBeforeGroup: 0
       laneIndex: 0
       hpMultiplier: 1
-    - enemyData: {fileID: 11400000, guid: 01c1c15392b5b4c4c81f66bee04ba456, type: 2}
+    - enemyData: {fileID: 11400000, guid: 70ec8ae4efcc0a24b9ccaed5f156f214, type: 2}
       count: 5
       spawnInterval: 1.1
       delayBeforeGroup: 2
       laneIndex: 1
+      hpMultiplier: 1
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 4
+      spawnInterval: 1
+      delayBeforeGroup: 2.5
+      laneIndex: 2
       hpMultiplier: 1
   - waveName: "\u0110\u1EE3t 2 (\u0110\xE1nh \xFAp ph\xEDa \u0110\xF4ng)"
     bonusGoldOnClear: 60
@@ -43,13 +49,19 @@ MonoBehaviour:
       delayBeforeGroup: 1.5
       laneIndex: 0
       hpMultiplier: 1
-  - waveName: "\u0110\u1EE3t 3 (Kh\xF4ng k\xEDch)"
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 5
+      spawnInterval: 0.95
+      delayBeforeGroup: 2.5
+      laneIndex: 1
+      hpMultiplier: 1
+  - waveName: "\u0110\u1EE3t 3 (H\u1ED7n h\u1EE3p)"
     bonusGoldOnClear: 70
     groups:
     - enemyData: {fileID: 11400000, guid: 500852c74c5b28a489cccee656b27787, type: 2}
       count: 7
       spawnInterval: 0.9
-      delayBeforeGroup: 0
+      delayBeforeGroup: 3
       laneIndex: 3
       hpMultiplier: 1
     - enemyData: {fileID: 11400000, guid: 01c1c15392b5b4c4c81f66bee04ba456, type: 2}
@@ -63,6 +75,12 @@ MonoBehaviour:
       spawnInterval: 1.1
       delayBeforeGroup: 2.5
       laneIndex: 2
+      hpMultiplier: 1
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 6
+      spawnInterval: 0.9
+      delayBeforeGroup: 3.5
+      laneIndex: 0
       hpMultiplier: 1
   - waveName: "\u0110\u1EE3t 4 (Ph\xE1p s\u01B0 chu\u1ED9t)"
     bonusGoldOnClear: 85
@@ -83,6 +101,12 @@ MonoBehaviour:
       count: 5
       spawnInterval: 1.4
       delayBeforeGroup: 2.5
+      laneIndex: 2
+      hpMultiplier: 1
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 7
+      spawnInterval: 0.85
+      delayBeforeGroup: 3.5
       laneIndex: 2
       hpMultiplier: 1
   - waveName: "\u0110\u1EE3t 5 (V\xE2y th\xE0nh)"
@@ -112,6 +136,12 @@ MonoBehaviour:
       delayBeforeGroup: 2
       laneIndex: 3
       hpMultiplier: 1.3
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 8
+      spawnInterval: 0.8
+      delayBeforeGroup: 3.5
+      laneIndex: 1
+      hpMultiplier: 1
   - waveName: "\u0110\u1EE3t 6 (\u0110\u1EA1i qu\xE2n cu\u1ED1i)"
     bonusGoldOnClear: 150
     groups:
@@ -145,3 +175,9 @@ MonoBehaviour:
       delayBeforeGroup: 3
       laneIndex: 3
       hpMultiplier: 1.4
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 10
+      spawnInterval: 0.75
+      delayBeforeGroup: 4
+      laneIndex: 2
+      hpMultiplier: 1

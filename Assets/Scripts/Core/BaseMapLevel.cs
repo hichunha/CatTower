@@ -25,7 +25,6 @@ namespace CatDogTD
         [Header("Map Bounds & References")]
         [SerializeField] protected Vector2 mapMinBounds = new Vector2(-8.36f, -4.705f);
         [SerializeField] protected Vector2 mapMaxBounds = new Vector2(8.36f, 4.705f);
-        [SerializeField] protected PathManager pathManager;
         [SerializeField] protected Transform towerSpotsRoot;
         [SerializeField] private Sprite buildPadSprite;
         [SerializeField] private TextAsset towerSpotLayoutJson;
@@ -54,7 +53,7 @@ namespace CatDogTD
         /// </summary>
         public virtual void OnLevelInitialize()
         {
-            ApplyCampaignPathVariation();
+            ApplyCampaignTowerSpotVariation();
             ApplyTowerSpotLayout();
             ApplyBuildPadVisuals();
 
@@ -151,12 +150,10 @@ namespace CatDogTD
             }
         }
 
-        private void ApplyCampaignPathVariation()
+        private void ApplyCampaignTowerSpotVariation()
         {
             string sceneName = SceneManager.GetActiveScene().name;
             if (!sceneName.StartsWith("CampaignLevel", System.StringComparison.OrdinalIgnoreCase)) return;
-            if (pathManager == null) pathManager = FindAnyObjectByType<PathManager>();
-            pathManager?.ApplyCampaignPathVariation(levelNumber, mapMinBounds, mapMaxBounds);
 
             Transform spots = towerSpotsRoot != null ? towerSpotsRoot : GameObject.Find("TowerSpots")?.transform;
             if (spots == null) return;
