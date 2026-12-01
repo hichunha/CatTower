@@ -62,8 +62,24 @@ namespace CatDogTD
 
         private void Start()
         {
+            AutoDetectLevelFromScene();
             OnWaveChanged?.Invoke(0, TotalWaves);
             OnCanCallNextWaveChanged?.Invoke(TotalWaves > 0);
+        }
+
+        private void AutoDetectLevelFromScene()
+        {
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (sceneName.StartsWith("Level"))
+            {
+                if (int.TryParse(sceneName.Substring(5), out int levelNum))
+                    CampaignConfig.SelectedLevel = levelNum;
+            }
+            else if (sceneName.StartsWith("CampaignLevel"))
+            {
+                if (int.TryParse(sceneName.Substring(13), out int levelNum))
+                    CampaignConfig.SelectedLevel = levelNum;
+            }
         }
 
         private void Update()
