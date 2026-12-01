@@ -88,7 +88,7 @@ namespace CatDogTD.EditorTools
             var knightData = CreateKnightDogData(sheetSprites, overrides);
 
             var ratWalker = CreateEnemyData("Enemy_RatWalker", "Hiệp Sĩ Chuột", false, 110f, 1.7f, 1f, 15, 1, AttackMotionType.Slash, 0.45f, 1.2f, null, knightMouseMovement[0], overrides["rat_walker"], randomizeMeleeAttackAnimation: true, defaultFacingLeft: false, visualScale: 0.28f);
-            var ratFlyer = CreateEnemyData("Enemy_RatFlyer", "Chuột Cánh Dơi", true, 85f, 2.3f, 0f, 18, 1, AttackMotionType.Shoot, 3.0f, 1.0f, ratBirdBolt, mouseBirdFlyFrames[0], overrides["rat_flyer"], defaultFacingLeft: false, visualScale: 0.35f);
+            var ratFlyer = CreateEnemyData("Enemy_RatFlyer", "Chuột Cánh Dơi", true, 85f, 2.3f, 0f, 18, 1, AttackMotionType.Shoot, 3.0f, 1.0f, ratBirdBolt, flyingMouseFlyFrames[0], overrides["rat_flyer"], defaultFacingLeft: false, visualScale: 0.33f);
             ratFlyer.despawnOnReachBase = false;
             ratFlyer.showProjectileWhenAttackingBlocker = true;
             EditorUtility.SetDirty(ratFlyer);
