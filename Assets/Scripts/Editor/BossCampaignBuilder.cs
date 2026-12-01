@@ -110,7 +110,8 @@ namespace CatDogTD.EditorTools
                 data.defaultSprite = idleFrames[0];
                 data.animatorController = controller;
                 data.visualScale = boss.scale;
-                data.defaultFacingLeft = true;
+                // RatBoss vẽ mặt sang PHẢI → defaultFacingLeft = false; các boss khác nhìn trái.
+                data.defaultFacingLeft = boss.id != "rat_boss";
                 data.isBoss = true;
                 data.bossOrder = boss.order;
                 data.bossSkill = boss.skill;

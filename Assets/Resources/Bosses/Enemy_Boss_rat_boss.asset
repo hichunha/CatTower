@@ -33,4 +33,4 @@ MonoBehaviour:
   bossOrder: 4
   bossSkill: 1
   bossSkillInterval: 8
-  defaultFacingLeft: 1
+  defaultFacingLeft: 0

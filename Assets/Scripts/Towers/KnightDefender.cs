@@ -184,7 +184,7 @@ namespace CatDogTD
             {
                 Enemy enemy = blockedEnemies[i];
                 if (enemy != null && enemy.IsAlive && enemy.CurrentBlocker == this &&
-                    Vector2.Distance(rallyPoint, enemy.transform.position) <= GetAggroRadius(enemy) * 1.4f)
+                    GetTargetDistance(rallyPoint, enemy) <= GetAggroRadius(enemy) * 1.4f)
                 {
                     continue;
                 }
@@ -206,7 +206,7 @@ namespace CatDogTD
                 if (e == null || !e.IsAlive || blockedEnemies.Contains(e)) continue;
                 if (e.CurrentBlocker != null && e.CurrentBlocker != this) continue;
 
-                float d = Vector2.Distance(rallyPoint, e.transform.position);
+                float d = GetTargetDistance(rallyPoint, e);
                 if (d <= GetAggroRadius(e) && d < bestDist)
                 {
                     bestDist = d;
@@ -215,6 +215,14 @@ namespace CatDogTD
             }
 
             return best;
+        }
+
+        // Quái bay ở lane cao: chỉ xét khoảng cách ngang để knight còn bắt được.
+        private static float GetTargetDistance(Vector3 from, Enemy target)
+        {
+            if (target != null && target.IsFlying)
+                return Mathf.Abs(target.transform.position.x - from.x);
+            return Vector2.Distance(from, target.transform.position);
         }
 
         private float GetAggroRadius(Enemy enemy)

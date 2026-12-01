@@ -63,8 +63,21 @@ namespace CatDogTD
         private void Start()
         {
             AutoDetectLevelFromScene();
+            LoadCampaignWaveConfig();
             OnWaveChanged?.Invoke(0, TotalWaves);
             OnCanCallNextWaveChanged?.Invoke(TotalWaves > 0);
+        }
+
+        private void LoadCampaignWaveConfig()
+        {
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (!sceneName.StartsWith("CampaignLevel", StringComparison.OrdinalIgnoreCase)) return;
+
+            WaveData campaignWaves = Resources.Load<WaveData>($"CampaignWaves/CampaignLevel{CampaignConfig.SelectedLevel:D2}_Waves");
+            if (campaignWaves != null)
+                waveConfig = campaignWaves;
+            else
+                Debug.LogWarning($"[WaveSpawner] Khong co WaveData rieng cho man {CampaignConfig.SelectedLevel}; dung WaveData trong scene.");
         }
 
         private void AutoDetectLevelFromScene()
@@ -347,7 +360,6 @@ namespace CatDogTD
 
         private List<EnemyData> GetBossesForLevel(int level)
         {
-            // Level 5: chỉ spawn RatBoss, xóa toàn bộ boss khác
             if (level == 5)
             {
                 var ratBoss = bossRoster?.FirstOrDefault(b => b != null && b.enemyName != null && b.enemyName.Contains("RatBoss"));
@@ -369,20 +381,15 @@ namespace CatDogTD
                 return new List<EnemyData>();
             }
 
-            var shuffled = new List<EnemyData>(bossRoster);
-            for (int i = shuffled.Count - 1; i > 0; i--)
-            {
-                int j = UnityEngine.Random.Range(0, i + 1);
-                (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
-            }
-
             var selected = new List<EnemyData>(bossCount);
+            int leadOrder = level == 5 ? 4 : (level == 40 ? 0 : ((level / 5) - 2) % bossRoster.Length);
+            if (leadOrder < 0) leadOrder += bossRoster.Length;
             for (int i = 0; i < bossCount; i++)
-                selected.Add(shuffled[i]);
-
-            // Level 40 is the finale: show the full roster in a consistent order.
-            if (level == 40)
-                selected.Sort((a, b) => a.bossOrder.CompareTo(b.bossOrder));
+            {
+                int order = (leadOrder + i) % bossRoster.Length;
+                EnemyData boss = bossRoster.FirstOrDefault(b => b != null && b.bossOrder == order);
+                if (boss != null) selected.Add(boss);
+            }
             return selected;
         }
 
@@ -391,7 +398,7 @@ namespace CatDogTD
             if (level % 5 != 0 || bossRoster == null || bossRoster.Length == 0) return 0;
 
             int count = level == 25 ? 2 : (level == 30 || level == 35 ? 3 : 1);
-            if (level == 40) count = 4;
+            if (level == 40) count = bossRoster.Length;
             return Mathf.Min(count, bossRoster.Length);
         }
 

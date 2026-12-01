@@ -675,6 +675,8 @@ namespace CatDogTD.EditorTools
         {
             if (!CheckRequiredAssets()) return;
 
+            CampaignWaveBuilder.BuildCampaignWaveData();
+
             var waveData = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset");
             if (waveData == null)
             {
@@ -722,7 +724,9 @@ namespace CatDogTD.EditorTools
                 }
 
                 var scene = EditorSceneManager.OpenScene(outputPath, OpenSceneMode.Single);
-                ConfigureCampaignScene(level, waveData);
+                WaveData levelWaveData = AssetDatabase.LoadAssetAtPath<WaveData>(
+                    $"Assets/Resources/CampaignWaves/CampaignLevel{level:D2}_Waves.asset") ?? waveData;
+                ConfigureCampaignScene(level, levelWaveData);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene, outputPath))
                     Debug.LogError($"[CampaignBuilder] Không lưu được {outputPath}.");

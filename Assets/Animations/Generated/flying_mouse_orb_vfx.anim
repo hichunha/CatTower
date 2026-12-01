@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: mouse_bird_death
+  m_Name: flying_mouse_orb_vfx
   serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
@@ -21,23 +21,21 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 8676459333156546899, guid: e18c4c942652c274a8f6428b579c056d, type: 3}
-    - time: 0.1
-      value: {fileID: 5978544343981929155, guid: 1850cdcf523386b418133f7d4a65a70b, type: 3}
-    - time: 0.2
-      value: {fileID: -1754590133669441247, guid: 7fd54a83d3a306e4bbafb195a33c635a, type: 3}
-    - time: 0.3
-      value: {fileID: -6003578155853405587, guid: 6027b3e4aa34a63419716f8de7723985, type: 3}
-    - time: 0.4
-      value: {fileID: 2971522207539140922, guid: 9958deb2385d0e24c94e714c76f81e6d, type: 3}
-    - time: 0.5
-      value: {fileID: -5963915659844894845, guid: 344e62f8bc9bd8340a40145e11d2521a, type: 3}
+      value: {fileID: -4992253644556689869, guid: bc2a853eb4f0ab046801bf4b79aa69dc, type: 3}
+    - time: 0.083333336
+      value: {fileID: -4401301813345325102, guid: d6b364bc6aa68ab499d83b48b6ba6913, type: 3}
+    - time: 0.16666667
+      value: {fileID: 8985607571861951310, guid: cee3dab2a494a1845a110349db552cf4, type: 3}
+    - time: 0.25
+      value: {fileID: 7862977649972383733, guid: 611af14b1e4e2b64e8f6cd872301713e, type: 3}
+    - time: 0.33333334
+      value: {fileID: 8143933528221130230, guid: c4d82d300976ad745b47c7a83170f42e, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 10
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -55,23 +53,22 @@ AnimationClip:
       isSerializeReferenceCurve: 0
       metaData: 0
     pptrCurveMapping:
-    - {fileID: 8676459333156546899, guid: e18c4c942652c274a8f6428b579c056d, type: 3}
-    - {fileID: 5978544343981929155, guid: 1850cdcf523386b418133f7d4a65a70b, type: 3}
-    - {fileID: -1754590133669441247, guid: 7fd54a83d3a306e4bbafb195a33c635a, type: 3}
-    - {fileID: -6003578155853405587, guid: 6027b3e4aa34a63419716f8de7723985, type: 3}
-    - {fileID: 2971522207539140922, guid: 9958deb2385d0e24c94e714c76f81e6d, type: 3}
-    - {fileID: -5963915659844894845, guid: 344e62f8bc9bd8340a40145e11d2521a, type: 3}
+    - {fileID: -4992253644556689869, guid: bc2a853eb4f0ab046801bf4b79aa69dc, type: 3}
+    - {fileID: -4401301813345325102, guid: d6b364bc6aa68ab499d83b48b6ba6913, type: 3}
+    - {fileID: 8985607571861951310, guid: cee3dab2a494a1845a110349db552cf4, type: 3}
+    - {fileID: 7862977649972383733, guid: 611af14b1e4e2b64e8f6cd872301713e, type: 3}
+    - {fileID: 8143933528221130230, guid: c4d82d300976ad745b47c7a83170f42e, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.6
+    m_StopTime: 0.4166667
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
     m_HasAdditiveReferencePose: 0
-    m_LoopTime: 0
+    m_LoopTime: 1
     m_LoopBlend: 0
     m_LoopBlendOrientation: 0
     m_LoopBlendPositionY: 0

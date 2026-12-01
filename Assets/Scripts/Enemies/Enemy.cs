@@ -104,7 +104,7 @@ namespace CatDogTD
             campaignArmorScale = 1f + (campaignLevel.levelNumber - 1) * 0.01f;
             scaledGoldReward = Mathf.Max(1, Mathf.RoundToInt(data.goldReward * (1f + (campaignLevel.levelNumber - 1) * 0.008f)));
             currentBossSkillInterval = Mathf.Max(4f, data.bossSkillInterval * (1f - (campaignLevel.levelNumber - 1) * 0.0035f));
-            bossSkillCooldown = data.isBoss ? Mathf.Max(2f, currentBossSkillInterval * 0.55f) : 0f;
+            bossSkillCooldown = data.isBoss ? Mathf.Max(1.5f, currentBossSkillInterval * 0.25f) : 0f;
             InitHealth(data.maxHP * hpMultiplier);
 
             if (spriteRenderer != null)
