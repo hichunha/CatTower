@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CatDogTD
@@ -330,6 +331,20 @@ namespace CatDogTD
 
         private List<EnemyData> GetBossesForLevel(int level)
         {
+            // Level 5: chỉ spawn RatBoss, xóa toàn bộ boss khác
+            if (level == 5)
+            {
+                var ratBoss = bossRoster?.FirstOrDefault(b => b != null && b.enemyName != null && b.enemyName.Contains("RatBoss"));
+                if (ratBoss != null)
+                    return new List<EnemyData> { ratBoss };
+                // Fallback: tìm theo bossOrder = 4 (RatBoss)
+                ratBoss = bossRoster?.FirstOrDefault(b => b != null && b.bossOrder == 4);
+                if (ratBoss != null)
+                    return new List<EnemyData> { ratBoss };
+                Debug.LogError("[WaveSpawner] Không tìm thấy RatBoss trong Resources/Bosses. Hãy chạy Tools > CatDog TD > 11. Build Boss Assets & Animations.");
+                return new List<EnemyData>();
+            }
+
             int bossCount = GetBossCountForLevel(level);
             if (bossCount == 0)
             {

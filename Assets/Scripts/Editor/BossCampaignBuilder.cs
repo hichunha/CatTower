@@ -35,7 +35,8 @@ namespace CatDogTD.EditorTools
             new BossDefinition { id = "rat_king", displayName = "Vua Chuột Hoàng Kim", order = 0, hp = 1900f, speed = 1.15f, armor = 8f, baseDamage = 3, gold = 120, scale = 1.1f, skillInterval = 8f, skill = BossSkillType.RatKingRally, attack = AttackMotionType.Throw },
             new BossDefinition { id = "rat_mage", displayName = "Pháp Sư Hắc Ám", order = 1, hp = 1450f, speed = 1.3f, armor = 4f, baseDamage = 3, gold = 115, scale = 1.08f, skillInterval = 7f, skill = BossSkillType.ArcaneBlast, attack = AttackMotionType.Shoot },
             new BossDefinition { id = "rat_plague", displayName = "Chúa Dịch Bệnh", order = 2, hp = 1750f, speed = 1.05f, armor = 6f, baseDamage = 2, gold = 125, scale = 1.12f, skillInterval = 9f, skill = BossSkillType.PlagueBurst, attack = AttackMotionType.Throw },
-            new BossDefinition { id = "rat_steel", displayName = "Đại Tướng Thép", order = 3, hp = 2600f, speed = 0.9f, armor = 14f, baseDamage = 4, gold = 150, scale = 1.15f, skillInterval = 10f, skill = BossSkillType.SteelCharge, attack = AttackMotionType.Slash }
+            new BossDefinition { id = "rat_steel", displayName = "Đại Tướng Thép", order = 3, hp = 2600f, speed = 0.9f, armor = 14f, baseDamage = 4, gold = 150, scale = 1.15f, skillInterval = 10f, skill = BossSkillType.SteelCharge, attack = AttackMotionType.Slash },
+            new BossDefinition { id = "rat_boss", displayName = "RatBoss - Chúa Tể Bóng Tối", order = 4, hp = 3200f, speed = 0.85f, armor = 16f, baseDamage = 5, gold = 200, scale = 1.2f, skillInterval = 8f, skill = BossSkillType.ArcaneBlast, attack = AttackMotionType.Shoot }
         };
 
         [MenuItem("Tools/CatDog TD/11. Build Boss Assets & Animations")]
@@ -49,10 +50,25 @@ namespace CatDogTD.EditorTools
             var projectile = AssetDatabase.LoadAssetAtPath<Projectile>("Assets/Prefabs/Proj_RatOrb.prefab");
             foreach (BossDefinition boss in Bosses)
             {
-                var svg = LoadSprite($"{SvgFolder}/{boss.id}.svg");
-                var idleFrames = LoadFrames(boss.id, "idle");
-                var attackFrames = LoadFrames(boss.id, "attack");
-                var skillFrames = LoadFrames(boss.id, "skill");
+                Sprite[] idleFrames, attackFrames, skillFrames, deathFrames;
+                Sprite svg;
+
+                if (boss.id == "rat_boss")
+                {
+                    svg = LoadSprite($"{SvgFolder}/BossMouse/RatBoss/walk/walk_01.png");
+                    idleFrames = LoadFolderFrames("BossMouse/RatBoss", "walk");
+                    attackFrames = LoadFolderFrames("BossMouse/RatBoss", "attack");
+                    skillFrames = LoadFolderFrames("BossMouse/RatBoss", "skill");
+                    deathFrames = LoadFolderFrames("BossMouse/RatBoss", "death");
+                }
+                else
+                {
+                    svg = LoadSprite($"{SvgFolder}/{boss.id}.svg");
+                    idleFrames = LoadFrames(boss.id, "idle");
+                    attackFrames = LoadFrames(boss.id, "attack");
+                    skillFrames = LoadFrames(boss.id, "skill");
+                    deathFrames = null;
+                }
 
                 if (svg == null || idleFrames.Length == 0 || attackFrames.Length == 0 || skillFrames.Length == 0)
                 {
@@ -63,10 +79,10 @@ namespace CatDogTD.EditorTools
                 string idlePath = CreateSpriteClip(boss.id, "Idle", idleFrames, true, 8f);
                 string attackPath = CreateSpriteClip(boss.id, "Attack", attackFrames, false, 12f);
                 string skillPath = CreateSpriteClip(boss.id, "Skill", skillFrames, false, 12f);
-                // The impact sheets are radial flash VFX, not frames of the boss character.
-                // Keep the sprite stable on hit; use two idle frames for the unused Hit state.
                 string hitPath = CreateSpriteClip(boss.id, "Hit", idleFrames.Take(2).ToArray(), false, 8f);
-                string deathPath = CreateDeathClip(boss);
+                string deathPath = boss.id == "rat_boss" && deathFrames != null && deathFrames.Length > 0
+                    ? CreateSpriteClip(boss.id, "Die", deathFrames, false, 12f)
+                    : CreateDeathClip(boss);
                 var controller = CreateBossController(boss.id, idlePath, attackPath, skillPath, hitPath, deathPath);
 
                 string dataPath = $"{ResourceFolder}/Enemy_Boss_{boss.id}.asset";
@@ -104,7 +120,7 @@ namespace CatDogTD.EditorTools
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            EditorUtility.DisplayDialog("Boss đã sẵn sàng", "Đã tạo 4 BossData, animation Idle/Attack/Skill/Hit/Die và Animator Controller. Boss sẽ được thêm vào wave cuối ở các màn bội số của 5.", "OK");
+            EditorUtility.DisplayDialog("Boss đã sẵn sàng", "Đã tạo 5 BossData (bao gồm RatBoss), animation Idle/Attack/Skill/Hit/Die và Animator Controller. Boss sẽ được thêm vào wave cuối ở các màn bội số của 5. Màn 5 chỉ spawn RatBoss.", "OK");
         }
 
         private static Sprite LoadSprite(string path)
@@ -124,6 +140,27 @@ namespace CatDogTD.EditorTools
                 .Where(sprite => sprite.rect.width >= 64f && sprite.rect.height >= 64f)
                 .OrderBy(sprite => FrameIndex(sprite.name))
                 .ToArray();
+        }
+
+        private static Sprite[] LoadFolderFrames(string folder, string action)
+        {
+            string path = $"{SvgFolder}/{folder}/{action}";
+            if (!AssetDatabase.IsValidFolder(path))
+                return Array.Empty<Sprite>();
+
+            var guids = AssetDatabase.FindAssets("t:Texture2D", new[] { path });
+            var sprites = new List<(int index, Sprite sprite)>();
+            foreach (var guid in guids)
+            {
+                var assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                var all = AssetDatabase.LoadAllAssetsAtPath(assetPath).OfType<Sprite>();
+                foreach (var sprite in all)
+                {
+                    if (sprite.rect.width < 64f || sprite.rect.height < 64f) continue;
+                    sprites.Add((FrameIndex(sprite.name), sprite));
+                }
+            }
+            return sprites.OrderBy(s => s.index).Select(s => s.sprite).ToArray();
         }
 
         private static int FrameIndex(string name)
