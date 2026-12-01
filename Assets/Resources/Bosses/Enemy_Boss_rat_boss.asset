@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_Boss_rat_boss
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "RatBoss - Ch\xFAa T\u1EC3 B\xF3ng T\u1ED1i"
+  isFlying: 0
+  maxHP: 3200
+  moveSpeed: 0.85
+  armor: 16
+  goldReward: 200
+  despawnOnReachBase: 0
+  damageToBase: 5
+  attackMotion: 0
+  attackRange: 3.3
+  attackInterval: 1.55
+  enemyProjectilePrefab: {fileID: 5189453400194041477, guid: 4b39db11f4babf44399a844b1d8bcf5d, type: 3}
+  showProjectileWhenAttackingBlocker: 0
+  randomizeMeleeAttackAnimation: 0
+  defaultSprite: {fileID: -47433778199439978, guid: 5039da5b16fff9d42931be16cc13c78e, type: 3}
+  animatorController: {fileID: 9100000, guid: db5e471f7c238d141bd130df49697755, type: 2}
+  visualScale: 1.2
+  isBoss: 1
+  bossOrder: 4
+  bossSkill: 1
+  bossSkillInterval: 8
+  defaultFacingLeft: 1

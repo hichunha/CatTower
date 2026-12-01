@@ -24,9 +24,11 @@ MonoBehaviour:
   attackRange: 0.9
   attackInterval: 1.15
   enemyProjectilePrefab: {fileID: 0}
-  defaultSprite: {fileID: 9119234571493461204, guid: 15edd4d773576e740a542ddcfc326d2f, type: 3}
+  showProjectileWhenAttackingBlocker: 0
+  randomizeMeleeAttackAnimation: 0
+  defaultSprite: {fileID: -8720604239425781572, guid: 15edd4d773576e740a542ddcfc326d2f, type: 3}
   animatorController: {fileID: 9100000, guid: b5c8f002206c8e94bbfee8837e3ee7d6, type: 2}
-  visualScale: 1.65
+  visualScale: 1.15
   isBoss: 1
   bossOrder: 3
   bossSkill: 3

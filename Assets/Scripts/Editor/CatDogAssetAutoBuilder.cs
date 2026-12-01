@@ -92,7 +92,7 @@ namespace CatDogTD.EditorTools
             ratFlyer.despawnOnReachBase = false;
             ratFlyer.showProjectileWhenAttackingBlocker = true;
             EditorUtility.SetDirty(ratFlyer);
-            var ratArcher = CreateEnemyData("Enemy_RatArcher", "Chuột Xạ Thủ", false, 80f, 1.6f, 0f, 20, 1, AttackMotionType.Shoot, 3.2f, 1.5f, ratArcherArrow, archerMouseIdleFrames[0], overrides["rat_archer"], defaultFacingLeft: false, visualScale: 0.35f);
+            var ratArcher = CreateEnemyData("Enemy_RatArcher", "Chuột Xạ Thủ", false, 80f, 1.6f, 0f, 20, 1, AttackMotionType.Shoot, 3.2f, 1.5f, ratArcherArrow, archerMouseIdleFrames[0], overrides["rat_archer"], defaultFacingLeft: false, visualScale: 0.28f);
             ratArcher.showProjectileWhenAttackingBlocker = true;
             EditorUtility.SetDirty(ratArcher);
             var ratMage = CreateEnemyData("Enemy_RatMage", "Chuột Pháp Sư", false, 130f, 1.4f, 2f, 28, 2, AttackMotionType.Throw, 3.0f, 1.8f, mageMouseBolt, mageMouseIdleFrames[0], overrides["rat_mage"], defaultFacingLeft: false, visualScale: 0.35f);
@@ -149,7 +149,7 @@ namespace CatDogTD.EditorTools
             data.enemyProjectilePrefab = mageMouseBolt;
             data.showProjectileWhenAttackingBlocker = true;
             data.defaultFacingLeft = false;
-            data.visualScale = 0.35f;
+            data.visualScale = 0.28f;
             EditorUtility.SetDirty(data);
 
             AssetDatabase.SaveAssets();

@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  452,
+  495
+ ],
+ "fps": 20,
+ "frames": 40,
+ "loop_seconds": 2.0,
+ "lantern_left": {
+  "sprite": "layers/den_trai.png",
+  "pivot_px_from_top_left": [
+   86,
+   222
+  ],
+  "swing_deg": 5
+ },
+ "lantern_right": {
+  "sprite": "layers/den_phai.png",
+  "pivot_px_from_top_left": [
+   365,
+   222
+  ],
+  "swing_deg": 5
+ },
+ "top_crystal": {
+  "sprite": "layers/tinh_the_dinh.png",
+  "pivot_px_from_top_left": [
+   227,
+   99
+  ],
+  "scale_pulse": 0.04
+ },
+ "base": "layers/thap_bang_nen.png",
+ "glow_mask": "layers/mat_na_phat_sang.png"
+}
