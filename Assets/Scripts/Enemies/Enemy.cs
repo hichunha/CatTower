@@ -13,7 +13,7 @@ namespace CatDogTD
     {
         private const float StageMovementSpeedScale = 0.8f;
         // Giữ quái gần đường đi chính khi giao chiến với KnightDefender.
-        private const float MaxPathLeash = 1.1f;
+        private const float MaxPathLeash = 0.6f;
         // Nếu sprite quái mặc định nhìn sang PHẢI, set false. Mặc định true (nhìn sang trái).
         [Header("Sprite Direction")]
         [SerializeField] private bool defaultFacingLeft = true;

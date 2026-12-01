@@ -667,10 +667,10 @@ namespace CatDogTD.EditorTools
 
             return new Dictionary<string, AnimationClip>
             {
-                ["flying_mouse_fly"] = CreateSpriteClip("flying_mouse_fly", flyFrames, 10f, true),
-                ["flying_mouse_attack"] = CreateSpriteClip("flying_mouse_attack", attackFrames, 10f, false),
-                ["flying_mouse_orb_vfx"] = CreateSpriteClip("flying_mouse_orb_vfx", orbFrames, 12f, true),
-                ["flying_mouse_death"] = CreateSpriteClip("flying_mouse_death", deathFrames, 10f, false)
+                ["flying_mouse_fly"] = CreateSpriteClip("flying_mouse_fly", flyFrames, 6f, true),
+                ["flying_mouse_attack"] = CreateSpriteClip("flying_mouse_attack", attackFrames, 6f, false),
+                ["flying_mouse_orb_vfx"] = CreateSpriteClip("flying_mouse_orb_vfx", orbFrames, 8f, true),
+                ["flying_mouse_death"] = CreateSpriteClip("flying_mouse_death", deathFrames, 7f, false)
             };
         }
 
@@ -696,13 +696,13 @@ namespace CatDogTD.EditorTools
         {
             string path = $"{PrefabDir}/Proj_BirdEnergyBolt.prefab";
             var go = new GameObject("Proj_BirdEnergyBolt");
-            go.transform.localScale = Vector3.one * 0.35f;
+            go.transform.localScale = Vector3.one * 0.55f;
 
             var spriteRenderer = go.AddComponent<SpriteRenderer>();
             spriteRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/mage_orb.png");
             if (spriteRenderer.sprite == null)
                 throw new InvalidOperationException("Could not load the energy projectile sprite.");
-            spriteRenderer.color = new Color(0.6f, 1f, 0.55f, 1f);
+            spriteRenderer.color = new Color(0.75f, 1f, 0.7f, 1f);
             spriteRenderer.sortingOrder = 30;
 
             var projectile = go.AddComponent<Projectile>();
