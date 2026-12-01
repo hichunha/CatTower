@@ -1,0 +1,821 @@
+fileFormatVersion: 2
+guid: c4d82d300976ad745b47c7a83170f42e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1945243435720766572
+    second: energy_orb_05_0
+  - first:
+      213: -8610479908583406415
+    second: energy_orb_05_1
+  - first:
+      213: 1507086669595306643
+    second: energy_orb_05_2
+  - first:
+      213: 7796952419772287978
+    second: energy_orb_05_3
+  - first:
+      213: 5412070504564982519
+    second: energy_orb_05_4
+  - first:
+      213: 8143933528221130230
+    second: energy_orb_05_5
+  - first:
+      213: 283011482684619103
+    second: energy_orb_05_6
+  - first:
+      213: -1339778510496272167
+    second: energy_orb_05_7
+  - first:
+      213: 7020960673612169842
+    second: energy_orb_05_8
+  - first:
+      213: -8328651258181842453
+    second: energy_orb_05_9
+  - first:
+      213: 5412992090134411482
+    second: energy_orb_05_10
+  - first:
+      213: 3972872170823230850
+    second: energy_orb_05_11
+  - first:
+      213: 6377075092450041914
+    second: energy_orb_05_12
+  - first:
+      213: 669026099195100049
+    second: energy_orb_05_13
+  - first:
+      213: -1734029039760443999
+    second: energy_orb_05_14
+  - first:
+      213: -7125611066090831490
+    second: energy_orb_05_15
+  - first:
+      213: 6247881136275777469
+    second: energy_orb_05_16
+  - first:
+      213: 8051924021844478049
+    second: energy_orb_05_17
+  - first:
+      213: -550712479829321868
+    second: energy_orb_05_18
+  - first:
+      213: 5030206741829782406
+    second: energy_orb_05_19
+  - first:
+      213: 4294860505507040641
+    second: energy_orb_05_20
+  - first:
+      213: 6836532197142832874
+    second: energy_orb_05_21
+  - first:
+      213: -5440093970132547677
+    second: energy_orb_05_22
+  - first:
+      213: -8848724697309391341
+    second: energy_orb_05_23
+  - first:
+      213: 7051685843450240941
+    second: energy_orb_05_24
+  - first:
+      213: 2360505659557159668
+    second: energy_orb_05_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: energy_orb_05_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 113
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b043cc66b1105e0800000000000000
+      internalID: -1945243435720766572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 122
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b48f37b42e618880800000000000000
+      internalID: -8610479908583406415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_2
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 122
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a64f2575f3ae410800000000000000
+      internalID: 1507086669595306643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_3
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 124
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb462f6ae6543c60800000000000000
+      internalID: 7796952419772287978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_4
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 80
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f207f313798b1b40800000000000000
+      internalID: 5412070504564982519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_5
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 59
+        width: 69
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd93004560150170800000000000000
+      internalID: 8143933528221130230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_6
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 108
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59f5cca1757de300800000000000000
+      internalID: 283011482684619103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_7
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 96
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0fa2c0b86286de0800000000000000
+      internalID: -1339778510496272167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_8
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 86
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27204a4b8867f6160800000000000000
+      internalID: 7020960673612169842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_9
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 63
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be906f9cecfaa6c80800000000000000
+      internalID: -8328651258181842453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_10
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 45
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8f57070afce1b40800000000000000
+      internalID: 5412992090134411482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_11
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 65
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28524ffa03a722730800000000000000
+      internalID: 3972872170823230850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_12
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 48
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30e977620cef7850800000000000000
+      internalID: 6377075092450041914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_13
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 50
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b3dfb41bbd84900800000000000000
+      internalID: 669026099195100049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_14
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 54
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5fdde86cd7fe7e0800000000000000
+      internalID: -1734029039760443999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_15
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 54
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71401e0d7ebc1d90800000000000000
+      internalID: -7125611066090831490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_16
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 14
+        width: 45
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7e49e6acee4b650800000000000000
+      internalID: 6247881136275777469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_17
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 27
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1688978ac3e2ebf60800000000000000
+      internalID: 8051924021844478049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_18
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 23
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477166adae97b58f0800000000000000
+      internalID: -550712479829321868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_19
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 30
+        width: 10
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b0a896162eec540800000000000000
+      internalID: 5030206741829782406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 32
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d0a96efd86a9b30800000000000000
+      internalID: 4294860505507040641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_21
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 3
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae62832dfcd30ee50800000000000000
+      internalID: 6836532197142832874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_22
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 3
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a741856b57e084b0800000000000000
+      internalID: -5440093970132547677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_23
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 19
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316d5a535c3033580800000000000000
+      internalID: -8848724697309391341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_24
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 10
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf9086c9ee9cd160800000000000000
+      internalID: 7051685843450240941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: energy_orb_05_25
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 10
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f22430146332c020800000000000000
+      internalID: 2360505659557159668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      energy_orb_05_0: -1945243435720766572
+      energy_orb_05_1: -8610479908583406415
+      energy_orb_05_10: 5412992090134411482
+      energy_orb_05_11: 3972872170823230850
+      energy_orb_05_12: 6377075092450041914
+      energy_orb_05_13: 669026099195100049
+      energy_orb_05_14: -1734029039760443999
+      energy_orb_05_15: -7125611066090831490
+      energy_orb_05_16: 6247881136275777469
+      energy_orb_05_17: 8051924021844478049
+      energy_orb_05_18: -550712479829321868
+      energy_orb_05_19: 5030206741829782406
+      energy_orb_05_2: 1507086669595306643
+      energy_orb_05_20: 4294860505507040641
+      energy_orb_05_21: 6836532197142832874
+      energy_orb_05_22: -5440093970132547677
+      energy_orb_05_23: -8848724697309391341
+      energy_orb_05_24: 7051685843450240941
+      energy_orb_05_25: 2360505659557159668
+      energy_orb_05_3: 7796952419772287978
+      energy_orb_05_4: 5412070504564982519
+      energy_orb_05_5: 8143933528221130230
+      energy_orb_05_6: 283011482684619103
+      energy_orb_05_7: -1339778510496272167
+      energy_orb_05_8: 7020960673612169842
+      energy_orb_05_9: -8328651258181842453
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

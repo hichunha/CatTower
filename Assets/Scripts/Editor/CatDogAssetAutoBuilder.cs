@@ -26,7 +26,7 @@ namespace CatDogTD.EditorTools
         private const string DataDir = "Assets/Data";
         private const string KnightMouseDir = "Assets/Art/SVGs/KnightMouse";
         private const string MageMouseDir = "Assets/Art/SVGs/MageMouse";
-        private const string MouseBirdDir = "Assets/Art/SVGs/MouseBird";
+        private const string FlyingMouseDir = "Assets/Art/SVGs/FlyingMouse";
         private const string ArcherMouseDir = "Assets/Art/SVGs/ArcherMouse";
         private const string DogRiderMouseDir = "Assets/Art/SVGs/DogRiderMouse";
 
@@ -49,8 +49,8 @@ namespace CatDogTD.EditorTools
             var mageMouseClips = BuildMageMouseClips(out List<Sprite> mageMouseIdleFrames);
             foreach (var clip in mageMouseClips)
                 clips[clip.Key] = clip.Value;
-            var mouseBirdClips = BuildMouseBirdClips(out List<Sprite> mouseBirdFlyFrames);
-            foreach (var clip in mouseBirdClips)
+            var flyingMouseClips = BuildFlyingMouseClips(out List<Sprite> flyingMouseFlyFrames);
+            foreach (var clip in flyingMouseClips)
                 clips[clip.Key] = clip.Value;
             var archerMouseClips = BuildArcherMouseClips(out List<Sprite> archerMouseIdleFrames);
             foreach (var clip in archerMouseClips)
@@ -513,10 +513,10 @@ namespace CatDogTD.EditorTools
         }
 
         // Clip keys (được tạo mỗi lần chạy builder):
-        //   mouse_bird_fly           → Idle + Walk (bay)
-        //   mouse_bird_attack_beam   → Attack (bắn tia năng lượng)
-        //   mouse_bird_beam_vfx      → hiệu ứng beam
-        //   mouse_bird_death         → Die
+        //   flying_mouse_fly         → Idle + Walk (bay)
+        //   flying_mouse_attack      → Attack (chuẩn bị bắn)
+        //   flying_mouse_orb_vfx     → hiệu ứng orb năng lượng
+        //   flying_mouse_death       → Die
         private static Dictionary<string, AnimationClip> BuildArcherMouseClips(out List<Sprite> idleFrames)
         {
             idleFrames = LoadArcherMouseFrames("01_Idle", "01_idle_", 6);
@@ -658,33 +658,34 @@ namespace CatDogTD.EditorTools
             }
         }
 
-        private static Dictionary<string, AnimationClip> BuildMouseBirdClips(out List<Sprite> flyFrames)
+        private static Dictionary<string, AnimationClip> BuildFlyingMouseClips(out List<Sprite> flyFrames)
         {
-            flyFrames = LoadMouseBirdFrames("01_Fly_Idle", "01_fly_idle_", 6);
-            List<Sprite> beamFrames = LoadMouseBirdFrames("02_Mouth_Beam_Attack", "02_mouth_beam_attack_", 4);
-            List<Sprite> deathFrames = LoadMouseBirdFrames("03_Death_Ghost", "03_death_ghost_", 6);
+            flyFrames = LoadFlyingMouseFrames("fly", "fly_", 6);
+            List<Sprite> attackFrames = LoadFlyingMouseFrames("prepare_attack", "prepare_attack_", 6);
+            List<Sprite> orbFrames = LoadFlyingMouseFrames("energy_orb", "energy_orb_", 5);
+            List<Sprite> deathFrames = LoadFlyingMouseFrames("death", "death_", 6);
 
             return new Dictionary<string, AnimationClip>
             {
-                ["mouse_bird_fly"] = CreateSpriteClip("mouse_bird_fly", flyFrames, 10f, true),
-                ["mouse_bird_attack_beam"] = CreateSpriteClip("mouse_bird_attack_beam", beamFrames, 10f, false),
-                ["mouse_bird_beam_vfx"] = CreateSpriteClip("mouse_bird_beam_vfx", beamFrames, 12f, true),
-                ["mouse_bird_death"] = CreateSpriteClip("mouse_bird_death", deathFrames, 10f, false)
+                ["flying_mouse_fly"] = CreateSpriteClip("flying_mouse_fly", flyFrames, 10f, true),
+                ["flying_mouse_attack"] = CreateSpriteClip("flying_mouse_attack", attackFrames, 10f, false),
+                ["flying_mouse_orb_vfx"] = CreateSpriteClip("flying_mouse_orb_vfx", orbFrames, 12f, true),
+                ["flying_mouse_death"] = CreateSpriteClip("flying_mouse_death", deathFrames, 10f, false)
             };
         }
 
-        private static List<Sprite> LoadMouseBirdFrames(string actionFolder, string prefix, int count)
+        private static List<Sprite> LoadFlyingMouseFrames(string actionFolder, string prefix, int count)
         {
             var frames = new List<Sprite>(count);
             for (int i = 1; i <= count; i++)
             {
-                string path = $"{MouseBirdDir}/{actionFolder}/{prefix}{i:D2}.png";
+                string path = $"{FlyingMouseDir}/{actionFolder}/{prefix}{i:D2}.png";
                 Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path)
                     .OfType<Sprite>()
                     .OrderByDescending(candidate => candidate.rect.width * candidate.rect.height)
                     .FirstOrDefault();
                 if (sprite == null)
-                    throw new InvalidOperationException($"Missing MouseBird sprite at {path}.");
+                    throw new InvalidOperationException($"Missing FlyingMouse sprite at {path}.");
                 frames.Add(sprite);
             }
 
@@ -717,12 +718,12 @@ namespace CatDogTD.EditorTools
             return prefab.GetComponent<Projectile>();
         }
 
-        [MenuItem("Tools/CatDog TD/Update Rat Flyer to MouseBird")]
-        public static void UpdateRatFlyerToMouseBird()
+        [MenuItem("Tools/CatDog TD/Update Rat Flyer to FlyingMouse")]
+        public static void UpdateRatFlyerToFlyingMouse()
         {
             AssetDatabase.Refresh();
 
-            var clips = BuildMouseBirdClips(out List<Sprite> flyFrames);
+            var clips = BuildFlyingMouseClips(out List<Sprite> flyFrames);
             string dataPath = $"{DataDir}/Enemy_RatFlyer.asset";
             var data = AssetDatabase.LoadAssetAtPath<EnemyData>(dataPath);
             if (data == null)
@@ -733,11 +734,11 @@ namespace CatDogTD.EditorTools
             if (animatorOverride == null)
                 throw new InvalidOperationException($"Could not load animator override at {overridePath}.");
 
-            SetOverrideClip(animatorOverride, "Idle", clips, "mouse_bird_fly");
-            SetOverrideClip(animatorOverride, "Walk", clips, "mouse_bird_fly");
-            SetOverrideClip(animatorOverride, "Attack", clips, "mouse_bird_attack_beam");
-            SetOverrideClip(animatorOverride, "Hit", clips, "mouse_bird_fly");
-            SetOverrideClip(animatorOverride, "Die", clips, "mouse_bird_death");
+            SetOverrideClip(animatorOverride, "Idle", clips, "flying_mouse_fly");
+            SetOverrideClip(animatorOverride, "Walk", clips, "flying_mouse_fly");
+            SetOverrideClip(animatorOverride, "Attack", clips, "flying_mouse_attack");
+            SetOverrideClip(animatorOverride, "Hit", clips, "flying_mouse_fly");
+            SetOverrideClip(animatorOverride, "Die", clips, "flying_mouse_death");
             EditorUtility.SetDirty(animatorOverride);
 
             data.enemyName = "Chuột Cánh Dơi";
@@ -746,7 +747,7 @@ namespace CatDogTD.EditorTools
             data.attackRange = 3f;
             data.defaultSprite = flyFrames[0];
             data.animatorController = animatorOverride;
-            data.visualScale = 0.35f;
+            data.visualScale = 0.33f;
             data.defaultFacingLeft = false;
             data.enemyProjectilePrefab = BuildBirdEnergyBoltPrefab();
             data.showProjectileWhenAttackingBlocker = true;
@@ -754,13 +755,31 @@ namespace CatDogTD.EditorTools
 
             AssetDatabase.SaveAssets();
             DeleteObsoleteRatFlyerClips();
+            DeleteObsoleteMouseBirdClips();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
             EditorUtility.DisplayDialog(
-                "MouseBird đã cập nhật",
-                "Rat Flyer đã dùng hoạt ảnh Fly, Beam Attack và Death Ghost của MouseBird, kèm đạn tia năng lượng.",
+                "FlyingMouse đã cập nhật",
+                "Rat Flyer đã dùng hoạt ảnh Fly, Prepare Attack và Death của FlyingMouse, kèm đạn năng lượng.",
                 "OK");
+        }
+
+        private static void DeleteObsoleteMouseBirdClips()
+        {
+            string[] clipNames =
+            {
+                "mouse_bird_fly",
+                "mouse_bird_attack_beam",
+                "mouse_bird_beam_vfx",
+                "mouse_bird_death"
+            };
+            foreach (string clipName in clipNames)
+            {
+                string path = $"{AnimDir}/{clipName}.anim";
+                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(path) != null)
+                    AssetDatabase.DeleteAsset(path);
+            }
         }
 
         private static void DeleteObsoleteRatFlyerClips()
@@ -1185,11 +1204,11 @@ namespace CatDogTD.EditorTools
 
                 if (rk == "rat_flyer")
                 {
-                    SetOverrideClip(ovr, "Idle", clips, "mouse_bird_fly");
-                    SetOverrideClip(ovr, "Walk", clips, "mouse_bird_fly");
-                    SetOverrideClip(ovr, "Attack", clips, "mouse_bird_attack_beam");
-                    SetOverrideClip(ovr, "Hit", clips, "mouse_bird_fly");
-                    SetOverrideClip(ovr, "Die", clips, "mouse_bird_death");
+                    SetOverrideClip(ovr, "Idle", clips, "flying_mouse_fly");
+                    SetOverrideClip(ovr, "Walk", clips, "flying_mouse_fly");
+                    SetOverrideClip(ovr, "Attack", clips, "flying_mouse_attack");
+                    SetOverrideClip(ovr, "Hit", clips, "flying_mouse_fly");
+                    SetOverrideClip(ovr, "Die", clips, "flying_mouse_death");
                     EditorUtility.SetDirty(ovr);
                     map[rk] = ovr;
                     continue;
