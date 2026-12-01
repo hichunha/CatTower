@@ -28,7 +28,7 @@ MonoBehaviour:
   randomizeMeleeAttackAnimation: 0
   defaultSprite: {fileID: -47433778199439978, guid: 5039da5b16fff9d42931be16cc13c78e, type: 3}
   animatorController: {fileID: 9100000, guid: db5e471f7c238d141bd130df49697755, type: 2}
-  visualScale: 1.2
+  visualScale: 0.5
   isBoss: 1
   bossOrder: 4
   bossSkill: 1

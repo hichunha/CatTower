@@ -12,6 +12,8 @@ namespace CatDogTD
     public class Enemy : CombatEntity
     {
         private const float StageMovementSpeedScale = 0.8f;
+        // Giữ quái gần đường đi chính khi giao chiến với KnightDefender.
+        private const float MaxPathLeash = 1.1f;
         // Nếu sprite quái mặc định nhìn sang PHẢI, set false. Mặc định true (nhìn sang trái).
         [Header("Sprite Direction")]
         [SerializeField] private bool defaultFacingLeft = true;
@@ -287,6 +289,7 @@ namespace CatDogTD
                     SetMovingAnim(true);
                     float speed = Data.moveSpeed * campaignSpeedScale * bossSpeedMultiplier * slowMultiplier * StageMovementSpeedScale;
                     transform.position = Vector3.MoveTowards(transform.position, attackPosition, speed * Time.deltaTime);
+                    ClampNearPath();
                     return;
                 }
             }
@@ -309,6 +312,40 @@ namespace CatDogTD
                 float defenderDamage = Mathf.Max(8f, ScaledBaseDamage * 12f);
                 CurrentBlocker.TakeDamage(defenderDamage);
                 attackCooldown = Mathf.Max(0.4f, Data.attackInterval);
+            }
+
+            ClampNearPath();
+        }
+
+        // Không cho quái rời quá xa đường đi chính (tính theo đoạn gần nhất trên path).
+        private void ClampNearPath()
+        {
+            if (pathPoints == null || pathPoints.Count < 2) return;
+
+            Vector3 nearest = pathPoints[0];
+            float bestSqr = float.MaxValue;
+            for (int i = 0; i < pathPoints.Count - 1; i++)
+            {
+                Vector3 a = pathPoints[i];
+                Vector3 b = pathPoints[i + 1];
+                Vector3 ab = b - a;
+                float lenSqr = ab.sqrMagnitude;
+                float t = lenSqr > 0.0001f
+                    ? Mathf.Clamp01(Vector3.Dot(transform.position - a, ab) / lenSqr)
+                    : 0f;
+                Vector3 proj = a + ab * t;
+                float dsqr = (transform.position - proj).sqrMagnitude;
+                if (dsqr < bestSqr)
+                {
+                    bestSqr = dsqr;
+                    nearest = proj;
+                }
+            }
+
+            if (bestSqr > MaxPathLeash * MaxPathLeash)
+            {
+                Vector3 dir = (transform.position - nearest).normalized;
+                transform.position = nearest + dir * MaxPathLeash;
             }
         }
 
@@ -607,20 +644,20 @@ namespace CatDogTD
                     foreach (Enemy enemy in activeEnemies)
                     {
                         if (enemy != null && enemy.IsAlive && enemy.Data != null && !enemy.Data.isBoss)
-                            enemy.ApplyBossRally(4f, 1.35f);
+                            enemy.ApplyBossRally(2.5f, 1.35f);
                     }
-                    ApplyBossRally(4f, 1.35f);
+                    ApplyBossRally(2.5f, 1.35f);
                     break;
                 case BossSkillType.ArcaneBlast:
-                    StartCoroutine(DealBossSkillDamage(0.65f, Mathf.Max(1, ScaledBaseDamage * 2), 1));
+                    StartCoroutine(DealBossSkillDamage(0.5f, Mathf.Max(1, ScaledBaseDamage * 2), 1));
                     break;
                 case BossSkillType.PlagueBurst:
-                    StartCoroutine(DealBossSkillDamage(0.9f, Mathf.Max(1, ScaledBaseDamage), 3));
+                    StartCoroutine(DealBossSkillDamage(0.7f, Mathf.Max(1, ScaledBaseDamage), 2));
                     break;
                 case BossSkillType.SteelCharge:
                     bossSpeedMultiplier = 1.7f;
                     bossArmorBonus = 2f;
-                    bossBuffTimer = 4f;
+                    bossBuffTimer = 2.5f;
                     break;
             }
         }
