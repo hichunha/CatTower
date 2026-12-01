@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Chuột Bộ Binh (Walking Rat Enemy) - Unity SVG Ready -->
+  <g id="shadow">
+    <ellipse cx="128" cy="230" rx="54" ry="12" fill="#141E14" fill-opacity="0.35"/>
+  </g>
+
+  <!-- Tail (curved right, matching TD hero tail silhouette) -->
+  <g id="tail">
+    <path d="M 164 188 C 194 190, 224 166, 224 134 C 224 114, 212 104, 206 110 C 201 115, 211 124, 209 138 C 206 158, 186 174, 162 175 Z"
+          fill="#E693A7" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 176 181 C 196 176, 212 161, 216 142"
+          fill="none" stroke="#F6BAC8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 193 175 L 195 180 M 208 161 L 213 164 M 218 143 L 223 144"
+          fill="none" stroke="#B86277" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Back / Left & Right Legs (marching pose) -->
+  <g id="legs">
+    <!-- Left leg (forward step) -->
+    <path d="M 96 196 L 92 216 C 85 218, 80 224, 86 227 L 112 227 C 115 227, 116 221, 112 218 L 112 196 Z"
+          fill="#E595A8" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 92 221 L 92 227 M 100 221 L 100 227" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Right leg (trailing step) -->
+    <path d="M 140 194 L 146 214 C 144 218, 146 224, 152 224 L 173 224 C 177 224, 177 217, 170 214 L 158 192 Z"
+          fill="#D47E93" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 157 218 L 157 224 M 165 218 L 165 224" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Body & Armor -->
+  <g id="body">
+    <!-- Main Torso -->
+    <path d="M 88 140 C 82 162, 82 198, 102 204 C 118 208, 142 208, 158 202 C 174 196, 174 162, 164 138 Z"
+          fill="#7A8291" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right shading on torso -->
+    <path d="M 152 142 C 163 162, 163 192, 150 202 C 164 199, 172 174, 164 140 Z"
+          fill="#5B6270"/>
+    <!-- Belly Patch -->
+    <path d="M 103 148 C 98 168, 102 196, 126 198 C 148 198, 153 168, 147 148 Z"
+          fill="#CFD5E0" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Leather Shoulder Harness Strap -->
+    <path d="M 96 140 L 156 194 L 146 202 L 88 150 Z"
+          fill="#6E462A" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- Studded Belt -->
+    <path d="M 87 180 C 112 188, 146 188, 168 179 L 168 192 C 146 200, 112 200, 88 192 Z"
+          fill="#5B3821" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Belt Buckle -->
+    <rect x="118" y="179" width="20" height="17" rx="3" fill="#F2B84B" stroke="#251D1A" stroke-width="2.5"/>
+    <rect x="123" y="184" width="10" height="7" rx="1" fill="#5B3821" stroke="#251D1A" stroke-width="1.5"/>
+
+    <!-- Iron Shoulder Pauldron (viewer's left) -->
+    <path d="M 74 146 C 72 132, 86 124, 102 130 C 106 140, 96 156, 80 156 Z"
+          fill="#99A3B4" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 79 144 C 81 135, 90 132, 97 134" fill="none" stroke="#DCE2EC" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="84" cy="148" r="2.2" fill="#251D1A"/>
+    <circle cx="94" cy="140" r="2.2" fill="#251D1A"/>
+  </g>
+
+  <!-- Left Arm & Small Spiked Buckler -->
+  <g id="arm_left_shield">
+    <!-- Left Arm -->
+    <path d="M 86 148 C 72 156, 68 168, 74 176 L 88 172 C 86 166, 88 158, 94 154 Z"
+          fill="#7A8291" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Buckler Shield -->
+    <ellipse cx="64" cy="168" rx="22" ry="26" fill="#6F492C" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="64" cy="168" rx="15" ry="19" fill="#8C5F3C" stroke="#251D1A" stroke-width="2"/>
+    <!-- Iron Rim & Center Boss -->
+    <circle cx="64" cy="168" r="7" fill="#A8B2C2" stroke="#251D1A" stroke-width="2.5"/>
+    <circle cx="62" cy="166" r="2.2" fill="#E3E8F0"/>
+    <!-- Little shield studs -->
+    <circle cx="64" cy="147" r="2" fill="#CFD5E0"/>
+    <circle cx="64" cy="189" r="2" fill="#CFD5E0"/>
+    <circle cx="46" cy="168" r="2" fill="#CFD5E0"/>
+    <circle cx="82" cy="168" r="2" fill="#CFD5E0"/>
+  </g>
+
+  <!-- Right Arm & Spiked Wooden Club -->
+  <g id="weapon_right">
+    <!-- Club (shifted cleanly clear of right ear & whiskers) -->
+    <path d="M 190 156 L 208 94 C 210 86, 224 88, 225 98 L 214 160 C 211 166, 192 164, 190 156 Z"
+          fill="#8A5734" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Club wood highlight -->
+    <path d="M 210 98 L 199 144" stroke="#AB7149" stroke-width="3" stroke-linecap="round"/>
+    <!-- Iron band on club -->
+    <path d="M 200 112 L 222 117 L 220 127 L 198 122 Z" fill="#9AA3B4" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Spikes on club -->
+    <polygon points="199,114 188,107 198,121" fill="#CFD5E0" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="222,118 234,117 220,126" fill="#CFD5E0" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="214,89 221,77 222,92" fill="#CFD5E0" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Right Arm & Paw gripping club -->
+    <path d="M 162 146 C 178 150, 192 156, 196 164 L 182 170 C 176 164, 168 160, 156 158 Z"
+          fill="#7A8291" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="198" cy="158" r="9" fill="#E695A8" stroke="#251D1A" stroke-width="2.8"/>
+    <path d="M 194 155 L 201 155 M 194 160 L 201 160" stroke="#251D1A" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Ears -->
+  <g id="ears">
+    <!-- Left Ear (with cute battle notch) -->
+    <path d="M 74 40 C 56 36, 46 54, 52 72 C 57 86, 74 92, 88 84 C 98 76, 98 54, 86 44 L 80 51 L 77 42 Z"
+          fill="#7A8291" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 74 51 C 62 50, 56 61, 60 72 C 64 81, 75 84, 83 78 C 89 72, 89 60, 81 54 Z"
+          fill="#F2A0B3" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 65 62 C 63 68, 66 75, 73 77" fill="none" stroke="#D97C93" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Right Ear -->
+    <ellipse cx="174" cy="64" rx="22" ry="24" transform="rotate(18 174 64)"
+             fill="#7A8291" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="173" cy="65" rx="14" ry="16" transform="rotate(18 173 65)"
+             fill="#F2A0B3" stroke="#251D1A" stroke-width="2"/>
+    <path d="M 178 58 C 183 64, 181 73, 174 77" fill="none" stroke="#D97C93" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Head & Bandit Bandana -->
+  <g id="head">
+    <!-- Head Base -->
+    <path d="M 76 96 C 74 64, 98 48, 128 48 C 158 48, 182 64, 180 96 C 179 124, 158 144, 128 144 C 98 144, 77 124, 76 96 Z"
+          fill="#7A8291" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Subtle head right shadow -->
+    <path d="M 156 58 C 174 70, 178 96, 170 120 C 163 132, 152 138, 140 142 C 162 140, 179 122, 180 96 C 181 74, 170 62, 156 58 Z"
+          fill="#5B6270"/>
+
+    <!-- Crimson Bandit Headband / Bandana -->
+    <!-- Flowing bandana tails on right -->
+    <path d="M 174 64 L 198 54 L 192 66 L 204 72 L 176 74 Z"
+          fill="#B32D2D" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Headband wrap across forehead -->
+    <path d="M 78 78 C 96 68, 160 68, 178 78 L 178 65 C 158 53, 98 53, 78 65 Z"
+          fill="#D43B3B" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 88 66 C 110 59, 146 59, 168 66" fill="none" stroke="#F06B6B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Cute Cheek/Muzzle Patch -->
+    <path d="M 88 112 C 88 100, 106 96, 128 96 C 150 96, 168 100, 168 112 C 168 132, 148 142, 128 142 C 108 142, 88 132, 88 112 Z"
+          fill="#CFD5E0" stroke="#251D1A" stroke-width="2.2"/>
+  </g>
+
+  <!-- Face (Eyes, Brows, Nose, Grin, Buck Tooth, Whiskers) -->
+  <g id="face">
+    <!-- Left Eye -->
+    <ellipse cx="106" cy="92" rx="13" ry="14" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="109" cy="93" r="8" fill="#F97316"/>
+    <circle cx="109" cy="93" r="4.5" fill="#251D1A"/>
+    <circle cx="106" cy="89" r="2.6" fill="#FFFFFF"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="150" cy="92" rx="13" ry="14" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="147" cy="93" r="8" fill="#F97316"/>
+    <circle cx="147" cy="93" r="4.5" fill="#251D1A"/>
+    <circle cx="144" cy="89" r="2.6" fill="#FFFFFF"/>
+
+    <!-- Fierce Mischievous Eyebrows -->
+    <path d="M 90 79 L 118 86" stroke="#251D1A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 166 79 L 138 86" stroke="#251D1A" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Pink Snout Nose -->
+    <ellipse cx="128" cy="110" rx="8" ry="6" fill="#EE7A96" stroke="#251D1A" stroke-width="2.5"/>
+    <ellipse cx="126" cy="108" rx="3" ry="1.8" fill="#FBC4D2"/>
+
+    <!-- Cheeky Mouth + Buck Tooth -->
+    <path d="M 114 121 C 120 128, 136 128, 142 121" fill="none" stroke="#251D1A" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 122 125 L 122 133 C 122 135, 129 135, 129 133 L 129 125 Z"
+          fill="#FFFFFF" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Whiskers -->
+    <path d="M 96 113 L 64 109 M 96 119 L 62 121 M 98 125 L 68 132"
+          stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 160 113 L 192 109 M 160 119 L 194 121 M 158 125 L 188 132"
+          stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

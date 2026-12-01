@@ -1,0 +1,363 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CatDogTD
+{
+    public class WaveSpawner : MonoBehaviour
+    {
+        public static WaveSpawner Instance { get; private set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRuntimeState()
+        {
+            Instance = null;
+        }
+
+        [Header("Config")]
+        [SerializeField] private WaveData waveConfig;
+        [SerializeField] private Enemy enemyPrefab;
+        [SerializeField] private float waveCountdownSeconds = 10f;
+        [SerializeField] private bool enableAutoWaveCountdown = true;
+        [SerializeField] private int earlyCallBonusGold = 15;
+
+        public int CurrentWaveIndex { get; private set; } = -1;
+        public int TotalWaves => waveConfig != null ? waveConfig.waves.Count : 0;
+        public bool IsSpawning { get; private set; }
+        public float CountdownRemaining { get; private set; }
+        public float TimeBetweenWaves => waveCountdownSeconds > 0.5f ? waveCountdownSeconds : 10f;
+        public bool IsCountingDown => isCountingDown;
+        public bool CanCallNextWave => !IsSpawning && !waitingForWaveClear && waveConfig != null && CurrentWaveIndex + 1 < waveConfig.waves.Count;
+
+        public event Action<int, int> OnWaveChanged;
+        public event Action<bool> OnCanCallNextWaveChanged;
+        public event Action<float> OnWaveCountdownChanged;
+
+        private bool waitingForWaveClear;
+        private bool isCountingDown;
+        private EnemyData[] bossRoster = System.Array.Empty<EnemyData>();
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            bossRoster = Resources.LoadAll<EnemyData>("Bosses");
+            System.Array.Sort(bossRoster, (a, b) => a.bossOrder.CompareTo(b.bossOrder));
+        }
+
+        private void Start()
+        {
+            OnWaveChanged?.Invoke(0, TotalWaves);
+            OnCanCallNextWaveChanged?.Invoke(TotalWaves > 0);
+        }
+
+        private void Update()
+        {
+            if (isCountingDown)
+            {
+                CountdownRemaining -= Time.deltaTime;
+                OnWaveCountdownChanged?.Invoke(Mathf.Max(0f, CountdownRemaining));
+                if (CountdownRemaining <= 0f)
+                {
+                    isCountingDown = false;
+                    OnWaveCountdownChanged?.Invoke(0f);
+                    StartNextWaveInternal(calledEarly: false, preferredLaneIndex: -1);
+                }
+                return;
+            }
+
+            if (!waitingForWaveClear || IsSpawning) return;
+
+            if (Enemy.ActiveEnemies.Count == 0)
+            {
+                waitingForWaveClear = false;
+                OnWaveCompleted();
+            }
+        }
+
+        public void SetWaveConfig(WaveData config)
+        {
+            waveConfig = config;
+            OnWaveChanged?.Invoke(Mathf.Max(0, CurrentWaveIndex + 1), TotalWaves);
+            OnCanCallNextWaveChanged?.Invoke(CanCallNextWave);
+        }
+
+        public bool HasEnemiesOnLaneInNextWave(int laneIndex)
+        {
+            if (!CanCallNextWave || PathManager.Instance == null || laneIndex < 0)
+                return false;
+
+            PathManager.Lane lane = PathManager.Instance.GetLane(laneIndex, preferFlying: false);
+            if (lane == null || lane.isFlyingLane) return false;
+
+            int nextWaveIndex = CurrentWaveIndex + 1;
+            WaveEntry nextWave = waveConfig.waves[nextWaveIndex];
+            if (nextWave == null) return false;
+
+            if (nextWave.groups != null)
+            {
+                foreach (WaveSpawnGroup group in nextWave.groups)
+                {
+                    if (group == null || group.enemyData == null) continue;
+                    PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
+                    if (groupLane == lane) return true;
+                }
+            }
+
+            if (nextWaveIndex == TotalWaves - 1)
+            {
+                int bossCount = GetBossCountForLevel(CampaignConfig.SelectedLevel);
+                for (int i = 0; i < bossCount; i++)
+                    if (PathManager.Instance.GetGroundLaneFrom(-1, i) == lane)
+                        return true;
+            }
+
+            return false;
+        }
+
+        public void StartNextWave()
+        {
+            StartNextWave(preferredLaneIndex: -1);
+        }
+
+        public void StartNextWave(int preferredLaneIndex)
+        {
+            StartNextWaveInternal(calledEarly: isCountingDown, preferredLaneIndex: preferredLaneIndex);
+        }
+
+        private void StartNextWaveInternal(bool calledEarly, int preferredLaneIndex)
+        {
+            if (IsSpawning || waitingForWaveClear)
+            {
+                Debug.Log("[WaveSpawner] Đang có đợt quái, chưa thể gọi đợt mới.");
+                return;
+            }
+            if (waveConfig == null)
+            {
+                Debug.LogError("[WaveSpawner] waveConfig == null! Chưa gán WaveData cho WaveSpawner.");
+                return;
+            }
+            if (enemyPrefab == null)
+            {
+                Debug.LogError("[WaveSpawner] enemyPrefab == null! Chưa gán Enemy.prefab cho WaveSpawner.");
+                return;
+            }
+            if (CurrentWaveIndex + 1 >= waveConfig.waves.Count) return;
+
+            if (isCountingDown)
+            {
+                isCountingDown = false;
+                CountdownRemaining = 0f;
+                OnWaveCountdownChanged?.Invoke(0f);
+                if (calledEarly && earlyCallBonusGold > 0 && GameManager.Instance != null)
+                {
+                    GameManager.Instance.AddGold(earlyCallBonusGold);
+                }
+            }
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.StartPlaying();
+            }
+
+            CurrentWaveIndex++;
+            // Set the wave state before notifying listeners. Skull buttons query
+            // CanCallNextWave while handling this event and must see the wave as active.
+            IsSpawning = true;
+            waitingForWaveClear = true;
+            Debug.Log($"[WaveSpawner] Bắt đầu Đợt {CurrentWaveIndex + 1}/{TotalWaves}");
+            SoundManager.Instance?.PlayWaveHorn();
+            OnWaveChanged?.Invoke(CurrentWaveIndex + 1, TotalWaves);
+            OnCanCallNextWaveChanged?.Invoke(false);
+
+            StartCoroutine(SpawnWaveRoutine(waveConfig.waves[CurrentWaveIndex], preferredLaneIndex));
+        }
+
+        private IEnumerator SpawnWaveRoutine(WaveEntry wave, int preferredLaneIndex)
+        {
+            IsSpawning = true;
+            waitingForWaveClear = true;
+            CampaignLevelInfo levelInfo = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel);
+
+            List<WaveSpawnGroup> orderedGroups = GetGroupsWithPreferredLaneFirst(
+                wave, preferredLaneIndex, out WaveSpawnGroup fallbackLaneGroup);
+            PathManager.Lane preferredLane = PathManager.Instance != null && preferredLaneIndex >= 0
+                ? PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false)
+                : null;
+
+            foreach (WaveSpawnGroup group in orderedGroups)
+            {
+                if (group == null || group.enemyData == null) continue;
+
+                if (group.delayBeforeGroup > 0f)
+                {
+                    yield return new WaitForSeconds(group.delayBeforeGroup);
+                }
+
+                PathManager.Lane lane = group == fallbackLaneGroup && preferredLane != null
+                    ? preferredLane
+                    : (PathManager.Instance != null
+                        ? PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying)
+                        : null);
+
+                int scaledCount = Mathf.Max(1, Mathf.CeilToInt(group.count * levelInfo.enemyCountScale));
+                float scaledInterval = group.spawnInterval / Mathf.Max(1f, levelInfo.enemyCountScale);
+                for (int i = 0; i < scaledCount; i++)
+                {
+                    SpawnSingleEnemy(group.enemyData, lane, group.hpMultiplier);
+                    yield return new WaitForSeconds(Mathf.Max(0.1f, scaledInterval));
+                }
+            }
+
+            if (CurrentWaveIndex == TotalWaves - 1)
+            {
+                var bosses = GetBossesForLevel(CampaignConfig.SelectedLevel);
+                for (int i = 0; i < bosses.Count; i++)
+                {
+                    PathManager.Lane bossLane = PathManager.Instance != null
+                        ? (preferredLaneIndex >= 0
+                            ? PathManager.Instance.GetGroundLaneFrom(preferredLaneIndex, i)
+                            : PathManager.Instance.GetLane(i, preferFlying: false))
+                        : null;
+                    Debug.Log($"[WaveSpawner] Gọi boss: {bosses[i].enemyName} ({i + 1}/{bosses.Count})");
+                    SpawnSingleEnemy(bosses[i], bossLane, levelInfo.bossHpMultiplier);
+                    yield return new WaitForSeconds(1.2f);
+                }
+            }
+
+            IsSpawning = false;
+        }
+
+        private List<WaveSpawnGroup> GetGroupsWithPreferredLaneFirst(
+            WaveEntry wave, int preferredLaneIndex, out WaveSpawnGroup fallbackLaneGroup)
+        {
+            var ordered = new List<WaveSpawnGroup>();
+            fallbackLaneGroup = null;
+            if (wave == null || wave.groups == null) return ordered;
+            if (preferredLaneIndex < 0 || PathManager.Instance == null)
+            {
+                ordered.AddRange(wave.groups);
+                return ordered;
+            }
+
+            PathManager.Lane preferredLane = PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false);
+            bool foundPreferredGroup = false;
+            foreach (WaveSpawnGroup group in wave.groups)
+            {
+                if (group == null || group.enemyData == null) continue;
+                PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
+                if (groupLane == preferredLane)
+                {
+                    ordered.Add(group);
+                    foundPreferredGroup = true;
+                }
+            }
+
+            // Some waves do not include every lane. Still honor the tapped skull by sending
+            // the first ground group down that lane, while leaving the remaining wave routes intact.
+            if (!foundPreferredGroup)
+            {
+                foreach (WaveSpawnGroup group in wave.groups)
+                {
+                    if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
+                    fallbackLaneGroup = group;
+                    ordered.Add(group);
+                    break;
+                }
+            }
+
+            foreach (WaveSpawnGroup group in wave.groups)
+            {
+                if (group == null || group.enemyData == null || group == fallbackLaneGroup) continue;
+                PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
+                if (groupLane != preferredLane) ordered.Add(group);
+            }
+
+            return ordered;
+        }
+
+        private List<EnemyData> GetBossesForLevel(int level)
+        {
+            int bossCount = GetBossCountForLevel(level);
+            if (bossCount == 0)
+            {
+                if (level % 5 == 0 && (bossRoster == null || bossRoster.Length == 0))
+                    Debug.LogError("[WaveSpawner] Chưa có boss trong Resources/Bosses. Hãy chạy Tools > CatDog TD > 11. Build Boss Assets & Animations.");
+                return new List<EnemyData>();
+            }
+
+            var shuffled = new List<EnemyData>(bossRoster);
+            for (int i = shuffled.Count - 1; i > 0; i--)
+            {
+                int j = UnityEngine.Random.Range(0, i + 1);
+                (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
+            }
+
+            var selected = new List<EnemyData>(bossCount);
+            for (int i = 0; i < bossCount; i++)
+                selected.Add(shuffled[i]);
+
+            // Level 40 is the finale: show the full roster in a consistent order.
+            if (level == 40)
+                selected.Sort((a, b) => a.bossOrder.CompareTo(b.bossOrder));
+            return selected;
+        }
+
+        private int GetBossCountForLevel(int level)
+        {
+            if (level % 5 != 0 || bossRoster == null || bossRoster.Length == 0) return 0;
+
+            int count = level == 25 ? 2 : (level == 30 || level == 35 ? 3 : 1);
+            if (level == 40) count = 4;
+            return Mathf.Min(count, bossRoster.Length);
+        }
+
+        private void SpawnSingleEnemy(EnemyData data, PathManager.Lane lane, float hpMultiplier)
+        {
+            if (enemyPrefab == null || data == null) return;
+            Vector3 spawnPos = Vector3.zero;
+            if (lane != null && lane.GetPoints().Count > 0)
+            {
+                spawnPos = lane.GetPoints()[0];
+            }
+
+            float campaignScale = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel).enemyHpScale;
+            Enemy enemy = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            enemy.Initialize(data, lane, hpMultiplier * campaignScale);
+        }
+
+        private void OnWaveCompleted()
+        {
+            if (waveConfig == null) return;
+
+            WaveEntry finishedWave = waveConfig.waves[CurrentWaveIndex];
+            if (GameManager.Instance != null && finishedWave.bonusGoldOnClear > 0)
+            {
+                GameManager.Instance.AddGold(finishedWave.bonusGoldOnClear);
+            }
+
+            if (CurrentWaveIndex + 1 >= waveConfig.waves.Count)
+            {
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.TriggerVictory();
+                }
+            }
+            else
+            {
+                OnCanCallNextWaveChanged?.Invoke(true);
+                if (enableAutoWaveCountdown)
+                {
+                    CountdownRemaining = TimeBetweenWaves;
+                    isCountingDown = true;
+                    OnWaveCountdownChanged?.Invoke(CountdownRemaining);
+                }
+            }
+        }
+    }
+}

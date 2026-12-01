@@ -1,0 +1,457 @@
+fileFormatVersion: 2
+guid: df719304a9b209a47bc8a9a1bdf2b3dc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4345286378511808999
+    second: rat_king_idle_sheet_0
+  - first:
+      213: 5685030948663574427
+    second: rat_king_idle_sheet_1
+  - first:
+      213: 4468896927020028155
+    second: rat_king_idle_sheet_2
+  - first:
+      213: -248019428812865803
+    second: rat_king_idle_sheet_3
+  - first:
+      213: 8340004579596460531
+    second: rat_king_idle_sheet_4
+  - first:
+      213: -7023849701063868191
+    second: rat_king_idle_sheet_5
+  - first:
+      213: 7013373094710285422
+    second: rat_king_idle_sheet_6
+  - first:
+      213: 7783585103652432350
+    second: rat_king_idle_sheet_7
+  - first:
+      213: -778339293870703277
+    second: rat_king_idle_sheet_8
+  - first:
+      213: -5215443617090799175
+    second: rat_king_idle_sheet_9
+  - first:
+      213: -8948555164592110062
+    second: rat_king_idle_sheet_10
+  - first:
+      213: -546218432817132008
+    second: rat_king_idle_sheet_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 17
+        width: 503
+        height: 579
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916c571af0172b3c0800000000000000
+      internalID: -4345286378511808999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 17
+        width: 501
+        height: 590
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9fb138f68945ee40800000000000000
+      internalID: 5685030948663574427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 17
+        width: 506
+        height: 592
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf01dd0f316b40e30800000000000000
+      internalID: 4468896927020028155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2801
+        y: 17
+        width: 515
+        height: 585
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5feb630c4abde8cf0800000000000000
+      internalID: -248019428812865803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 3694
+        y: 17
+        width: 522
+        height: 572
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f16af75af5adb370800000000000000
+      internalID: 8340004579596460531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3910
+        y: 580
+        width: 10
+        height: 10
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0ca5c29e5468e90800000000000000
+      internalID: -7023849701063868191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4809
+        y: 579
+        width: 12
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e641d73dba1845160800000000000000
+      internalID: 7013373094710285422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 5706
+        y: 576
+        width: 18
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9a93e9969d40c60800000000000000
+      internalID: 7783585103652432350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 6406
+        y: 17
+        width: 510
+        height: 566
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dbb1a3988c235f0800000000000000
+      internalID: -778339293870703277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 6605
+        y: 575
+        width: 20
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b97931b9a50f97b0800000000000000
+      internalID: -5215443617090799175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 4593
+        y: 17
+        width: 523
+        height: 561
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21600814d7850d380800000000000000
+      internalID: -8948555164592110062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_king_idle_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 5497
+        y: 17
+        width: 519
+        height: 559
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e0a26ba317b68f0800000000000000
+      internalID: -546218432817132008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rat_king_idle_sheet_0: -4345286378511808999
+      rat_king_idle_sheet_1: 5685030948663574427
+      rat_king_idle_sheet_10: -8948555164592110062
+      rat_king_idle_sheet_11: -546218432817132008
+      rat_king_idle_sheet_2: 4468896927020028155
+      rat_king_idle_sheet_3: -248019428812865803
+      rat_king_idle_sheet_4: 8340004579596460531
+      rat_king_idle_sheet_5: -7023849701063868191
+      rat_king_idle_sheet_6: 7013373094710285422
+      rat_king_idle_sheet_7: 7783585103652432350
+      rat_king_idle_sheet_8: -778339293870703277
+      rat_king_idle_sheet_9: -5215443617090799175
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

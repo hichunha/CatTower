@@ -1,0 +1,198 @@
+  <!-- ===== RAT CITADEL — rebuilt: one clean symmetric dark fortress ===== -->
+  <!-- Rocky plateau the fortress stands on -->
+  <path d="M3830 872q120-52 300-60l240-8q260 0 470 40l-40 28H3850Z" fill="#241a2c" stroke="#150e1c" stroke-width="8"/>
+  <path d="M3860 866q180-46 480-46t420 40" fill="none" stroke="#3a2b40" stroke-width="6" opacity=".7"/>
+
+  <!-- Layered outer curtain wall, left and right wings -->
+  <g stroke="#6b4e5e" stroke-width="9" stroke-linejoin="round">
+    <path d="M3910 852V742l30-24 30 24v-16h-12v-18h24v18h-12v16h-40v90Z" fill="#3a2b40"/>
+    <path d="M4640 852V742l30-24 30 24v-16h-12v-18h24v18h-12v16h-40v90Z" fill="#3a2b40"/>
+    <path d="M3960 860V760h60v-20h-14v-16h28v16h-14v20h60v100Z" fill="#43334c"/>
+    <path d="M4550 860V760h60v-20h-14v-16h28v16h-14v20h60v100Z" fill="#43334c"/>
+    <path d="M4080 866V748h80v-22h-16v-18h32v18h-16v22h80v118Z" fill="#4a3a58"/>
+    <path d="M4390 866V748h80v-22h-16v-18h32v18h-16v22h80v118Z" fill="#4a3a58"/>
+  </g>
+  <!-- Wall crenellation tops -->
+  <g fill="#574462" stroke="#2c1e34" stroke-width="6" stroke-linejoin="round">
+    <path d="M4080 748h80v-22h-16v-18h32v18h-16v22Z"/>
+    <path d="M4390 748h80v-22h-16v-18h32v18h-16v22Z"/>
+    <path d="M3960 760h60v-20h-14v-16h28v16h-14v20Z"/>
+    <path d="M4550 760h60v-20h-14v-16h28v16h-14v20Z"/>
+  </g>
+
+  <!-- Flanking round towers with conical roofs -->
+  <g stroke="#7a5f83" stroke-width="10" stroke-linejoin="round">
+    <path d="M4188 866V700q0-64 66-64t66 64v166Z" fill="url(#citadelTower)"/>
+    <path d="M4424 866V700q0-64 66-64t66 64v166Z" fill="url(#citadelTower)"/>
+  </g>
+  <g stroke="#8d6f97" stroke-width="10" stroke-linejoin="round">
+    <path d="M4236 700h36q0-46 18-46t18 46h36q0-64-54-64t-54 64Z" fill="#171021"/>
+    <path d="M4472 700h36q0-46 18-46t18 46h36q0-64-54-64t-54 64Z" fill="#171021"/>
+  </g>
+  <!-- Tower crenellations -->
+  <g fill="#5d4870" stroke="#2c1e34" stroke-width="6">
+    <path d="M4188 706h132v-16h-24v-14h-28v14h-28v-14h-28v14h-24Z"/>
+    <path d="M4424 706h132v-16h-24v-14h-28v14h-28v-14h-28v14h-24Z"/>
+  </g>
+
+  <!-- Central great keep, tallest structure -->
+  <g stroke="#9678a2" stroke-width="12" stroke-linejoin="round">
+    <path d="M4296 872V560h240v312Z" fill="url(#citadelTower)"/>
+    <path d="M4296 560h240l40-56H4256Z" fill="#5a4668"/>
+  </g>
+  <g stroke="#3d2c4c" stroke-width="8" stroke-linejoin="round">
+    <path d="M4256 504l160-90 160 90-32 10-128-70-128 70Z" fill="#452f4e"/>
+  </g>
+  <!-- Tall pointed spire on the keep -->
+  <g fill="url(#spireRoof)" stroke="#2c1526" stroke-width="7" stroke-linejoin="round">
+    <path d="M4376 470q30-190 40-190t40 190l-40 22Z"/>
+  </g>
+  <path d="M4416 280v-46" stroke="#e8c168" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="4416" cy="228" r="11" fill="#ffd76a"/>
+  <!-- Serrated rat-tail finial curling from the spire -->
+  <path d="M4416 262q40 8 34 44t-34 30" fill="none" stroke="#6b4e5e" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Keep windows: glowing crimson slits -->
+  <g fill="#ff566e" opacity=".95">
+    <path d="M4318 620h20v84h-20Zm46 0h20v84h-20Zm110 0h20v84h-20Zm46 0h20v84h-20Z"/>
+    <path d="M4318 760h20v72h-20Zm46 0h20v72h-20Zm110 0h20v72h-20Zm46 0h20v72h-20Z"/>
+  </g>
+  <g fill="#ffb3c0" opacity=".5">
+    <path d="M4320 622h16v10h-16Zm48 0h16v10h-16Zm112 0h16v10h-16Zm48 0h16v10h-16Z"/>
+  </g>
+  <ellipse cx="4328" cy="700" rx="26" ry="40" fill="#ff566e" opacity=".2"/>
+  <ellipse cx="4504" cy="700" rx="26" ry="40" fill="#ff566e" opacity=".2"/>
+  <!-- Tower arrow slits -->
+  <g fill="#ff566e" opacity=".9">
+    <path d="M4244 740h16v60h-16Zm76 0h16v60h-16Z"/>
+    <path d="M4480 740h16v60h-16Zm76 0h16v60h-16Z"/>
+  </g>
+
+  <!-- Great vermilion gate with portcullis -->
+  <g stroke="#8a5468" stroke-width="9" stroke-linejoin="round">
+    <path d="M4352 872V760q0-56 64-56t64 56v112Z" fill="#241626"/>
+    <path d="M4366 872V764q0-44 50-44t50 44v108Z" fill="#0f0a14"/>
+  </g>
+  <g fill="none" stroke="#c9874b" stroke-width="7" stroke-linecap="round" opacity=".95">
+    <path d="M4372 810h88m-88 26h88m-88 26h88"/>
+    <path d="M4390 872v-104m30 104v-104m30 104v-104"/>
+  </g>
+  <!-- Skull keystone above the gate -->
+  <g stroke="#5c3a44" stroke-width="5" stroke-linejoin="round">
+    <path d="M4392 682q0-34 24-34t24 34q0 18-9 24h-30q-9-6-9-24Z" fill="#e8ded0"/>
+    <circle cx="4408" cy="674" r="6" fill="#1a1016" stroke="none"/>
+    <circle cx="4424" cy="674" r="6" fill="#1a1016" stroke="none"/>
+    <path d="M4412 690v8m6-8v8m6-8v8" fill="none" stroke-width="3"/>
+    <path d="m4400 652-8-10m40 0-8 10" fill="none" stroke="#c9b9a4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rat-legion banners from keep and towers -->
+  <g fill="#a02345" stroke="#4d1128" stroke-width="4">
+    <path d="M4296 596v96q26-10 52 0v-96Z"/>
+    <path d="M4556 640v76q22-9 44 0v-76Z"/>
+  </g>
+  <g fill="#f2b13c">
+    <path d="M4322 622l10 14-10 14-10-14Zm0 42 10 14-10 14-10-14Z"/>
+    <path d="M4578 664l9 12-9 12-9-12Z"/>
+  </g>
+  <!-- Rat ears crest on the spire -->
+  <g transform="translate(4416 466)" stroke="#503542" stroke-width="6" stroke-linejoin="round">
+    <path d="M-34 8q-14-34 6-40 20-4 22 26m6 14q2-30 22-26 20 6 6 40" fill="#c78d59" stroke="#e9c77e" stroke-width="5"/>
+    <circle cx="0" cy="10" r="16" fill="#3d2536" stroke="#e9c77e" stroke-width="5"/>
+    <circle cx="-6" cy="8" r="3" fill="#ffb3c0" stroke="none"/>
+    <circle cx="6" cy="8" r="3" fill="#ffb3c0" stroke="none"/>
+  </g>
+
+  <!-- Watch fires on the flanking walls -->
+  <g fill="none" stroke="#ff9a4d" stroke-width="8" stroke-linecap="round" opacity=".9">
+    <path d="M4130 740q10-24 0-46m14 44q8-20 2-36"/>
+    <path d="M4620 740q10-22 0-42m14 42q8-18 2-32"/>
+  </g>
+  <ellipse cx="4140" cy="700" rx="26" ry="18" fill="#ff9a4d" opacity=".25"/>
+  <ellipse cx="4632" cy="700" rx="24" ry="16" fill="#ff9a4d" opacity=".25"/>
+  <g fill="#3a2a3e" stroke="#1d1422" stroke-width="5">
+    <path d="M4118 740h44l-6 22h-32Zm500-4h44l-6 22h-32Z"/>
+  </g>
+
+  <!-- ===== Surrounding landscape, richer detail ===== -->
+  <!-- Scattered dead trees and twisted pines -->
+  <g opacity=".9">
+    <use href="#nightPine" transform="translate(3730 548) scale(.55)"/>
+    <use href="#nightPine" transform="translate(3880 685) scale(.48)"/>
+    <use href="#nightPine" transform="translate(4015 586) scale(.42)"/>
+    <use href="#nightPine" transform="translate(4728 493) scale(.56)"/>
+    <use href="#nightPine" transform="translate(4780 702) scale(.46)"/>
+    <use href="#nightPine" transform="translate(4640 700) scale(.4)"/>
+    <use href="#nightPine" transform="translate(3690 660) scale(.38)"/>
+    <use href="#nightPine" transform="translate(3960 508) scale(.4)"/>
+    <use href="#nightPine" transform="translate(4750 588) scale(.4)"/>
+  </g>
+  <!-- Bare twisted trunks -->
+  <g fill="none" stroke="#2c2130" stroke-width="7" stroke-linecap="round">
+    <path d="M3908 780v-84m0 30-22-26m22 12 20-24m-6 76-16-20m16 6 14-18"/>
+    <path d="M4712 796v-76m0 26-18-22m18 10 16-22m-4 66-14-18m14 4 12-16"/>
+    <path d="M3828 806v-64m0 22-16-20m16 8 14-18"/>
+  </g>
+  <!-- Rune monoliths standing in the wastes -->
+  <g opacity=".92">
+    <use href="#runeMonolith" transform="translate(3830 700) scale(.6)"/>
+    <use href="#runeMonolith" transform="translate(4688 610) scale(.55)"/>
+  </g>
+  <!-- Gravestones and bone cairns on the approach -->
+  <g fill="#4c3a50" stroke="#2c2130" stroke-width="6" stroke-linejoin="round">
+    <path d="M3868 840v-52q0-18 16-18t16 18v52Z"/>
+    <path d="M4746 846v-44q0-16 15-16t15 16v44Z"/>
+  </g>
+  <g fill="none" stroke="#2c2130" stroke-width="4" opacity=".7">
+    <path d="M3878 806h12m-6-8v16"/>
+    <path d="M4756 814h10m-5-6v12"/>
+  </g>
+  <!-- Wailing ghosts drifting over the graves -->
+  <g fill="#b9a8e0" opacity=".28">
+    <path d="M3910 700q-20-46 14-62t40 22q-8 10 4 22t-8 26q-14 8-50-8Z"/>
+    <path d="M4700 560q-16-38 12-50t32 18q-6 8 4 18t-8 22q-12 6-40-8Z"/>
+  </g>
+  <!-- Cracked violet fissures in the earth -->
+  <g fill="none" stroke="#a34cf0" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M3760 880q60-14 120-4m60 10q40-10 78-2"/>
+    <path d="M4600 890q70-12 140 0"/>
+  </g>
+  <g fill="none" stroke="#e0a6ff" stroke-width="3" opacity=".7" stroke-linecap="round">
+    <path d="M3790 878l20-6m40 8 18-4m690 12 20-6m40 6 18-4"/>
+  </g>
+  <!-- Bone piles and rubble on the field -->
+  <g fill="#e5dcc8" opacity=".8">
+    <circle cx="4062" cy="880" r="9"/><circle cx="4078" cy="884" r="7"/><circle cx="4050" cy="886" r="6"/>
+    <circle cx="4528" cy="892" r="9"/><circle cx="4544" cy="896" r="6"/><circle cx="4516" cy="896" r="5"/>
+  </g>
+  <g fill="none" stroke="#e5dcc8" stroke-width="6" stroke-linecap="round" opacity=".7">
+    <path d="M4048 870h44m38-8h30m-70 4h28"/>
+  </g>
+  <g fill="#2c2135" stroke="#544059" stroke-width="5">
+    <path d="m4240 896 22-18 26 10 4 20-30 12-24-8Zm210 6 20-22 30 8 10 22-32 14-30-10Z"/>
+  </g>
+  <!-- Vampire-bat silhouettes circling the spires -->
+  <g fill="#17131e" stroke="#594056" stroke-width="5">
+    <path d="M4366 400q-30-44-62 0 28-12 44 20 12-32 46-20Z"/>
+    <path d="M4478 350q-24-38-50 0 22-10 34 16 10-26 34-16Z"/>
+  </g>
+  <!-- Floating embers rising from the citadel -->
+  <g fill="#ff8a5c" opacity=".85">
+    <circle cx="4300" cy="480" r="5"/><circle cx="4330" cy="430" r="4"/><circle cx="4520" cy="500" r="5"/>
+    <circle cx="4545" cy="440" r="4"/><circle cx="4400" cy="380" r="4"/>
+  </g>
+  <g fill="#ffd0a0" opacity=".5">
+    <circle cx="4316" cy="452" r="3"/><circle cx="4532" cy="466" r="3"/><circle cx="4416" cy="404" r="3"/>
+  </g>
+  <!-- Low purple mist curling around the walls -->
+  <path d="M3700 880q120-60 260-20t280-14 300 10 320-16q-40 34-140 36l-700 4q-160 0-220-30Z" fill="#6d5290" opacity=".2"/>
+  <!-- Rat Kingdom outer ramparts lead the eye toward the final citadel. -->
+  <g fill="none" stroke="#604052" stroke-width="17" stroke-linejoin="round" opacity=".9">
+    <path d="M3890 770V622l62-50 69 50v148m-148-147 74-59 82 59m-80 147V660q0-24 24-24t25 24v110"/>
+    <path d="M4646 770V622l59-48 63 48v148m-137-147 68-57 80 57m-78 147V662q0-23 22-23t22 23v108"/>
+    <path d="M4020 810h602m-557 18h507m-464 17h421" stroke-width="8"/>
+  </g>
+  <g fill="#bb526d" stroke="#532d46" stroke-width="6">
+    <path d="M3976 574v-95l58 20-58 31m646 42v-104l65 25-65 32"/>
+    <path d="M4082 601v-34h25v34m428 4v-38h25v38" fill="#e9b267"/>
+  </g>

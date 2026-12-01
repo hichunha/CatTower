@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
+  <defs>
+    <linearGradient id="tunic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b35a"/><stop offset="1" stop-color="#2f7a3a"/></linearGradient>
+  </defs>
+  <ellipse id="shadow" cx="100" cy="206" rx="48" ry="9" fill="#000" opacity=".28"/>
+  <g id="tail">
+    <path d="M132 190 Q180 190 176 146" fill="none" stroke="#a8662c" stroke-width="16" stroke-linecap="round"/>
+    <path d="M132 190 Q180 190 176 146" fill="none" stroke="#d9985a" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g id="quiver">
+    <rect x="118" y="120" width="20" height="56" rx="6" transform="rotate(18 128 148)" fill="#7a4a22" stroke="#4e2e12" stroke-width="3"/>
+    <g transform="rotate(18 128 148)"><line x1="124" y1="120" x2="124" y2="104" stroke="#eee" stroke-width="3"/><line x1="132" y1="120" x2="132" y2="100" stroke="#eee" stroke-width="3"/>
+    <path d="M122 104 l2 -8 2 8 z M130 100 l2 -8 2 8 z" fill="#d94a3a"/></g>
+  </g>
+  <g id="body">
+    <path d="M62 206 Q56 150 100 132 Q144 150 138 206 Z" fill="url(#tunic)" stroke="#1f4f26" stroke-width="3"/>
+    <path d="M72 140 L128 196" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/>
+    <rect x="66" y="170" width="68" height="8" fill="#6b4423" stroke="#3a2412" stroke-width="2"/>
+    <rect x="94" y="168" width="12" height="12" rx="2" fill="#f2c14e" stroke="#9a6d12" stroke-width="2"/>
+    <path d="M62 198 l8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8 8 -8 8 8" fill="none" stroke="#1f4f26" stroke-width="2" opacity=".5"/>
+    <ellipse cx="84" cy="204" rx="13" ry="7" fill="#d9985a" stroke="#a8662c" stroke-width="2"/>
+    <ellipse cx="116" cy="204" rx="13" ry="7" fill="#d9985a" stroke="#a8662c" stroke-width="2"/>
+  </g>
+  <g id="bow">
+    <path d="M44 92 Q6 134 44 178" fill="none" stroke="#4e2e12" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 92 Q6 134 44 178" fill="none" stroke="#9a6a35" stroke-width="5" stroke-linecap="round"/>
+    <line id="string" x1="44" y1="92" x2="44" y2="178" stroke="#f4f0e0" stroke-width="2"/>
+    <g id="arrow"><line x1="44" y1="135" x2="106" y2="135" stroke="#c9b48a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M106 128 L122 135 L106 142 Z" fill="#cfd6dc" stroke="#6b7480" stroke-width="2"/>
+    <path d="M44 135 l-8 -6 M44 135 l-8 6" stroke="#d94a3a" stroke-width="4" stroke-linecap="round"/></g>
+    <ellipse cx="60" cy="146" rx="9" ry="8" fill="#d9985a" stroke="#a8662c" stroke-width="2"/>
+    <ellipse cx="94" cy="138" rx="9" ry="8" fill="#d9985a" stroke="#a8662c" stroke-width="2"/>
+  </g>
+  <g id="head">
+    <ellipse cx="64" cy="106" rx="14" ry="26" transform="rotate(14 64 106)" fill="#8a5a2e" stroke="#5a3818" stroke-width="3"/>
+    <ellipse cx="136" cy="106" rx="14" ry="26" transform="rotate(-14 136 106)" fill="#8a5a2e" stroke="#5a3818" stroke-width="3"/>
+    <circle cx="100" cy="102" r="35" fill="#d9985a" stroke="#a8662c" stroke-width="3"/>
+    <ellipse cx="100" cy="118" rx="21" ry="15" fill="#f6dcb4"/>
+    <ellipse cx="100" cy="109" rx="8" ry="6" fill="#222"/><ellipse cx="97" cy="107" rx="2.4" ry="1.6" fill="#fff" opacity=".7"/>
+    <path d="M100 115 L100 121 M100 121 Q92 130 86 124 M100 121 Q108 130 114 124" fill="none" stroke="#4a2a12" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M97 126 Q100 138 105 126 Z" fill="#e8607a"/>
+    <g id="eyes"><ellipse cx="86" cy="98" rx="8" ry="9" fill="#fff" stroke="#4a2a12" stroke-width="2"/><ellipse cx="114" cy="98" rx="8" ry="9" fill="#fff" stroke="#4a2a12" stroke-width="2"/>
+    <circle cx="88" cy="99" r="5.5" fill="#6b3a14"/><circle cx="112" cy="99" r="5.5" fill="#6b3a14"/>
+    <circle cx="88" cy="99" r="2.6" fill="#111"/><circle cx="112" cy="99" r="2.6" fill="#111"/>
+    <circle cx="90" cy="96" r="2" fill="#fff"/><circle cx="114" cy="96" r="2" fill="#fff"/></g>
+    <path d="M78 86 Q86 82 94 85 M106 85 Q114 82 122 86" fill="none" stroke="#8a5a2e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="hood">
+    <path d="M62 92 Q64 52 100 50 Q136 52 138 92 Q120 74 100 76 Q80 74 62 92 Z" fill="url(#tunic)" stroke="#1f4f26" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M70 84 Q100 70 130 84" fill="none" stroke="#2f7a3a" stroke-width="3" opacity=".6"/>
+    <path d="M122 62 Q146 40 160 52 Q148 58 140 74 Z" fill="#e5483a" stroke="#8f2418" stroke-width="2"/>
+    <path d="M126 64 Q146 48 154 52" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+  </g>
+</svg>

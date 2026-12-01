@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Lobby.unity
+    guid: da06d534cee1d124d9a189c87c3738f5
+  - enabled: 1
+    path: Assets/Scenes/WorldMap.unity
+    guid: 46d97fcb9e6f65e47a02263d0ebd5db3
+  - enabled: 1
+    path: Assets/Scenes/Level1.unity
+    guid: 6f532a36e9981c04abd6f402c8729d87
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 643d1d5433e69f94dbf6235553ecec51
+  - enabled: 1
+    path: Assets/Scenes/Level3.unity
+    guid: bd33c6d79d9f0de42ad5f0664275a88f
+  - enabled: 1
+    path: Assets/Scenes/Level4.unity
+    guid: c59359687a7a9f6438f418102502406e
+  - enabled: 1
+    path: Assets/Scenes/Level5.unity
+    guid: 68ef89161880f1f4789eb4084b337f05
+  - enabled: 1
+    path: Assets/Scenes/Level6.unity
+    guid: 9f3927bca9c281b42970826e4a25ade2
+  - enabled: 1
+    path: Assets/Scenes/Level7.unity
+    guid: fcd6056b4265a2143882bdbe2a5a7762
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel01.unity
+    guid: def28106277dd504597da072d0e695f2
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel02.unity
+    guid: baf57727d5d7b134b8b0c6668dcd0427
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel03.unity
+    guid: f8aae741278544f41bce6e5e778ef977
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel04.unity
+    guid: 2de394a23a7560e4b9b4e4aa34329049
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel05.unity
+    guid: 99197382bb32bec4ba437bd9af2a6ca0
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel06.unity
+    guid: f12ca30c4a212144a9653066f92d5864
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel07.unity
+    guid: ed61a967fc8e45641b6ffc3394dec264
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel08.unity
+    guid: 6eb8f4e91f2bee34ba20b827dd960b5c
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel09.unity
+    guid: ce3a69e3205e6ba489dd5924eeaff19e
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel10.unity
+    guid: 624c3d2d99abe774a991f261e5271185
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel11.unity
+    guid: 45ff643136e7d364f8a40e808fec72cf
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel12.unity
+    guid: f322f0494c8f10b41a7b788562bf7576
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel13.unity
+    guid: 95232963596e96945a12cb58076e6155
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel14.unity
+    guid: 0f4530d34a5b02f4dabf9ec03f01845e
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel15.unity
+    guid: 08bdce58ea45f8e4996d3c4bdf7c8246
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel16.unity
+    guid: 6b4902b6fd222c8498746a5488ce328d
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel17.unity
+    guid: ca3cecde8d8e3e84e876a190ed357f8c
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel18.unity
+    guid: a1025259b9ae00b45983046d36308ea2
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel19.unity
+    guid: be39e0f7ed96eb24dad1e4ae8cb22255
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel20.unity
+    guid: b8740b049ee3c1840ab3f1904480e8b8
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel21.unity
+    guid: 37829b4cab216934b98e50715cef681f
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel22.unity
+    guid: 7f686374ebe95b64688d38baabc22168
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel23.unity
+    guid: e51bf8cbca8a38644b5bca8a03901ce9
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel24.unity
+    guid: dca93c87ae4c588469aabf2777d3f6a5
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel25.unity
+    guid: aa7fab14f4d5d564cb4fbc49d3d45554
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel26.unity
+    guid: 0a6511127cf4797489e38f7ca1f860ed
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel27.unity
+    guid: 5303317f5562b6b4faa0b130409244ab
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel28.unity
+    guid: 33f5520095e90734baa71834a5be208a
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel29.unity
+    guid: 9219ea7731ef3d14b8f271b734e56d8b
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel30.unity
+    guid: f9376ee36c4410a47a0b4982985ad551
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel31.unity
+    guid: 85c8a9694aa634a41b569d53b3f6f7aa
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel32.unity
+    guid: 7e90b003fc815da4db263b8428d8eaac
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel33.unity
+    guid: d3777ae68a7e4af48af0b2c6a31df378
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel34.unity
+    guid: 3e26e8a2e2f2ca249807f920ae62ab68
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel35.unity
+    guid: 642e7f82afdb50647b81a7c8de42c6a6
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel36.unity
+    guid: 32b6aef4dd808be41af1bfc3b674b367
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel37.unity
+    guid: 1b12cfc4fd9e18d408f38c836f8692a0
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel38.unity
+    guid: ee349cfd076b8734d8d7c7ab329ced25
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel39.unity
+    guid: 3986cf5d85f58fe429725e054c782947
+  - enabled: 1
+    path: Assets/Scenes/CampaignLevel40.unity
+    guid: 9a92c4a2f9c4ba84e8c4fe9c5d855ede
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

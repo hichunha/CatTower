@@ -1,0 +1,31 @@
+{
+ "frame_size": [
+  200,
+  160
+ ],
+ "idle_a": [
+  "idle_a_01",
+  "idle_a_02",
+  "idle_a_03",
+  "idle_a_04",
+  "idle_a_05",
+  "idle_a_06"
+ ],
+ "idle_b": [
+  "idle_b_01",
+  "idle_b_02",
+  "idle_b_03",
+  "idle_b_04",
+  "idle_b_05",
+  "idle_b_06"
+ ],
+ "aim_shoot": [
+  "ready_01",
+  "ready_02",
+  "ready_03",
+  "draw",
+  "aim",
+  "shoot",
+  "recover"
+ ]
+}

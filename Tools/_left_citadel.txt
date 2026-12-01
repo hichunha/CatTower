@@ -1,0 +1,179 @@
+  <!-- ===== GOLDEN CITADEL v8 — radiant sunlit CatDog kingdom, colossal 3/4 ===== -->
+  <ellipse cx="290" cy="600" rx="380" ry="300" fill="url(#startGlow)"/>
+  <ellipse cx="290" cy="560" rx="250" ry="210" fill="#ffe9a0" opacity=".16"/>
+
+  <!-- warm sun haze + god rays behind the citadel -->
+  <g fill="url(#godRay)" opacity=".55">
+    <path d="M210 0 260 860h60L290 0Z"/>
+    <path d="M330 0 430 860h34L370 0Z"/>
+    <path d="M110 0 170 860h30L150 0Z"/>
+  </g>
+
+  <!-- floating gilded islands with tiny banners -->
+  <g stroke="#8a6a3a" stroke-width="5" stroke-linejoin="round">
+    <path d="m520 350 24-19 22 10 4 24-28 15-24-11Z" fill="#d9b26a"/>
+    <path d="m520 352 24 6-2 12-26-4Z" fill="#8a6a3a"/>
+    <path d="m60 300 20-15 19 8 4 19-23 13-21-8Z" fill="#cf9f5e"/>
+    <path d="m60 302 20 6-2 11-22-4Z" fill="#8a6a3a"/>
+    <path d="m150 236 15-11 16 7 3 16-19 10-17-8Z" fill="#e0bd7c" stroke-width="4"/>
+  </g>
+  <circle cx="536" cy="330" r="7" fill="#ffd24a"/>
+  <circle cx="84" cy="284" r="6" fill="#ffd24a"/>
+
+  <!-- distant sunlit skyline of golden rooftops -->
+  <path d="M40 866V700l36-46 36 46v-70l44-56 44 56v54l34-32 34 32V420l56-64 56 64v130l38-34 38 34v216Z" fill="#c9973f" opacity=".8"/>
+  <path d="M40 700l36-46 36 46Zm80-70 44-56 44 56Zm148-44 34-32 34 32Zm68-216 56-64 56 64Z" fill="#8a6a3a" opacity=".55"/>
+
+  <!-- ============ LEFT FLANKING TOWER (3/4, glazed jade-gold conical roof) ============ -->
+  <g stroke="#8a6a3a" stroke-width="8" stroke-linejoin="round">
+    <path d="M118 866V656q0-64 62-64t62 64v210Z" fill="#e8c37a"/>
+    <path d="M118 656q0-64 62-64v274h-62Z" fill="#c69a52"/>
+    <path d="M110 668 180 356l70 312Z" fill="#f4d488"/>
+    <path d="M110 668 180 356l26 312Z" fill="#b9853d"/>
+  </g>
+  <!-- roof ridge highlights -->
+  <g stroke="#fff3cf" stroke-width="4" fill="none" opacity=".8">
+    <path d="M124 650 180 372m56 278-56-278"/>
+  </g>
+  <!-- spire finial: gold orb + pennant -->
+  <path d="M180 356v-40" stroke="#7a5a2e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="180" cy="312" r="12" fill="#ffd24a" stroke="#8a6a3a" stroke-width="4"/>
+  <path d="M192 302q26-6 38 2-12 12-38 6Z" fill="#ff7a5e"/>
+  <!-- tower windows (warm lamplight) -->
+  <g fill="#ffd24a" stroke="#7a5a2e" stroke-width="4" stroke-linejoin="round">
+    <path d="M168 700v-34q0-14 12-14t12 14v34Z"/>
+    <path d="M168 776v-30q0-13 12-13t12 13v30Z"/>
+  </g>
+  <ellipse cx="180" cy="726" rx="34" ry="58" fill="#ffe9a0" opacity=".14"/>
+
+  <!-- ============ RIGHT FLANKING TOWER (3/4, hazed) ============ -->
+  <g stroke="#8a6a3a" stroke-width="8" stroke-linejoin="round" opacity=".97">
+    <path d="M400 866V676q0-58 56-58t56 58v190Z" fill="#e0b872"/>
+    <path d="M400 676q0-58 56-58v248h-56Z" fill="#bd924c"/>
+    <path d="M394 686 456 406l62 280Z" fill="#f0d086"/>
+    <path d="M394 686 456 406l24 280Z" fill="#af8138"/>
+  </g>
+  <path d="M456 406v-34" stroke="#7a5a2e" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="456" cy="364" r="10" fill="#ffd24a" stroke="#8a6a3a" stroke-width="4"/>
+  <path d="M468 354q26-6 38 2-12 12-38 6Z" fill="#ff8a5e"/>
+  <g fill="#ffd24a" stroke="#7a5a2e" stroke-width="4" stroke-linejoin="round">
+    <path d="M444 716v-30q0-13 12-13t12 13v30Z"/>
+    <path d="M444 788v-26q0-12 12-12t12 12v26Z"/>
+  </g>
+  <ellipse cx="456" cy="750" rx="34" ry="60" fill="#ffe9a0" opacity=".13"/>
+
+  <!-- ============ GREAT CENTRAL KEEP (widest mass) ============ -->
+  <g stroke="#8a6a3a" stroke-width="9" stroke-linejoin="round">
+    <path d="M196 866V606h200v260Z" fill="#eac47e"/>
+    <path d="M196 606h100v260h-100Z" fill="#c79c54"/>
+    <path d="M196 606h200l-24-52h-152Z" fill="#f6dc9a"/>
+  </g>
+  <!-- keep upper stage + crenellated battlements -->
+  <path d="M228 554h136v-56H228Z" fill="#eecb84" stroke="#8a6a3a" stroke-width="7"/>
+  <g fill="#f6dc9a" stroke="#7a5a2e" stroke-width="5" stroke-linejoin="round">
+    <path d="M230 498h24v-20l12 12v-12h24v20h-24l12-12m28 12h24v-20l12 12v-12h-60Z"/>
+  </g>
+  <!-- monolithic gilded spire crowning the keep -->
+  <path d="M236 554 296 220l62 334Z" fill="#ffd98a" stroke="#8a6a3a" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M236 554 296 220l20 334Z" fill="#c09048"/>
+  <path d="M244 540 296 240" stroke="#fff3cf" stroke-width="5" fill="none" opacity=".8"/>
+  <!-- radiant sun emblem on the spire -->
+  <circle cx="296" cy="330" r="26" fill="#ffdd66" stroke="#b98a3e" stroke-width="6"/>
+  <g stroke="#ffdd66" stroke-width="6" stroke-linecap="round">
+    <path d="M296 294v-14m26 50h14m-66 0h-14m52 20 10 10m-46-6-10 10m46-44 10-10m-46 6-10-10"/>
+  </g>
+  <circle cx="296" cy="330" r="12" fill="#fff3cf"/>
+  <!-- jewel window rows on the spire -->
+  <g fill="#fff3cf" stroke="#b98a3e" stroke-width="4" stroke-linejoin="round">
+    <path d="M292 420h8v22h-8Zm-14 34h8v20h-8Zm28 0h8v20h-8Z"/>
+  </g>
+  <!-- finial: crescent blade in gold -->
+  <path d="M296 220v-42" stroke="#7a5a2e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M296 178a15 15 0 1 1 9-27 12 12 0 1 0-9 27Z" fill="#ffdf7e" stroke="#8a6a3a" stroke-width="4"/>
+  <!-- keep windows -->
+  <g fill="#ffd24a" stroke="#7a5a2e" stroke-width="4" stroke-linejoin="round">
+    <path d="M216 660v-32q0-14 11-14t11 14v32Zm52 0v-32q0-14 11-14t11 14v32Zm64 0v-32q0-14 11-14t11 14v32Z"/>
+    <path d="M216 748v-28q0-13 11-13t11 13v28Zm52 0v-28q0-13 11-13t11 13v28Zm64 0v-28q0-13 11-13t11 13v28Z"/>
+  </g>
+  <ellipse cx="227" cy="690" rx="22" ry="40" fill="#ffe9a0" opacity=".2"/>
+  <ellipse cx="343" cy="690" rx="22" ry="40" fill="#ffe9a0" opacity=".2"/>
+
+  <!-- royal banners hanging from the keep -->
+  <g fill="#e8564e" stroke="#a83a34" stroke-width="4" stroke-linejoin="round">
+    <path d="M204 640v96q22-9 44 0v-96Z"/>
+    <path d="M352 640v96q22-9 44 0v-96Z"/>
+  </g>
+  <g fill="#ffdf7e">
+    <path d="m226 660 9 13-9 13-9-13Zm0 40 9 13-9 13-9-13Z"/>
+    <path d="m374 660 9 13-9 13-9-13Zm0 40 9 13-9 13-9-13Z"/>
+  </g>
+  <!-- tall banners flying from the towers -->
+  <g stroke="#7a5a2e" stroke-width="5" fill="none">
+    <path d="M192 352q-40-14-70 0" opacity="0"/>
+  </g>
+  <path d="M196 606q-30-26-62-30" stroke="#8a6a3a" stroke-width="5" fill="none"/>
+  <path d="M168 578q-30-4-44 10l30 6q8-12 14-16Z" fill="#e8564e" stroke="#a83a34" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- ============ FOREGROUND CURTAIN WALL with golden merlons ============ -->
+  <g stroke="#8a6a3a" stroke-width="8" stroke-linejoin="round">
+    <path d="M70 866v-58h420v58Z" fill="#eac47e"/>
+    <path d="M70 808h210v58h-210Z" fill="#c79c54"/>
+  </g>
+  <path d="M70 812v-26h26v26h28v-26h26v26h28v-26h26v26h28v-26h26v26h14Z" fill="#f6dc9a" stroke="#7a5a2e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M70 834h420" stroke="#a5783a" stroke-width="5" opacity=".7"/>
+
+  <!-- great arched gate: timber doors + gilded arch -->
+  <g stroke="#a5783a" stroke-width="9" stroke-linejoin="round">
+    <path d="M240 866v-84q0-58 60-58t60 58v84Z" fill="#f2d48c"/>
+    <path d="M254 866v-80q0-46 46-46t46 46v80Z" fill="#6e4a2a"/>
+  </g>
+  <g fill="none" stroke="#5a3a1e" stroke-width="6" stroke-linecap="round" opacity=".9">
+    <path d="M300 740v126m-23-118v118m46-118v118"/>
+  </g>
+  <circle cx="300" cy="810" r="10" fill="#ffd24a" stroke="#8a6a3a" stroke-width="4"/>
+  <ellipse cx="300" cy="840" rx="56" ry="24" fill="#ffe9a0" opacity=".2"/>
+  <!-- crowned lion-dog keystone -->
+  <g stroke="#8a6a3a" stroke-width="5" stroke-linejoin="round">
+    <circle cx="300" cy="702" r="20" fill="#ffdf7e"/>
+    <path d="m284 688-8-12 12 2Zm32-10 12-2-8 12Z" fill="#ffdf7e"/>
+    <circle cx="293" cy="700" r="4" fill="#5a3a1e" stroke="none"/>
+    <circle cx="307" cy="700" r="4" fill="#5a3a1e" stroke="none"/>
+    <path d="M296 706l-4 6h8Z" fill="#c98a3e" stroke="none"/>
+    <path d="M288 716q12 8 24 0" fill="none" stroke="#a5783a" stroke-width="4"/>
+  </g>
+
+  <!-- torch braziers on the wall -->
+  <g stroke="#7a5a2e" stroke-width="6" stroke-linejoin="round">
+    <path d="M108 808h40l-8 26h-24Z" fill="#b98a3e"/>
+    <path d="M442 808h40l-8 26h-24Z" fill="#b98a3e"/>
+  </g>
+  <g stroke="#ffb84a" stroke-width="8" stroke-linecap="round" opacity=".95">
+    <path d="M128 800q12-24 0-48m16 44q9-18 2-34"/>
+    <path d="M462 800q12-24 0-48m16 44q9-18 2-34"/>
+  </g>
+  <ellipse cx="132" cy="762" rx="26" ry="20" fill="#ffd24a" opacity=".4"/>
+  <ellipse cx="466" cy="762" rx="26" ry="20" fill="#ffd24a" opacity=".4"/>
+
+  <!-- ============ SHARED GROUND ============ -->
+  <ellipse cx="290" cy="872" rx="290" ry="26" fill="url(#castShadow)" opacity=".55"/>
+  <g fill="none" stroke="#ffe9b0" stroke-opacity=".7" stroke-linecap="round">
+    <path d="M64 868h460" stroke-width="10"/>
+    <path d="M110 880h360" stroke-width="7" stroke-opacity=".45"/>
+  </g>
+  <!-- sunlit cobble speckles -->
+  <g fill="#fff3cf" opacity=".5">
+    <circle cx="140" cy="872" r="3"/><circle cx="220" cy="884" r="2.5"/><circle cx="330" cy="878" r="3"/>
+    <circle cx="420" cy="872" r="2.5"/><circle cx="480" cy="882" r="2"/>
+  </g>
+  <!-- joyful doves -->
+  <g fill="#fff8ea" stroke="#c9a468" stroke-width="3">
+    <path d="M250 250q-26-36-54 0 24-9 36 16 11-27 38-16Z"/>
+    <path d="M378 214q-20-30-42 0 18-8 27 13 9-22 27-13Z"/>
+  </g>
+  <!-- drifting gold petals -->
+  <g fill="#ffd24a" opacity=".9">
+    <circle cx="250" cy="380" r="5"/><circle cx="330" cy="340" r="4"/><circle cx="210" cy="300" r="4"/>
+    <circle cx="390" cy="300" r="4"/><circle cx="300" cy="260" r="3"/><circle cx="470" cy="440" r="4"/>
+  </g>
+  <ellipse cx="290" cy="640" rx="220" ry="200" fill="#ffdf7e" opacity=".07"/>
+  <ellipse cx="100" cy="740" rx="80" ry="100" fill="#ffd24a" opacity=".08"/>

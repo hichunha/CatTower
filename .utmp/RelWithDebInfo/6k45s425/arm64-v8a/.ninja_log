@@ -1,0 +1,23 @@
+# ninja log v5
+13	2160	8176425113245473	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	767e8385926c81b4
+99	514	8176425096892182	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	5ab9852a88584fae
+515	760	8176425099115013	D:/LearnUnity/towerDefense/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k45s425/obj/arm64-v8a/libswappywrapper.so	e01d8230355faac2
+63	1689	8176425108462409	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	60dcb6ddc3dee616
+40	1706	8176425108593768	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	a1eb045529cfcccc
+74	2005	8176425111677882	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	472f0b2adc3e7643
+27	1731	8176425108950897	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	fe0b127454de8801
+1	1793	8176425109633315	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	20830805ae80c54a
+85	1742	8176425109065112	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	567befa9f3cbc9e6
+52	2056	8176425112216108	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	a57ba57825dd86de
+2160	2291	8176425114647517	D:/LearnUnity/towerDefense/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k45s425/obj/arm64-v8a/libgame.so	edd4de765ce3978f
+138	783	8176733276152687	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	5ab9852a88584fae
+783	1096	8176733279026815	D:/LearnUnity/towerDefense/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k45s425/obj/arm64-v8a/libswappywrapper.so	e01d8230355faac2
+124	2155	8176733289840985	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	60dcb6ddc3dee616
+71	2182	8176733290134368	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	a1eb045529cfcccc
+50	2209	8176733290329359	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	fe0b127454de8801
+112	2217	8176733290423319	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	567befa9f3cbc9e6
+58	2282	8176733291071299	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	20830805ae80c54a
+82	2445	8176733292755701	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	472f0b2adc3e7643
+98	2493	8176733293251565	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	a57ba57825dd86de
+27	2629	8176733294507781	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	767e8385926c81b4
+2630	2759	8176733295886521	D:/LearnUnity/towerDefense/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k45s425/obj/arm64-v8a/libgame.so	edd4de765ce3978f

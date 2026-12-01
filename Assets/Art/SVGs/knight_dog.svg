@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e9f0"/><stop offset="1" stop-color="#8b97a6"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b7be0"/><stop offset="1" stop-color="#1f4aa8"/></linearGradient>
+  </defs>
+  <ellipse id="shadow" cx="100" cy="206" rx="50" ry="9" fill="#000" opacity=".28"/>
+  <g id="tail">
+    <path d="M134 190 Q184 190 178 144" fill="none" stroke="#5f7388" stroke-width="16" stroke-linecap="round"/>
+    <path d="M134 190 Q184 190 178 144" fill="none" stroke="#8ea3b8" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="178" cy="144" r="7" fill="#fff"/>
+  </g>
+  <g id="body">
+    <path d="M60 206 Q54 148 100 130 Q146 148 140 206 Z" fill="#b83a3a" stroke="#6b1f1f" stroke-width="3"/>
+    <path d="M70 140 L100 130 L130 140 L124 182 L100 190 L76 182 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 132 L100 190 M74 160 H126" stroke="#55606e" stroke-width="2" opacity=".7"/>
+    <path d="M100 146 l5 8 -5 8 -5 -8 z" fill="#f2c14e" stroke="#9a6d12" stroke-width="2"/>
+    <path d="M58 146 Q70 130 84 142 L80 160 Q66 164 58 146 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3"/>
+    <path d="M142 146 Q130 130 116 142 L120 160 Q134 164 142 146 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3"/>
+    <rect x="66" y="186" width="68" height="8" fill="#6b4423" stroke="#3a2412" stroke-width="2"/>
+    <ellipse cx="82" cy="204" rx="14" ry="7" fill="url(#steel)" stroke="#55606e" stroke-width="2"/>
+    <ellipse cx="118" cy="204" rx="14" ry="7" fill="url(#steel)" stroke="#55606e" stroke-width="2"/>
+  </g>
+  <g id="shield">
+    <path d="M24 130 L62 122 L62 170 Q62 192 43 202 Q24 192 24 170 Z" fill="url(#shield)" stroke="#12306e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 134 L58 128 L58 170 Q58 188 43 196 Q28 188 28 170 Z" fill="none" stroke="#f2c14e" stroke-width="3"/>
+    <path d="M43 140 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2 z" transform="translate(0 -4) scale(.9) translate(4 6)" fill="#ffe08a" stroke="#9a6d12" stroke-width="1.5"/>
+    <ellipse cx="66" cy="160" rx="9" ry="8" fill="#8ea3b8" stroke="#55606e" stroke-width="2"/>
+  </g>
+  <g id="sword">
+    <path d="M150 54 L158 54 L160 150 L148 150 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M154 58 V148" stroke="#fff" stroke-width="2" opacity=".7"/>
+    <path d="M150 54 L154 40 L158 54 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="136" y="150" width="36" height="8" rx="3" fill="#f2c14e" stroke="#9a6d12" stroke-width="2"/>
+    <rect x="150" y="158" width="8" height="18" rx="2" fill="#6b4423" stroke="#3a2412" stroke-width="2"/>
+    <circle cx="154" cy="180" r="5" fill="#f2c14e" stroke="#9a6d12" stroke-width="2"/>
+    <ellipse cx="154" cy="166" rx="10" ry="9" fill="#8ea3b8" stroke="#55606e" stroke-width="2"/>
+  </g>
+  <g id="head">
+    <path d="M68 78 L60 44 L90 64 Z" fill="#8ea3b8" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M132 78 L140 44 L110 64 Z" fill="#8ea3b8" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M68 70 L64 52 L82 64 Z" fill="#f0b3c0"/><path d="M132 70 L136 52 L118 64 Z" fill="#f0b3c0"/>
+    <circle cx="100" cy="104" r="35" fill="#8ea3b8" stroke="#55606e" stroke-width="3"/>
+    <path d="M100 76 Q84 92 80 110 Q86 134 100 136 Q114 134 120 110 Q116 92 100 76 Z" fill="#f4f7fa"/>
+    <ellipse cx="100" cy="118" rx="17" ry="12" fill="#fff"/>
+    <ellipse cx="100" cy="111" rx="7" ry="5.5" fill="#222"/><ellipse cx="98" cy="109" rx="2" ry="1.4" fill="#fff" opacity=".7"/>
+    <path d="M100 116 V121 M100 121 Q93 129 87 124 M100 121 Q107 129 113 124" fill="none" stroke="#3a4656" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M98 126 Q100 136 104 126 Z" fill="#e8607a"/>
+    <g id="eyes"><ellipse cx="86" cy="100" rx="8" ry="9" fill="#fff" stroke="#3a4656" stroke-width="2"/><ellipse cx="114" cy="100" rx="8" ry="9" fill="#fff" stroke="#3a4656" stroke-width="2"/>
+    <circle cx="87" cy="101" r="5.5" fill="#4aa8e8"/><circle cx="113" cy="101" r="5.5" fill="#4aa8e8"/>
+    <circle cx="87" cy="101" r="2.6" fill="#111"/><circle cx="113" cy="101" r="2.6" fill="#111"/>
+    <circle cx="89" cy="98" r="2" fill="#fff"/><circle cx="115" cy="98" r="2" fill="#fff"/></g>
+  </g>
+  <g id="helmet">
+    <path d="M64 90 Q64 50 100 48 Q136 50 136 90 L126 84 Q100 76 74 84 Z" fill="url(#steel)" stroke="#55606e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 48 V80" stroke="#55606e" stroke-width="3"/>
+    <rect x="62" y="82" width="76" height="8" rx="3" fill="#f2c14e" stroke="#9a6d12" stroke-width="2"/>
+    <path d="M100 48 Q94 22 112 20 Q128 22 126 40 Q114 34 108 44 Z" fill="#d94a3a" stroke="#8f2418" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M70 66 Q80 56 92 56" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+  </g>
+</svg>

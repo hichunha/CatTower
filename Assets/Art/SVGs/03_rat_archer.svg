@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Chuột Xạ Thủ (Archer Rat Enemy) - Unity SVG Ready -->
+  <g id="shadow">
+    <ellipse cx="128" cy="230" rx="52" ry="11" fill="#141E14" fill-opacity="0.35"/>
+  </g>
+
+  <!-- Tail (sweeping right, matching Chó cung thủ silhouette) -->
+  <g id="tail">
+    <path d="M 164 188 C 194 190, 224 166, 224 134 C 224 114, 212 104, 206 110 C 201 115, 211 124, 209 138 C 206 158, 186 174, 162 175 Z"
+          fill="#E090A4" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 176 181 C 196 176, 212 161, 216 142"
+          fill="none" stroke="#F4B6C6" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Quiver behind right shoulder -->
+  <g id="quiver">
+    <path d="M 152 126 L 178 96 L 192 106 L 166 142 Z"
+          fill="#784C2C" stroke="#251D1A" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Arrow feathers peeking out -->
+    <polygon points="178,96 182,82 188,88 184,100" fill="#E04343" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="186,102 195,90 200,97 190,106" fill="#4ADE80" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Legs -->
+  <g id="legs">
+    <path d="M 100 198 L 98 220 C 90 220, 88 227, 94 228 L 116 228 C 118 228, 118 222, 114 218 L 114 198 Z"
+          fill="#E090A4" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 142 198 L 142 218 C 138 222, 138 228, 142 228 L 164 228 C 170 227, 168 220, 160 220 L 158 198 Z"
+          fill="#E090A4" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Body & Forest Rogue Tunic -->
+  <g id="body">
+    <!-- Cape / Cloak back -->
+    <path d="M 88 140 L 78 198 L 178 198 L 168 140 Z"
+          fill="#1F4B42" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Tunic -->
+    <path d="M 90 138 C 84 162, 86 198, 102 204 C 118 208, 140 208, 156 204 C 172 198, 174 162, 166 138 Z"
+          fill="#2E6B5E" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Tunic shading -->
+    <path d="M 152 140 C 162 160, 162 192, 148 202 C 163 200, 171 176, 165 140 Z"
+          fill="#225248"/>
+    <!-- Collar / Tunic V-neck showing fur -->
+    <path d="M 114 138 L 128 158 L 142 138 Z" fill="#DECBB8" stroke="#251D1A" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Leather Belt & Gold Buckle -->
+    <path d="M 89 178 C 112 185, 144 185, 167 178 L 167 190 C 144 197, 112 197, 89 190 Z"
+          fill="#634026" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="120" y="177" width="16" height="16" rx="3" fill="#F2B84B" stroke="#251D1A" stroke-width="2.4"/>
+    <rect x="124" y="181" width="8" height="8" rx="1" fill="#634026" stroke="#251D1A" stroke-width="1.5"/>
+
+    <!-- Shoulder Mantle -->
+    <path d="M 86 138 C 102 148, 154 148, 170 138 L 164 154 C 144 160, 112 160, 92 154 Z"
+          fill="#3E8273" stroke="#251D1A" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Ears (behind hood/hat brim) -->
+  <g id="ears">
+    <ellipse cx="76" cy="64" rx="22" ry="24" transform="rotate(-18 76 64)"
+             fill="#8C7362" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="77" cy="65" rx="14" ry="16" transform="rotate(-18 77 65)"
+             fill="#F09CB0" stroke="#251D1A" stroke-width="2"/>
+
+    <ellipse cx="180" cy="64" rx="22" ry="24" transform="rotate(18 180 64)"
+             fill="#8C7362" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="179" cy="65" rx="14" ry="16" transform="rotate(18 179 65)"
+             fill="#F09CB0" stroke="#251D1A" stroke-width="2"/>
+  </g>
+
+  <!-- Head & Rogue Archer Cap -->
+  <g id="head">
+    <path d="M 78 96 C 76 64, 98 48, 128 48 C 158 48, 180 64, 178 96 C 177 124, 156 142, 128 142 C 100 142, 79 124, 78 96 Z"
+          fill="#8C7362" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Head Shadow -->
+    <path d="M 156 58 C 172 70, 176 96, 169 118 C 162 130, 152 136, 142 140 C 162 138, 177 122, 178 96 C 179 74, 168 62, 156 58 Z"
+          fill="#695446"/>
+
+    <!-- Muzzle Patch -->
+    <path d="M 90 110 C 90 98, 108 94, 128 94 C 148 94, 166 98, 166 110 C 166 130, 146 140, 128 140 C 110 140, 90 130, 90 110 Z"
+          fill="#DECBB8" stroke="#251D1A" stroke-width="2.2"/>
+
+    <!-- Feather on Archer Hat -->
+    <path d="M 154 44 C 168 24, 192 20, 198 30 C 188 42, 174 48, 158 50 Z"
+          fill="#E04343" stroke="#251D1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 160 44 C 172 34, 184 30, 194 29" fill="none" stroke="#FCA5A5" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Robin-Hood Style Archer Cap -->
+    <path d="M 78 72 C 80 42, 108 28, 144 34 C 164 38, 176 52, 178 72 C 154 64, 102 64, 78 72 Z"
+          fill="#2E6B5E" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Hat Brim -->
+    <path d="M 74 74 C 102 60, 154 60, 182 74 L 178 65 C 152 52, 104 52, 78 65 Z"
+          fill="#F2B84B" stroke="#251D1A" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Face -->
+  <g id="face">
+    <!-- Left Eye -->
+    <ellipse cx="107" cy="90" rx="12" ry="13" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="105" cy="91" r="7.5" fill="#84CC16"/>
+    <circle cx="105" cy="91" r="4.2" fill="#251D1A"/>
+    <circle cx="102" cy="87.5" r="2.5" fill="#FFFFFF"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="149" cy="90" rx="12" ry="13" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="147" cy="91" r="7.5" fill="#84CC16"/>
+    <circle cx="147" cy="91" r="4.2" fill="#251D1A"/>
+    <circle cx="144" cy="87.5" r="2.5" fill="#FFFFFF"/>
+
+    <!-- Sly Focused Brows -->
+    <path d="M 92 78 L 118 83" stroke="#251D1A" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 164 78 L 138 83" stroke="#251D1A" stroke-width="3.6" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <ellipse cx="128" cy="107" rx="7.5" ry="5.5" fill="#EE7A96" stroke="#251D1A" stroke-width="2.4"/>
+    <ellipse cx="126" cy="105.5" rx="2.8" ry="1.6" fill="#FBC4D2"/>
+
+    <!-- Smirk & Tooth -->
+    <path d="M 115 118 C 122 124, 134 124, 141 117" fill="none" stroke="#251D1A" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 124 122 L 124 128 C 124 130, 130 130, 130 128 L 130 122 Z"
+          fill="#FFFFFF" stroke="#251D1A" stroke-width="1.8"/>
+
+    <!-- Whiskers -->
+    <path d="M 96 110 L 66 106 M 96 116 L 64 118 M 98 122 L 70 129" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 160 110 L 190 106 M 160 116 L 192 118 M 158 122 L 186 129" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bow & Glowing Poison Arrow (front-left, matching Chó cung thủ pose!) -->
+  <g id="weapon_bow">
+    <!-- Bowstring (drawn back) -->
+    <polyline points="54,104 94,158 54,212" fill="none" stroke="#E5E7EB" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Curved Wooden Bow -->
+    <path d="M 56 102 C 30 132, 30 184, 56 214"
+          fill="none" stroke="#251D1A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 56 102 C 30 132, 30 184, 56 214"
+          fill="none" stroke="#9C6137" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 50 112 C 36 138, 36 178, 50 204"
+          fill="none" stroke="#C78654" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Left Arm holding bow grip -->
+    <path d="M 88 152 C 70 156, 54 158, 42 158" fill="none" stroke="#251D1A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 88 152 C 70 156, 54 158, 42 158" fill="none" stroke="#8C7362" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="40" cy="158" r="8" fill="#E090A4" stroke="#251D1A" stroke-width="2.6"/>
+
+    <!-- Arrow Shaft & Glowing Poison Tip -->
+    <line x1="20" y1="158" x2="96" y2="158" stroke="#251D1A" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="20" y1="158" x2="96" y2="158" stroke="#D4A373" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Arrow Fletching -->
+    <polygon points="88,158 98,152 104,152 96,158" fill="#E04343" stroke="#251D1A" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="88,158 98,164 104,164 96,158" fill="#E04343" stroke="#251D1A" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Glowing Green Arrowhead -->
+    <polygon points="10,158 26,150 23,158 26,166" fill="#4ADE80" stroke="#251D1A" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="19" cy="158" r="2" fill="#DCFCE7"/>
+
+    <!-- Right Arm pulling bowstring -->
+    <path d="M 164 150 C 150 164, 122 164, 98 158" fill="none" stroke="#251D1A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 164 150 C 150 164, 122 164, 98 158" fill="none" stroke="#8C7362" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="96" cy="158" r="8" fill="#E090A4" stroke="#251D1A" stroke-width="2.6"/>
+  </g>
+</svg>

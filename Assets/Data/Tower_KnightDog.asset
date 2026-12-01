@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a9e2cca8a237c1449226c636600310b, type: 3}
+  m_Name: Tower_KnightDog
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.TowerData
+  category: 3
+  displayName: "Ch\xF3 Hi\u1EC7p S\u0129"
+  isBarracksTower: 1
+  description: 
+  level1:
+    tierName: "C\u1EA5p 1"
+    element: 0
+    cost: 80
+    sellRefund: 50
+    damage: 14
+    range: 2.8
+    fireRate: 1.1
+    canHitFlying: 0
+    aoeRadius: 0
+    attackMotion: 1
+    elementPower: 0
+    elementDuration: 0
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: -5482514502871712069, guid: 1390a6ddd949e9c4f936b7de11ca1642, type: 3}
+    idleSprite: {fileID: -5482514502871712069, guid: 1390a6ddd949e9c4f936b7de11ca1642, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 846d387805c3899439042ab57647458b, type: 2}
+    projectilePrefab: {fileID: 0}
+  level2:
+    tierName: "C\u1EA5p 2"
+    element: 0
+    cost: 115
+    sellRefund: 120
+    damage: 22
+    range: 3
+    fireRate: 1.25
+    canHitFlying: 0
+    aoeRadius: 0
+    attackMotion: 1
+    elementPower: 0
+    elementDuration: 0
+    defenderCount: 2
+    defenderMaxHP: 260
+    defenderArmor: 7
+    defenderRespawnTime: 5.5
+    icon: {fileID: -6548184485133008203, guid: 53af97ad23104cf46b7425da16e26e45, type: 3}
+    idleSprite: {fileID: -6548184485133008203, guid: 53af97ad23104cf46b7425da16e26e45, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 8a77833ede2b5a94cb300c78b4e9bd8a, type: 2}
+    projectilePrefab: {fileID: 0}
+  level3Branches:
+  - tierName: "L\u1EEDa"
+    element: 1
+    cost: 170
+    sellRefund: 230
+    damage: 36
+    range: 3.2
+    fireRate: 1.4
+    canHitFlying: 0
+    aoeRadius: 0
+    attackMotion: 1
+    elementPower: 15
+    elementDuration: 3
+    defenderCount: 2
+    defenderMaxHP: 340
+    defenderArmor: 9
+    defenderRespawnTime: 5
+    icon: {fileID: -836588536424232213, guid: c3cbba155c7bdfa4d819852fe29fd6be, type: 3}
+    idleSprite: {fileID: -836588536424232213, guid: c3cbba155c7bdfa4d819852fe29fd6be, type: 3}
+    animatorOverride: {fileID: 22100000, guid: eb51568d3c207494aacf0a5eee62e4bb, type: 2}
+    projectilePrefab: {fileID: 0}
+  - tierName: "B\u0103ng"
+    element: 2
+    cost: 160
+    sellRefund: 220
+    damage: 28
+    range: 3.2
+    fireRate: 1.35
+    canHitFlying: 0
+    aoeRadius: 0
+    attackMotion: 1
+    elementPower: 0.45
+    elementDuration: 2.5
+    defenderCount: 2
+    defenderMaxHP: 380
+    defenderArmor: 12
+    defenderRespawnTime: 5
+    icon: {fileID: -6484217008328951818, guid: de45d78d8cb9a2a4e8a43550c593643c, type: 3}
+    idleSprite: {fileID: -6484217008328951818, guid: de45d78d8cb9a2a4e8a43550c593643c, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 04185c6aa9c7cfa42b003d1107547495, type: 2}
+    projectilePrefab: {fileID: 0}
+  - tierName: "\u0110\u1EA5t"
+    element: 3
+    cost: 175
+    sellRefund: 235
+    damage: 32
+    range: 3.2
+    fireRate: 1.2
+    canHitFlying: 0
+    aoeRadius: 0
+    attackMotion: 1
+    elementPower: 0.4
+    elementDuration: 1.2
+    defenderCount: 2
+    defenderMaxHP: 480
+    defenderArmor: 16
+    defenderRespawnTime: 4.5
+    icon: {fileID: -5918186396380444406, guid: 5397a4d33508dc349814cbfb2cc5bbf4, type: 3}
+    idleSprite: {fileID: -5918186396380444406, guid: 5397a4d33508dc349814cbfb2cc5bbf4, type: 3}
+    animatorOverride: {fileID: 22100000, guid: b5517343e1e454c4e86bdde9b0068bcf, type: 2}
+    projectilePrefab: {fileID: 0}

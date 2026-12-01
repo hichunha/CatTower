@@ -1,0 +1,416 @@
+fileFormatVersion: 2
+guid: a3a3bd94c77ccd64bab8cf8c9c5252bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3455422979909698728
+    second: knight_dog_lv3_fire_death_sheet_0
+  - first:
+      213: 454986000439135343
+    second: knight_dog_lv3_fire_death_sheet_1
+  - first:
+      213: 4629996349049796854
+    second: knight_dog_lv3_fire_death_sheet_2
+  - first:
+      213: -541274004477494167
+    second: knight_dog_lv3_fire_death_sheet_3
+  - first:
+      213: -9161370931499464932
+    second: knight_dog_lv3_fire_death_sheet_4
+  - first:
+      213: -2757768084676604167
+    second: knight_dog_lv3_fire_death_sheet_5
+  - first:
+      213: -3630853962896132136
+    second: knight_dog_lv3_fire_death_sheet_6
+  - first:
+      213: -3365256394407783663
+    second: knight_dog_lv3_fire_death_sheet_7
+  - first:
+      213: -5298454464635032133
+    second: knight_dog_lv3_fire_death_sheet_8
+  - first:
+      213: 2414194450932350913
+    second: knight_dog_lv3_fire_death_sheet_9
+  - first:
+      213: 7581963037477796039
+    second: knight_dog_lv3_fire_death_sheet_10
+  - first:
+      213: 2979784433690427231
+    second: knight_dog_lv3_fire_death_sheet_11
+  - first:
+      213: -7109817930526282955
+    second: knight_dog_lv3_fire_death_sheet_12
+  - first:
+      213: -3778361439393110827
+    second: knight_dog_lv3_fire_death_sheet_13
+  - first:
+      213: -1933687226600772247
+    second: knight_dog_lv3_fire_death_sheet_14
+  - first:
+      213: -7960392306937886129
+    second: knight_dog_lv3_fire_death_sheet_15
+  - first:
+      213: 1928012271175134826
+    second: knight_dog_lv3_fire_death_sheet_16
+  - first:
+      213: -6639672204844025177
+    second: knight_dog_lv3_fire_death_sheet_17
+  - first:
+      213: 8525023106722168760
+    second: knight_dog_lv3_fire_death_sheet_18
+  - first:
+      213: 7093807108227650270
+    second: knight_dog_lv3_fire_death_sheet_19
+  - first:
+      213: 779944721250854755
+    second: knight_dog_lv3_fire_death_sheet_20
+  - first:
+      213: -2198801897757522396
+    second: knight_dog_lv3_fire_death_sheet_21
+  - first:
+      213: -5531307072052259011
+    second: knight_dog_lv3_fire_death_sheet_22
+  - first:
+      213: -2161063913150280314
+    second: knight_dog_lv3_fire_death_sheet_23
+  - first:
+      213: -2247024251921184415
+    second: knight_dog_lv3_fire_death_sheet_24
+  - first:
+      213: -5247879341037447933
+    second: knight_dog_lv3_fire_death_sheet_25
+  - first:
+      213: -4748343679779579447
+    second: knight_dog_lv3_fire_death_sheet_26
+  - first:
+      213: 1776762898325288517
+    second: knight_dog_lv3_fire_death_sheet_27
+  - first:
+      213: 6224559210073677169
+    second: knight_dog_lv3_fire_death_sheet_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 420
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c264acd490b22eb449ef3f989b86f409
+      internalID: 3455422979909698728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6258f56a9a1dc9242bbb1ad52f8c67ac
+      internalID: 454986000439135343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67984dc35e5f6dd47b176f61af1adbb6
+      internalID: 4629996349049796854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f8cccfd935cc364ab5bda85efe305e9
+      internalID: -541274004477494167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ceac905825789f469328c219e2b1666
+      internalID: -9161370931499464932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 421dc0884a3a8514da536e053dd9630c
+      internalID: -2757768084676604167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bddeb8beb40a63b49b3bc48b5107f4da
+      internalID: -3630853962896132136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knight_dog_lv3_fire_death_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 807c5fab163debe46bb6dde6315e8fd7
+      internalID: -3365256394407783663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b0381d621076954fafa575f60615bc8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      knight_dog_lv3_fire_death_sheet_0: 3455422979909698728
+      knight_dog_lv3_fire_death_sheet_1: 454986000439135343
+      knight_dog_lv3_fire_death_sheet_2: 4629996349049796854
+      knight_dog_lv3_fire_death_sheet_3: -541274004477494167
+      knight_dog_lv3_fire_death_sheet_4: -9161370931499464932
+      knight_dog_lv3_fire_death_sheet_5: -2757768084676604167
+      knight_dog_lv3_fire_death_sheet_6: -3630853962896132136
+      knight_dog_lv3_fire_death_sheet_7: -3365256394407783663
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

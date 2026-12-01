@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_RatMage
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "Chu\u1ED9t Ph\xE1p S\u01B0"
+  isFlying: 0
+  maxHP: 130
+  moveSpeed: 1.4
+  armor: 2
+  goldReward: 28
+  despawnOnReachBase: 1
+  damageToBase: 2
+  attackMotion: 2
+  attackRange: 3
+  attackInterval: 1.8
+  enemyProjectilePrefab: {fileID: 5189453400194041477, guid: 4b39db11f4babf44399a844b1d8bcf5d, type: 3}
+  defaultSprite: {fileID: 7860309113863636736, guid: 04cefe0ac8a49c14eb3a6a022c9209d8, type: 3}
+  animatorController: {fileID: 22100000, guid: ba549f5c585cdb6468b961fa526c038a, type: 2}
+  visualScale: 1
+  isBoss: 0
+  bossOrder: 0
+  bossSkill: 0
+  bossSkillInterval: 8
+  defaultFacingLeft: 1

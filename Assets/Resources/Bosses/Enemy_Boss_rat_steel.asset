@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_Boss_rat_steel
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "\u0110\u1EA1i T\u01B0\u1EDBng Th\xE9p"
+  isFlying: 0
+  maxHP: 2600
+  moveSpeed: 0.9
+  armor: 14
+  goldReward: 150
+  despawnOnReachBase: 0
+  damageToBase: 4
+  attackMotion: 1
+  attackRange: 0.9
+  attackInterval: 1.15
+  enemyProjectilePrefab: {fileID: 0}
+  defaultSprite: {fileID: 9119234571493461204, guid: 15edd4d773576e740a542ddcfc326d2f, type: 3}
+  animatorController: {fileID: 9100000, guid: b5c8f002206c8e94bbfee8837e3ee7d6, type: 2}
+  visualScale: 1.65
+  isBoss: 1
+  bossOrder: 3
+  bossSkill: 3
+  bossSkillInterval: 10
+  defaultFacingLeft: 1

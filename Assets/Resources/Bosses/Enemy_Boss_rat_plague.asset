@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_Boss_rat_plague
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "Ch\xFAa D\u1ECBch B\u1EC7nh"
+  isFlying: 0
+  maxHP: 1750
+  moveSpeed: 1.05
+  armor: 6
+  goldReward: 125
+  despawnOnReachBase: 0
+  damageToBase: 2
+  attackMotion: 2
+  attackRange: 3.3
+  attackInterval: 1.55
+  enemyProjectilePrefab: {fileID: 5189453400194041477, guid: 4b39db11f4babf44399a844b1d8bcf5d, type: 3}
+  defaultSprite: {fileID: -7884490693119106767, guid: 3200446211b583d46800625dc9217b3e, type: 3}
+  animatorController: {fileID: 9100000, guid: 9f019df31d920944dbbbc3679f5bf44f, type: 2}
+  visualScale: 1.55
+  isBoss: 1
+  bossOrder: 2
+  bossSkill: 2
+  bossSkillInterval: 9
+  defaultFacingLeft: 1

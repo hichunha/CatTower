@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" width="320" height="360">
+  <path d="M80 111 53 63Q42 38 56 18 86 24 108 59L132 101M240 111l27-48q11-25-3-45-30 6-52 41l-24 42" fill="#263a59" stroke="#f1bd58" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m72 71 30 38-24 13-20-37M248 71l-30 38 24 13 20-37" fill="#76dff0" stroke="#bdfaff" stroke-width="4"/>
+  <path d="M92 105Q104 78 160 78 216 78 228 105l23 98-23 111H92L69 203Z" fill="#d9e7ef" stroke="#26374e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M101 137Q160 115 219 137l17 64-28 55h-96l-28-55Z" fill="#f6f0d9" stroke="#f0bd56" stroke-width="7"/>
+  <path d="M112 160 127 143 144 153 139 179 119 185ZM208 160 193 143 176 153 181 179 201 185Z" fill="#304969" stroke="#7ef2ff" stroke-width="5"/>
+  <path d="M126 162h9m59 0h-9" stroke="#9effff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M138 184Q160 169 182 184L174 203 160 209 146 203Z" fill="#d59b68" stroke="#39445a" stroke-width="5"/>
+  <path d="M152 191h16l-8 8Z" fill="#26374e"/>
+  <path d="M110 221 79 253l17 22 36-25M210 221l31 32-17 22-36-25" fill="#d9e7ef" stroke="#26374e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M125 246h70l17 43H108Z" fill="#304969" stroke="#f0bd56" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m160 249 16 20-16 25-16-25Z" fill="#54eaff" stroke="#eaffff" stroke-width="4"/>
+  <path d="m118 285-8 38 20 21h26l5-44M202 285l8 38-20 21h-26l-5-44" fill="#d9e7ef" stroke="#26374e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M108 337h51M161 337h51" stroke="#f4c25b" stroke-width="11" stroke-linecap="round"/>
+  <path d="M149 99 160 78l11 21-11 20Z" fill="#ffd46d" stroke="#fff0bb" stroke-width="4"/>
+  <path d="M72 203 93 209M248 203l-21 6M124 224h72" stroke="#8296a9" stroke-width="4" opacity=".9"/>
+  <!-- Angular cyber-dog armor and exposed spikes -->
+  <path d="m75 118-31-31 43 13 23 28-22 14Z" fill="#243a57" stroke="#55dff3" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m245 118 31-31-43 13-23 28 22 14Z" fill="#243a57" stroke="#55dff3" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m47 88-17-36 39 26m177 10 17-36-39 26" fill="#f3bb50" stroke="#fff0ad" stroke-width="6" stroke-linejoin="round"/>
+  <path d="m83 225-36 4 25 19m93-23 36 4-25 19" fill="#344d6d" stroke="#55dff3" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m48 229-19-18 7 30m208-12 19-18-7 30" fill="#f4bd54" stroke="#fff0ad" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m142 78 18-34 18 34-18-8Z" fill="#304969" stroke="#7ef2ff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M113 151 127 137m80 14-14-14M118 213h84" fill="none" stroke="#91f5ff" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="93" cy="126" r="5" fill="#fff0ad"/><circle cx="227" cy="126" r="5" fill="#fff0ad"/>
+  <!-- Sharper brows, ember eyes, and fangs give the guardian a battle-ready expression. -->
+  <path d="m106 145 40-16-5 15-29 13Zm108 0-40-16 5 15 29 13Z" fill="#263347" stroke="#f2b64b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m116 158 23-7-3 12-19 6Zm88 0-23-7 3 12 19 6Z" fill="#9b302d" stroke="#ff7650" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M141 208Q160 218 179 208l-7 16h-24Z" fill="#292b3a" stroke="#e9ad50" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m147 211 8 2-4 9Zm26 0-8 2 4 9Z" fill="#fff0c7" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

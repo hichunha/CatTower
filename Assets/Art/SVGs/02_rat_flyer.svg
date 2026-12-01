@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Chuột Cánh Dơi (Flying Rat Enemy) - Unity SVG Ready -->
+  <g id="shadow">
+    <!-- Smaller, softer shadow far below to emphasize airborne flight -->
+    <ellipse cx="128" cy="238" rx="40" ry="8" fill="#141E14" fill-opacity="0.25"/>
+  </g>
+
+  <!-- Tail (sweeping downward-right cleanly below right wing) -->
+  <g id="tail">
+    <path d="M 144 172 C 166 184, 182 204, 198 198 C 210 194, 212 180, 204 178 C 198 176, 198 186, 190 188 C 178 190, 162 174, 146 160 Z"
+          fill="#DC829B" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 156 172 C 170 184, 184 193, 196 190"
+          fill="none" stroke="#F4AFC1" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Outstretched Bat Wings -->
+  <g id="wings">
+    <!-- Left Wing -->
+    <path d="M 92 120 C 66 86, 30 74, 14 82 C 24 98, 24 114, 18 134 C 32 128, 42 134, 48 144 C 60 134, 70 138, 76 148 C 84 140, 92 138, 98 140 Z"
+          fill="#7D5BA6" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left Wing Inner Shadow & Ribs -->
+    <path d="M 88 124 C 64 96, 38 86, 22 86" fill="none" stroke="#533776" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 60 100 L 48 142 M 74 112 L 75 146" fill="none" stroke="#251D1A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 14 82 L 8 74 L 22 79 Z" fill="#E8DFC5" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Right Wing -->
+    <path d="M 164 120 C 190 86, 226 74, 242 82 C 232 98, 232 114, 238 134 C 224 128, 214 134, 208 144 C 196 134, 186 138, 180 148 C 172 140, 164 138, 158 140 Z"
+          fill="#7D5BA6" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right Wing Inner Shadow & Ribs -->
+    <path d="M 168 124 C 192 96, 218 86, 234 86" fill="none" stroke="#533776" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 196 100 L 208 142 M 182 112 L 181 146" fill="none" stroke="#251D1A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 242 82 L 248 74 L 234 79 Z" fill="#E8DFC5" stroke="#251D1A" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Fluttering Aviator Scarf Tails (behind body) -->
+  <g id="scarf_back">
+    <path d="M 152 122 C 176 118, 198 124, 212 112 C 204 128, 194 134, 174 136 L 198 144 C 180 148, 162 142, 150 134 Z"
+          fill="#D9483B" stroke="#251D1A" stroke-width="2.8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Tucked Swooping Legs/Claws -->
+  <g id="legs">
+    <path d="M 104 176 L 98 194 L 90 198 M 98 194 L 100 202 M 98 194 L 108 198"
+          fill="none" stroke="#251D1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 100 174 L 96 192 L 107 192 L 112 174 Z"
+          fill="#DC829B" stroke="#251D1A" stroke-width="2.6" stroke-linejoin="round"/>
+
+    <path d="M 152 176 L 158 194 L 166 198 M 158 194 L 156 202 M 158 194 L 148 198"
+          fill="none" stroke="#251D1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 144 174 L 149 192 L 160 192 L 156 174 Z"
+          fill="#DC829B" stroke="#251D1A" stroke-width="2.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Body -->
+  <g id="body">
+    <path d="M 94 124 C 88 144, 92 176, 112 182 C 122 185, 134 185, 144 182 C 164 176, 168 144, 162 124 Z"
+          fill="#6A618D" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Shading -->
+    <path d="M 150 126 C 158 146, 158 172, 142 181 C 158 178, 167 154, 161 125 Z"
+          fill="#4E466E"/>
+    <!-- Pale Lavender Belly -->
+    <path d="M 106 130 C 102 150, 106 174, 128 176 C 150 174, 154 150, 150 130 Z"
+          fill="#C5BEE0" stroke="#251D1A" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Arms gripping / tucked forward -->
+    <path d="M 94 126 C 84 134, 86 146, 98 148 C 104 148, 108 140, 104 134 Z"
+          fill="#6A618D" stroke="#251D1A" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 162 126 C 172 134, 170 146, 158 148 C 152 148, 148 140, 152 134 Z"
+          fill="#6A618D" stroke="#251D1A" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Neck Scarf Collar -->
+    <path d="M 94 120 C 110 130, 146 130, 162 120 L 158 134 C 142 142, 114 142, 98 134 Z"
+          fill="#E85848" stroke="#251D1A" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 106 128 C 120 133, 136 133, 150 128" fill="none" stroke="#F88B7E" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Large Mouse/Bat Ears -->
+  <g id="ears">
+    <ellipse cx="80" cy="48" rx="22" ry="26" transform="rotate(-24 80 48)"
+             fill="#6A618D" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="82" cy="50" rx="14" ry="17" transform="rotate(-24 82 50)"
+             fill="#F09BB2" stroke="#251D1A" stroke-width="2"/>
+    <path d="M 74 44 C 72 52, 75 60, 82 62" fill="none" stroke="#D1748D" stroke-width="2.2" stroke-linecap="round"/>
+
+    <ellipse cx="176" cy="48" rx="22" ry="26" transform="rotate(24 176 48)"
+             fill="#6A618D" stroke="#251D1A" stroke-width="3"/>
+    <ellipse cx="174" cy="50" rx="14" ry="17" transform="rotate(24 174 50)"
+             fill="#F09BB2" stroke="#251D1A" stroke-width="2"/>
+    <path d="M 182 44 C 184 52, 181 60, 174 62" fill="none" stroke="#D1748D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Head & Aviator Goggles -->
+  <g id="head">
+    <path d="M 80 84 C 78 54, 100 38, 128 38 C 156 38, 178 54, 176 84 C 175 110, 155 128, 128 128 C 101 128, 81 110, 80 84 Z"
+          fill="#6A618D" stroke="#251D1A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right Head Shading -->
+    <path d="M 154 48 C 170 58, 174 84, 167 106 C 160 118, 150 124, 140 126 C 160 124, 175 108, 176 84 C 177 62, 166 52, 154 48 Z"
+          fill="#4E466E"/>
+
+    <!-- Muzzle Patch -->
+    <path d="M 91 98 C 91 88, 108 84, 128 84 C 148 84, 165 88, 165 98 C 165 116, 146 126, 128 126 C 110 126, 91 116, 91 98 Z"
+          fill="#C5BEE0" stroke="#251D1A" stroke-width="2.2"/>
+
+    <!-- Brass Aviator Goggles on Forehead -->
+    <path d="M 81 60 L 175 60 L 175 51 L 81 51 Z" fill="#593B25" stroke="#251D1A" stroke-width="2.4"/>
+    <!-- Left Goggle Lens -->
+    <circle cx="107" cy="54" r="14" fill="#D99B38" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="107" cy="54" r="10" fill="#5CE1E6" stroke="#251D1A" stroke-width="2"/>
+    <path d="M 101 50 C 104 46, 110 46, 112 49" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Bridge -->
+    <rect x="120" y="51" width="16" height="6" rx="2" fill="#D99B38" stroke="#251D1A" stroke-width="2"/>
+    <!-- Right Goggle Lens -->
+    <circle cx="149" cy="54" r="14" fill="#D99B38" stroke="#251D1A" stroke-width="2.8"/>
+    <circle cx="149" cy="54" r="10" fill="#5CE1E6" stroke="#251D1A" stroke-width="2"/>
+    <path d="M 143 50 C 146 46, 152 46, 154 49" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Face -->
+  <g id="face">
+    <!-- Left Eye -->
+    <ellipse cx="108" cy="82" rx="11.5" ry="12.5" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.6"/>
+    <circle cx="110" cy="83" r="7" fill="#FACC15"/>
+    <circle cx="110" cy="83" r="4" fill="#251D1A"/>
+    <circle cx="107" cy="79.5" r="2.3" fill="#FFFFFF"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="148" cy="82" rx="11.5" ry="12.5" fill="#FFFFFF" stroke="#251D1A" stroke-width="2.6"/>
+    <circle cx="146" cy="83" r="7" fill="#FACC15"/>
+    <circle cx="146" cy="83" r="4" fill="#251D1A"/>
+    <circle cx="143" cy="79.5" r="2.3" fill="#FFFFFF"/>
+
+    <!-- Mischievous Brows -->
+    <path d="M 94 71 L 118 76" stroke="#251D1A" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 162 71 L 138 76" stroke="#251D1A" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Pink Nose -->
+    <ellipse cx="128" cy="96" rx="7.5" ry="5.5" fill="#F07D9B" stroke="#251D1A" stroke-width="2.4"/>
+    <ellipse cx="126" cy="94.5" rx="2.8" ry="1.5" fill="#FCC5D4"/>
+
+    <!-- Cheeky Fang Grin -->
+    <path d="M 114 106 C 120 113, 136 113, 142 106" fill="none" stroke="#251D1A" stroke-width="2.6" stroke-linecap="round"/>
+    <polygon points="118,108 121,115 124,109" fill="#FFFFFF" stroke="#251D1A" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="138,108 135,115 132,109" fill="#FFFFFF" stroke="#251D1A" stroke-width="1.6" stroke-linejoin="round"/>
+
+    <!-- Whiskers -->
+    <path d="M 98 98 L 68 94 M 98 104 L 66 106" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 158 98 L 188 94 M 158 104 L 190 106" stroke="#251D1A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

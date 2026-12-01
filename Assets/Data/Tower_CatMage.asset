@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a9e2cca8a237c1449226c636600310b, type: 3}
+  m_Name: Tower_CatMage
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.TowerData
+  category: 1
+  displayName: "M\xE8o Ph\xE1p S\u01B0"
+  isBarracksTower: 0
+  description: 
+  level1:
+    tierName: "C\u1EA5p 1"
+    element: 0
+    cost: 90
+    sellRefund: 55
+    damage: 24
+    range: 3.3
+    fireRate: 0.9
+    canHitFlying: 1
+    aoeRadius: 0.8
+    attackMotion: 0
+    elementPower: 0
+    elementDuration: 0
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 4822932883654081886, guid: cc01ba093b93d17459e7d0b0ef088635, type: 3}
+    idleSprite: {fileID: 4822932883654081886, guid: cc01ba093b93d17459e7d0b0ef088635, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 672767baf1a214d479901afcf86812dd, type: 2}
+    projectilePrefab: {fileID: 8237309306855469945, guid: 6fb8b9cacdca3f44482c02f90bd2956c, type: 3}
+  level2:
+    tierName: "C\u1EA5p 2"
+    element: 0
+    cost: 120
+    sellRefund: 130
+    damage: 38
+    range: 3.7
+    fireRate: 1.05
+    canHitFlying: 1
+    aoeRadius: 1
+    attackMotion: 0
+    elementPower: 0
+    elementDuration: 0
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: -9149007002442761770, guid: eff6ac65f4f4abb41a2974469bb1b861, type: 3}
+    idleSprite: {fileID: -9149007002442761770, guid: eff6ac65f4f4abb41a2974469bb1b861, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 78d0241089d33cd4fac94404453684b1, type: 2}
+    projectilePrefab: {fileID: 8237309306855469945, guid: 6fb8b9cacdca3f44482c02f90bd2956c, type: 3}
+  level3Branches:
+  - tierName: "L\u1EEDa"
+    element: 1
+    cost: 175
+    sellRefund: 240
+    damage: 56
+    range: 4
+    fireRate: 1.15
+    canHitFlying: 1
+    aoeRadius: 1.3
+    attackMotion: 0
+    elementPower: 18
+    elementDuration: 3.2
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 980172386152562026, guid: 650c5a9251ce6d04cbe864e2556180ec, type: 3}
+    idleSprite: {fileID: 980172386152562026, guid: 650c5a9251ce6d04cbe864e2556180ec, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 24b485bf129bed14bbe42984c674e12e, type: 2}
+    projectilePrefab: {fileID: 8237309306855469945, guid: 6fb8b9cacdca3f44482c02f90bd2956c, type: 3}
+  - tierName: "B\u0103ng"
+    element: 2
+    cost: 165
+    sellRefund: 230
+    damage: 46
+    range: 4.1
+    fireRate: 1.1
+    canHitFlying: 1
+    aoeRadius: 1.3
+    attackMotion: 0
+    elementPower: 0.5
+    elementDuration: 3
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 3089630239400389387, guid: 6f8b19059f947f4418bd6acae1a64714, type: 3}
+    idleSprite: {fileID: 3089630239400389387, guid: 6f8b19059f947f4418bd6acae1a64714, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 0b3e2b2eda8483f469f3651c723f2db0, type: 2}
+    projectilePrefab: {fileID: 8237309306855469945, guid: 6fb8b9cacdca3f44482c02f90bd2956c, type: 3}
+  - tierName: "\u0110\u1EA5t"
+    element: 3
+    cost: 180
+    sellRefund: 245
+    damage: 65
+    range: 3.9
+    fireRate: 0.95
+    canHitFlying: 1
+    aoeRadius: 1.4
+    attackMotion: 0
+    elementPower: 0.45
+    elementDuration: 1.3
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 2259986467286567375, guid: 3790aa13893da114088d778526e21723, type: 3}
+    idleSprite: {fileID: 2259986467286567375, guid: 3790aa13893da114088d778526e21723, type: 3}
+    animatorOverride: {fileID: 22100000, guid: 18423d426b3cb4944bb56d20a7b4ec2b, type: 2}
+    projectilePrefab: {fileID: 8237309306855469945, guid: 6fb8b9cacdca3f44482c02f90bd2956c, type: 3}

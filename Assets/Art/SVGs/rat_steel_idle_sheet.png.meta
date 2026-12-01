@@ -1,0 +1,847 @@
+fileFormatVersion: 2
+guid: 15edd4d773576e740a542ddcfc326d2f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9119234571493461204
+    second: rat_steel_idle_sheet_0
+  - first:
+      213: -5712040665381289007
+    second: rat_steel_idle_sheet_1
+  - first:
+      213: -8720604239425781572
+    second: rat_steel_idle_sheet_2
+  - first:
+      213: 6957044645091824698
+    second: rat_steel_idle_sheet_3
+  - first:
+      213: -1653222802590992899
+    second: rat_steel_idle_sheet_4
+  - first:
+      213: -4164216078877030267
+    second: rat_steel_idle_sheet_5
+  - first:
+      213: 2543442708173075574
+    second: rat_steel_idle_sheet_6
+  - first:
+      213: -7336985966578664037
+    second: rat_steel_idle_sheet_7
+  - first:
+      213: 4006910339151012716
+    second: rat_steel_idle_sheet_8
+  - first:
+      213: -8086365559910055694
+    second: rat_steel_idle_sheet_9
+  - first:
+      213: 6551016119622739679
+    second: rat_steel_idle_sheet_10
+  - first:
+      213: -3796765478673866408
+    second: rat_steel_idle_sheet_11
+  - first:
+      213: 4845662348776216477
+    second: rat_steel_idle_sheet_12
+  - first:
+      213: -8554347371881090528
+    second: rat_steel_idle_sheet_13
+  - first:
+      213: 5846633362045289282
+    second: rat_steel_idle_sheet_14
+  - first:
+      213: 8146525827300590678
+    second: rat_steel_idle_sheet_15
+  - first:
+      213: 7591078944713971819
+    second: rat_steel_idle_sheet_16
+  - first:
+      213: -3707646385890364592
+    second: rat_steel_idle_sheet_17
+  - first:
+      213: -1530648674103910466
+    second: rat_steel_idle_sheet_18
+  - first:
+      213: 7692399181469662228
+    second: rat_steel_idle_sheet_19
+  - first:
+      213: 183815135433478656
+    second: rat_steel_idle_sheet_20
+  - first:
+      213: 1894401030392834648
+    second: rat_steel_idle_sheet_21
+  - first:
+      213: 5507852890337761944
+    second: rat_steel_idle_sheet_22
+  - first:
+      213: -4802836483326709619
+    second: rat_steel_idle_sheet_23
+  - first:
+      213: 7058295219529592893
+    second: rat_steel_idle_sheet_24
+  - first:
+      213: -6739171492880078639
+    second: rat_steel_idle_sheet_25
+  - first:
+      213: 2001999792314835549
+    second: rat_steel_idle_sheet_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 542
+        width: 39
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc4459e6870e8e70800000000000000
+      internalID: 9119234571493461204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 560
+        width: 45
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3cc5d4741cab0b0800000000000000
+      internalID: -5712040665381289007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 17
+        width: 553
+        height: 565
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0c242e5a03af680800000000000000
+      internalID: -8720604239425781572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 548
+        width: 41
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a345b35ae336c8060800000000000000
+      internalID: 6957044645091824698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 566
+        width: 48
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5fcf4ce929e09e0800000000000000
+      internalID: -1653222802590992899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1910
+        y: 17
+        width: 551
+        height: 566
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588809a0a8bb536c0800000000000000
+      internalID: -4164216078877030267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 555
+        width: 85
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674b637daaf1c4320800000000000000
+      internalID: 2543442708173075574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 2999
+        y: 544
+        width: 40
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d7d0ce22acd2a90800000000000000
+      internalID: -7336985966578664037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 3036
+        y: 562
+        width: 46
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c63afe359b76b9730800000000000000
+      internalID: 4006910339151012716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 3894
+        y: 551
+        width: 42
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0cb9ddd5577cf80800000000000000
+      internalID: -8086365559910055694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 3931
+        y: 569
+        width: 48
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6a8f7b372e9ea50800000000000000
+      internalID: 6551016119622739679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 4789
+        y: 557
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 851ad2cc9ed2f4bc0800000000000000
+      internalID: -3796765478673866408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 4829
+        y: 575
+        width: 50
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d979a489b304f3340800000000000000
+      internalID: 4845662348776216477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 4884
+        y: 539
+        width: 38
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0223bbd536ad84980800000000000000
+      internalID: -8554347371881090528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 5686
+        y: 564
+        width: 46
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24348a4e01a632150800000000000000
+      internalID: 5846633362045289282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 5787
+        y: 546
+        width: 41
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6540cc9e3164e0170800000000000000
+      internalID: 8146525827300590678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 6586
+        y: 571
+        width: 49
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b689f99b41ee85960800000000000000
+      internalID: 7591078944713971819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 6689
+        y: 553
+        width: 43
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0537e38814bcb8cc0800000000000000
+      internalID: -3707646385890364592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 17
+        width: 553
+        height: 552
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf1d10042b02cae0800000000000000
+      internalID: -1530648674103910466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 2801
+        y: 17
+        width: 550
+        height: 555
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c310aac44e0ca60800000000000000
+      internalID: 7692399181469662228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 3694
+        y: 17
+        width: 551
+        height: 545
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0025adb44ea0d8200800000000000000
+      internalID: 183815135433478656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 3982
+        y: 533
+        width: 36
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ae2be33b34a4a10800000000000000
+      internalID: 1894401030392834648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 4593
+        y: 17
+        width: 550
+        height: 537
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ad0bb9503df6c40800000000000000
+      internalID: 5507852890337761944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 5497
+        y: 17
+        width: 551
+        height: 534
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8076093aa5e85db0800000000000000
+      internalID: -4802836483326709619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 5740
+        y: 528
+        width: 34
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3036ef0b1a14f160800000000000000
+      internalID: 7058295219529592893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 6406
+        y: 17
+        width: 550
+        height: 537
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8a17e9b37a972a0800000000000000
+      internalID: -6739171492880078639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_steel_idle_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 6643
+        y: 535
+        width: 37
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52e45d343888cb10800000000000000
+      internalID: 2001999792314835549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rat_steel_idle_sheet_0: 9119234571493461204
+      rat_steel_idle_sheet_1: -5712040665381289007
+      rat_steel_idle_sheet_10: 6551016119622739679
+      rat_steel_idle_sheet_11: -3796765478673866408
+      rat_steel_idle_sheet_12: 4845662348776216477
+      rat_steel_idle_sheet_13: -8554347371881090528
+      rat_steel_idle_sheet_14: 5846633362045289282
+      rat_steel_idle_sheet_15: 8146525827300590678
+      rat_steel_idle_sheet_16: 7591078944713971819
+      rat_steel_idle_sheet_17: -3707646385890364592
+      rat_steel_idle_sheet_18: -1530648674103910466
+      rat_steel_idle_sheet_19: 7692399181469662228
+      rat_steel_idle_sheet_2: -8720604239425781572
+      rat_steel_idle_sheet_20: 183815135433478656
+      rat_steel_idle_sheet_21: 1894401030392834648
+      rat_steel_idle_sheet_22: 5507852890337761944
+      rat_steel_idle_sheet_23: -4802836483326709619
+      rat_steel_idle_sheet_24: 7058295219529592893
+      rat_steel_idle_sheet_25: -6739171492880078639
+      rat_steel_idle_sheet_26: 2001999792314835549
+      rat_steel_idle_sheet_3: 6957044645091824698
+      rat_steel_idle_sheet_4: -1653222802590992899
+      rat_steel_idle_sheet_5: -4164216078877030267
+      rat_steel_idle_sheet_6: 2543442708173075574
+      rat_steel_idle_sheet_7: -7336985966578664037
+      rat_steel_idle_sheet_8: 4006910339151012716
+      rat_steel_idle_sheet_9: -8086365559910055694
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e528ed4b2807ba4db808c3e9db23983, type: 3}
+  m_Name: Enemy_RatArcher
+  m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
+  enemyName: "Chu\u1ED9t X\u1EA1 Th\u1EE7"
+  isFlying: 0
+  maxHP: 80
+  moveSpeed: 1.6
+  armor: 0
+  goldReward: 20
+  despawnOnReachBase: 1
+  damageToBase: 1
+  attackMotion: 0
+  attackRange: 3.2
+  attackInterval: 1.5
+  enemyProjectilePrefab: {fileID: 7224571235171195168, guid: 540839d82a89ebd4c93f6ba7e3ffd2fb, type: 3}
+  defaultSprite: {fileID: -3464899021028861833, guid: 005940d05a189ec47a0b656d8e8d60eb, type: 3}
+  animatorController: {fileID: 22100000, guid: 324f2c0b19eccfa4a8c150e5124e5c66, type: 2}
+  visualScale: 1
+  isBoss: 0
+  bossOrder: 0
+  bossSkill: 0
+  bossSkillInterval: 8
+  defaultFacingLeft: 1

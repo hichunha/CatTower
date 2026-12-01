@@ -1,0 +1,404 @@
+fileFormatVersion: 2
+guid: ea10869c39f213445accf22eab9bcdb6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1663541482368020753
+    second: archer_dog_lv2_attack_sheet_0
+  - first:
+      213: -5949827392438057815
+    second: archer_dog_lv2_attack_sheet_1
+  - first:
+      213: -1535771343169362058
+    second: archer_dog_lv2_attack_sheet_2
+  - first:
+      213: -2373862209504090559
+    second: archer_dog_lv2_attack_sheet_3
+  - first:
+      213: 4215070871367444056
+    second: archer_dog_lv2_attack_sheet_4
+  - first:
+      213: 1689550254483293092
+    second: archer_dog_lv2_attack_sheet_5
+  - first:
+      213: 7356290559186733116
+    second: archer_dog_lv2_attack_sheet_6
+  - first:
+      213: -416378303571814299
+    second: archer_dog_lv2_attack_sheet_7
+  - first:
+      213: -6773114076067892069
+    second: archer_dog_lv2_attack_sheet_8
+  - first:
+      213: 2892452913050250102
+    second: archer_dog_lv2_attack_sheet_9
+  - first:
+      213: -8604570101518622156
+    second: archer_dog_lv2_attack_sheet_10
+  - first:
+      213: 884344583356770566
+    second: archer_dog_lv2_attack_sheet_11
+  - first:
+      213: 4691541672687012528
+    second: archer_dog_lv2_attack_sheet_12
+  - first:
+      213: -9007053647041939071
+    second: archer_dog_lv2_attack_sheet_13
+  - first:
+      213: -863910715251191758
+    second: archer_dog_lv2_attack_sheet_14
+  - first:
+      213: 7060806064224281143
+    second: archer_dog_lv2_attack_sheet_15
+  - first:
+      213: -4753792227798815251
+    second: archer_dog_lv2_attack_sheet_16
+  - first:
+      213: -4088549120195247647
+    second: archer_dog_lv2_attack_sheet_17
+  - first:
+      213: -2133644122086645244
+    second: archer_dog_lv2_attack_sheet_18
+  - first:
+      213: -1506050967331187484
+    second: archer_dog_lv2_attack_sheet_19
+  - first:
+      213: -2575408437251429179
+    second: archer_dog_lv2_attack_sheet_20
+  - first:
+      213: 1384990522634653461
+    second: archer_dog_lv2_attack_sheet_21
+  - first:
+      213: -6131701603262778041
+    second: archer_dog_lv2_attack_sheet_22
+  - first:
+      213: -7540881884315526712
+    second: archer_dog_lv2_attack_sheet_23
+  - first:
+      213: 4804372728016702888
+    second: archer_dog_lv2_attack_sheet_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 420
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 480c344876da4c04e9931835b2cdc91a
+      internalID: -1663541482368020753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 660a344c105a817429ada41f8d4b5e1f
+      internalID: -5949827392438057815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4598bbe5cc56a104b8434ede4c0b061d
+      internalID: -1535771343169362058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4829d8044fcf40d46a964c4c278989fc
+      internalID: -2373862209504090559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 686e6ec6506f3fb429467695def89da0
+      internalID: 4215070871367444056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a34aed8789a18439fde5c44dd3e985
+      internalID: 1689550254483293092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4080
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14f31026256e0e145b8fc4de68ea39be
+      internalID: 7356290559186733116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: archer_dog_lv2_attack_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 4760
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0735f74280099e9438230f022d3810a9
+      internalID: -416378303571814299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b233404c30843bd4ca925de431e4fb9d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      archer_dog_lv2_attack_sheet_0: -1663541482368020753
+      archer_dog_lv2_attack_sheet_1: -5949827392438057815
+      archer_dog_lv2_attack_sheet_2: -1535771343169362058
+      archer_dog_lv2_attack_sheet_3: -2373862209504090559
+      archer_dog_lv2_attack_sheet_4: 4215070871367444056
+      archer_dog_lv2_attack_sheet_5: 1689550254483293092
+      archer_dog_lv2_attack_sheet_6: 7356290559186733116
+      archer_dog_lv2_attack_sheet_7: -416378303571814299
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,401 @@
+fileFormatVersion: 2
+guid: 540dad8fa7cc0e44caffc189bc121680
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 982853306717151465
+    second: stone_cat_lv2_attack_sheet_0
+  - first:
+      213: 5711319136594610753
+    second: stone_cat_lv2_attack_sheet_1
+  - first:
+      213: -6551493554667823510
+    second: stone_cat_lv2_attack_sheet_2
+  - first:
+      213: -8579759454950561334
+    second: stone_cat_lv2_attack_sheet_3
+  - first:
+      213: -7223372121719703795
+    second: stone_cat_lv2_attack_sheet_4
+  - first:
+      213: -7922767933741310595
+    second: stone_cat_lv2_attack_sheet_5
+  - first:
+      213: -5116540281040202668
+    second: stone_cat_lv2_attack_sheet_6
+  - first:
+      213: 5437755896882485033
+    second: stone_cat_lv2_attack_sheet_7
+  - first:
+      213: -971444680808251797
+    second: stone_cat_lv2_attack_sheet_8
+  - first:
+      213: -907973337660022241
+    second: stone_cat_lv2_attack_sheet_9
+  - first:
+      213: -9011690890258210322
+    second: stone_cat_lv2_attack_sheet_10
+  - first:
+      213: 8557852816932131977
+    second: stone_cat_lv2_attack_sheet_11
+  - first:
+      213: 1769676803242475698
+    second: stone_cat_lv2_attack_sheet_12
+  - first:
+      213: 58743048410403547
+    second: stone_cat_lv2_attack_sheet_13
+  - first:
+      213: 5657742631890137933
+    second: stone_cat_lv2_attack_sheet_14
+  - first:
+      213: -8061901142506096987
+    second: stone_cat_lv2_attack_sheet_15
+  - first:
+      213: -3728014521196412948
+    second: stone_cat_lv2_attack_sheet_16
+  - first:
+      213: -5775442916819357680
+    second: stone_cat_lv2_attack_sheet_17
+  - first:
+      213: 5398347346438653084
+    second: stone_cat_lv2_attack_sheet_18
+  - first:
+      213: -2986280580761486901
+    second: stone_cat_lv2_attack_sheet_19
+  - first:
+      213: 5613725418266752853
+    second: stone_cat_lv2_attack_sheet_20
+  - first:
+      213: 8859991794306327789
+    second: stone_cat_lv2_attack_sheet_21
+  - first:
+      213: -6404953015927802739
+    second: stone_cat_lv2_attack_sheet_22
+  - first:
+      213: -8150373220309193137
+    second: stone_cat_lv2_attack_sheet_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 420
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 750e86454e4467b439862aa5522f365b
+      internalID: 982853306717151465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32a94c870ee8d6848810aa5510320517
+      internalID: 5711319136594610753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b279e954f92850d4ea2d69963f2913e9
+      internalID: -6551493554667823510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e98cdd0ebaade0344857c8994fd3a784
+      internalID: -8579759454950561334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6879be829e91226408dbb8f8cbaf2c23
+      internalID: -7223372121719703795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3400
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc52d368ea78cbc4384b6ce9ac42dadf
+      internalID: -7922767933741310595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4080
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30451d0f88210bb46a24514e0603f3bd
+      internalID: -5116540281040202668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stone_cat_lv2_attack_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 4760
+        y: 0
+        width: 680
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415b6d9d224516c4fb041640b84977d4
+      internalID: 5437755896882485033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b19a4a9a7145e9c4eb5d229e5956981e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stone_cat_lv2_attack_sheet_0: 982853306717151465
+      stone_cat_lv2_attack_sheet_1: 5711319136594610753
+      stone_cat_lv2_attack_sheet_2: -6551493554667823510
+      stone_cat_lv2_attack_sheet_3: -8579759454950561334
+      stone_cat_lv2_attack_sheet_4: -7223372121719703795
+      stone_cat_lv2_attack_sheet_5: -7922767933741310595
+      stone_cat_lv2_attack_sheet_6: -5116540281040202668
+      stone_cat_lv2_attack_sheet_7: 5437755896882485033
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

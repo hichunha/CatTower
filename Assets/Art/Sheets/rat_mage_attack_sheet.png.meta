@@ -1,0 +1,410 @@
+fileFormatVersion: 2
+guid: b9cd0f9547c3ad04989238adad61309d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8176796083960958343
+    second: rat_mage_attack_sheet_0
+  - first:
+      213: 5800047453983337408
+    second: rat_mage_attack_sheet_1
+  - first:
+      213: 8070449793675591274
+    second: rat_mage_attack_sheet_2
+  - first:
+      213: 8480246025361610949
+    second: rat_mage_attack_sheet_3
+  - first:
+      213: -515285900971952843
+    second: rat_mage_attack_sheet_4
+  - first:
+      213: -4737394870887917107
+    second: rat_mage_attack_sheet_5
+  - first:
+      213: -4801667505414342741
+    second: rat_mage_attack_sheet_6
+  - first:
+      213: 5302905640419638807
+    second: rat_mage_attack_sheet_7
+  - first:
+      213: -2203038715529917253
+    second: rat_mage_attack_sheet_8
+  - first:
+      213: -3443998497293567068
+    second: rat_mage_attack_sheet_9
+  - first:
+      213: 6845202471808158443
+    second: rat_mage_attack_sheet_10
+  - first:
+      213: -2315313280416304047
+    second: rat_mage_attack_sheet_11
+  - first:
+      213: -1775976469133762317
+    second: rat_mage_attack_sheet_12
+  - first:
+      213: 6398378014521630003
+    second: rat_mage_attack_sheet_13
+  - first:
+      213: 5962578381307494195
+    second: rat_mage_attack_sheet_14
+  - first:
+      213: 7543665280684121054
+    second: rat_mage_attack_sheet_15
+  - first:
+      213: -6665383388509604608
+    second: rat_mage_attack_sheet_16
+  - first:
+      213: -7042185252126042187
+    second: rat_mage_attack_sheet_17
+  - first:
+      213: -7262181338864335276
+    second: rat_mage_attack_sheet_18
+  - first:
+      213: -3927513665511576628
+    second: rat_mage_attack_sheet_19
+  - first:
+      213: 216381088235509558
+    second: rat_mage_attack_sheet_20
+  - first:
+      213: 1400753961792134071
+    second: rat_mage_attack_sheet_21
+  - first:
+      213: -8078403582092631506
+    second: rat_mage_attack_sheet_22
+  - first:
+      213: 6266325435595138854
+    second: rat_mage_attack_sheet_23
+  - first:
+      213: 3297440145078012575
+    second: rat_mage_attack_sheet_24
+  - first:
+      213: 3396467865931557438
+    second: rat_mage_attack_sheet_25
+  - first:
+      213: 3247494195766479604
+    second: rat_mage_attack_sheet_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 420
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12d6ecf86e708494681f1e1053f21701
+      internalID: 8176796083960958343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 091a3edab4b20b541b3c8981f1af8931
+      internalID: 5800047453983337408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94489139cf7d77b41bf441aaeb9174e4
+      internalID: 8070449793675591274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 078383b7e4537704297ef7b540af5ac5
+      internalID: 8480246025361610949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 3072
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d1a7ecacd88d1c48a83db5360ccc208
+      internalID: -515285900971952843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88f896c237e22844a82a2a3d2b8cd220
+      internalID: -4737394870887917107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe23a0499ce8b0d44a3ad765b6176dcf
+      internalID: -4801667505414342741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rat_mage_attack_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 5376
+        y: 0
+        width: 768
+        height: 576
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02004fb9c615cc7478dab756594234b5
+      internalID: 5302905640419638807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 79556a4155e7e154c883744c6f6c8757
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rat_mage_attack_sheet_0: 8176796083960958343
+      rat_mage_attack_sheet_1: 5800047453983337408
+      rat_mage_attack_sheet_2: 8070449793675591274
+      rat_mage_attack_sheet_3: 8480246025361610949
+      rat_mage_attack_sheet_4: -515285900971952843
+      rat_mage_attack_sheet_5: -4737394870887917107
+      rat_mage_attack_sheet_6: -4801667505414342741
+      rat_mage_attack_sheet_7: 5302905640419638807
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
