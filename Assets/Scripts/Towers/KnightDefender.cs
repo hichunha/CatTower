@@ -129,20 +129,25 @@ namespace CatDogTD
             Enemy blockedEnemy = blockedEnemies.Count > 0 ? blockedEnemies[0] : null;
             if (blockedEnemy != null)
             {
+                bool targetFlying = blockedEnemy.Data != null && blockedEnemy.Data.isFlying;
                 Vector3 fightPos = blockedEnemy.transform.position + Vector3.left * 0.45f;
                 float dist = Vector2.Distance(transform.position, blockedEnemy.transform.position);
+                // Quái bay: xét khoảng cách NGANG để knight luôn chém tới dù chênh Y.
+                float atkDist = targetFlying
+                    ? Mathf.Abs(blockedEnemy.transform.position.x - transform.position.x)
+                    : dist;
                 float stopDistance = blockedEnemy.Data != null
                     ? Mathf.Min(engageRange, blockedEnemy.Data.attackRange)
                     : engageRange;
 
-                if (dist > stopDistance)
+                if (dist > stopDistance && atkDist > engageRange)
                 {
                     transform.position = Vector3.MoveTowards(transform.position, fightPos, moveSpeed * Time.deltaTime);
                 }
 
                 FaceTarget(blockedEnemy.transform.position);
 
-                if (dist <= engageRange + 0.2f && attackCooldown <= 0f)
+                if (atkDist <= engageRange + 0.2f && attackCooldown <= 0f)
                 {
                     PerformSlash(blockedEnemy);
                     attackCooldown = 1f / Mathf.Max(0.2f, stats.fireRate);

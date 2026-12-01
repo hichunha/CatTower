@@ -272,7 +272,8 @@ namespace CatDogTD
                 spriteRenderer.flipX = defaultFacingLeft ? blockerOnRight : !blockerOnRight;
             }
 
-            bool isRangedAttacker = Data.attackMotion != AttackMotionType.Slash;
+            // Quái bay luôn áp sát knight khi bị block (không treo ở tầm bắn trên cao).
+            bool isRangedAttacker = Data.attackMotion != AttackMotionType.Slash && !IsFlying;
             if (isRangedAttacker)
             {
                 if (Vector2.Distance(transform.position, CurrentBlocker.transform.position) > Data.attackRange)
@@ -320,6 +321,8 @@ namespace CatDogTD
         // Không cho quái rời quá xa đường đi chính (tính theo đoạn gần nhất trên path).
         private void ClampNearPath()
         {
+            // Quái bay cần bay xuống áp sát knight → không leash về lane bay trên cao.
+            if (IsFlying) return;
             if (pathPoints == null || pathPoints.Count < 2) return;
 
             Vector3 nearest = pathPoints[0];
