@@ -36,7 +36,7 @@ namespace CatDogTD.EditorTools
             new BossDefinition { id = "rat_mage", displayName = "Pháp Sư Hắc Ám", order = 1, hp = 1450f, speed = 1.3f, armor = 4f, baseDamage = 3, gold = 115, scale = 1.08f, skillInterval = 7f, skill = BossSkillType.ArcaneBlast, attack = AttackMotionType.Shoot },
             new BossDefinition { id = "rat_plague", displayName = "Chúa Dịch Bệnh", order = 2, hp = 1750f, speed = 1.05f, armor = 6f, baseDamage = 2, gold = 125, scale = 1.12f, skillInterval = 9f, skill = BossSkillType.PlagueBurst, attack = AttackMotionType.Throw },
             new BossDefinition { id = "rat_steel", displayName = "Đại Tướng Thép", order = 3, hp = 2600f, speed = 0.9f, armor = 14f, baseDamage = 4, gold = 150, scale = 1.15f, skillInterval = 10f, skill = BossSkillType.SteelCharge, attack = AttackMotionType.Slash },
-            new BossDefinition { id = "rat_boss", displayName = "RatBoss - Chúa Tể Bóng Tối", order = 4, hp = 3200f, speed = 0.85f, armor = 16f, baseDamage = 5, gold = 200, scale = 1.55f, skillInterval = 8f, skill = BossSkillType.ArcaneBlast, attack = AttackMotionType.Shoot }
+            new BossDefinition { id = "rat_boss", displayName = "RatBoss - Chúa Tể Bóng Tối", order = 4, hp = 2200f, speed = 0.85f, armor = 9f, baseDamage = 3, gold = 200, scale = 1.55f, skillInterval = 10f, skill = BossSkillType.ArcaneBlast, attack = AttackMotionType.Shoot }
         };
 
         [MenuItem("Tools/CatDog TD/11. Build Boss Assets & Animations")]

@@ -237,6 +237,10 @@ namespace CatDogTD
 
         private void PerformSlash(Enemy target)
         {
+            // Flying enemies can still engage and attack this defender, but the defender's
+            // melee attacks and elemental effects cannot damage them.
+            if (target == null || target.IsFlying) return;
+
             SoundManager.Instance?.PlaySlash();
             GetComponent<PowerUpGuardianVisual>()?.PlayAttack();
             if (animator != null && animator.runtimeAnimatorController != null)

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.EnemyData
   enemyName: "RatBoss - Ch\xFAa T\u1EC3 B\xF3ng T\u1ED1i"
   isFlying: 0
-  maxHP: 3200
+  maxHP: 2200
   moveSpeed: 0.85
-  armor: 16
+  armor: 9
   goldReward: 200
   despawnOnReachBase: 0
-  damageToBase: 5
+  damageToBase: 3
   attackMotion: 0
   attackRange: 3.3
   attackInterval: 1.55
@@ -32,5 +32,5 @@ MonoBehaviour:
   isBoss: 1
   bossOrder: 4
   bossSkill: 1
-  bossSkillInterval: 8
+  bossSkillInterval: 10
   defaultFacingLeft: 0
