@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace CatDogTD
 {
@@ -26,6 +27,8 @@ namespace CatDogTD
         private TowerSpot selectedSpot;
         private Tower selectedTower;
         private TowerSpot hoveredSpot;
+        private readonly List<Collider2D> pointerHits = new List<Collider2D>(8);
+        private ContactFilter2D pointerFilter;
 
         private void Awake()
         {
@@ -36,6 +39,9 @@ namespace CatDogTD
             }
             Instance = this;
             mainCam = Camera.main;
+            pointerFilter = new ContactFilter2D();
+            pointerFilter.SetLayerMask(clickableLayers);
+            pointerFilter.useTriggers = true;
             if (cameraController == null && mainCam != null)
             {
                 cameraController = mainCam.GetComponent<MobileCameraController>();
@@ -93,9 +99,8 @@ namespace CatDogTD
             }
 
             Vector2 worldPosition = mainCam.ScreenToWorldPoint(screenPosition);
-            Collider2D hit = Physics2D.OverlapPoint(worldPosition, clickableLayers);
-            TowerSpot spot = hit != null ? hit.GetComponentInParent<TowerSpot>() : null;
-            SetHoveredSpot(spot != null && !spot.IsOccupied ? spot : null);
+            CollectPointerHits(worldPosition);
+            SetHoveredSpot(FindNearestSpot(worldPosition, requireUnoccupied: true));
         }
 
         private void SetHoveredSpot(TowerSpot spot)
@@ -119,34 +124,36 @@ namespace CatDogTD
                 return;
             }
 
-            Collider2D hit = Physics2D.OverlapPoint(worldPos, clickableLayers);
+            CollectPointerHits(worldPos);
 
-            if (hit != null)
+            // World-space wave buttons take priority over units and build spots.
+            for (int i = 0; i < pointerHits.Count; i++)
             {
-                if (hit.TryGetComponent<WaveSkullButton>(out var skull))
+                WaveSkullButton skull = pointerHits[i] != null
+                    ? pointerHits[i].GetComponentInParent<WaveSkullButton>()
+                    : null;
+                if (skull != null)
                 {
                     skull.OnTapped();
                     return;
                 }
+            }
 
-                if (hit.TryGetComponent<Tower>(out var tower))
-                {
-                    SelectTower(tower);
-                    return;
-                }
+            Tower tower = FindNearestTower(worldPos);
+            if (tower != null)
+            {
+                SelectTower(tower);
+                return;
+            }
 
-                if (hit.TryGetComponent<TowerSpot>(out var spot))
-                {
-                    if (spot.IsOccupied)
-                    {
-                        SelectTower(spot.CurrentTower);
-                    }
-                    else
-                    {
-                        SelectSpot(spot);
-                    }
-                    return;
-                }
+            TowerSpot spot = FindNearestSpot(worldPos, requireUnoccupied: false);
+            if (spot != null)
+            {
+                if (spot.IsOccupied && spot.CurrentTower != null)
+                    SelectTower(spot.CurrentTower);
+                else if (!spot.IsOccupied)
+                    SelectSpot(spot);
+                return;
             }
 
             // Nếu đang chọn tháp Hiệp Sĩ và chạm vào bất kỳ đâu trong vòng tròn (đường đi, bãi cỏ, hoặc lên quái) -> dời Chó Cận Chiến tới đó
@@ -157,6 +164,48 @@ namespace CatDogTD
             }
 
             DeselectAll();
+        }
+
+        private void CollectPointerHits(Vector2 worldPosition)
+        {
+            pointerHits.Clear();
+            Physics2D.OverlapPoint(worldPosition, pointerFilter, pointerHits);
+        }
+
+        private Tower FindNearestTower(Vector2 worldPosition)
+        {
+            Tower nearest = null;
+            float nearestDistance = float.PositiveInfinity;
+            for (int i = 0; i < pointerHits.Count; i++)
+            {
+                if (pointerHits[i] == null) continue;
+                Tower candidate = pointerHits[i].GetComponentInParent<Tower>();
+                if (candidate == null) continue;
+
+                float distance = ((Vector2)candidate.transform.position - worldPosition).sqrMagnitude;
+                if (distance >= nearestDistance) continue;
+                nearest = candidate;
+                nearestDistance = distance;
+            }
+            return nearest;
+        }
+
+        private TowerSpot FindNearestSpot(Vector2 worldPosition, bool requireUnoccupied)
+        {
+            TowerSpot nearest = null;
+            float nearestDistance = float.PositiveInfinity;
+            for (int i = 0; i < pointerHits.Count; i++)
+            {
+                if (pointerHits[i] == null) continue;
+                TowerSpot candidate = pointerHits[i].GetComponentInParent<TowerSpot>();
+                if (candidate == null || (requireUnoccupied && candidate.IsOccupied)) continue;
+
+                float distance = ((Vector2)candidate.CircleCenter - worldPosition).sqrMagnitude;
+                if (distance >= nearestDistance) continue;
+                nearest = candidate;
+                nearestDistance = distance;
+            }
+            return nearest;
         }
 
         private void SelectSpot(TowerSpot spot)

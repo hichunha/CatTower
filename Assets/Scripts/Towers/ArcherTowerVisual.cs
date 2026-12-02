@@ -20,7 +20,7 @@ namespace CatDogTD
         private const float Level3IcePlatformHeightRatio = 0.68f;
         private const float Level3DarkPlatformHeightRatio = 0.68f;
         // Level 1-2 cat frames are 200x160 px; level 3 has its own art scale.
-        private const float CatScale = 0.38f;
+        private const float CatScale = 0.33f;
         private const float Level3FireCatScale = 0.3f;
         private const float Level3IceCatScale = 0.3f;
         private const float Level3DarkCatScale = 0.27f;
@@ -163,7 +163,7 @@ namespace CatDogTD
             towerObject.transform.SetParent(transform, false);
             towerTransform = towerObject.transform;
             towerRenderer = towerObject.AddComponent<SpriteRenderer>();
-            towerRenderer.sortingOrder = 10;
+            towerRenderer.sortingOrder = 28;
             visualBaseOffset = new Vector2(baseOffset.x, -Mathf.Max(0.1f, footprintDiameter) * 0.5f + baseOffset.y);
             towerObject.transform.localPosition = new Vector3(visualBaseOffset.x, visualBaseOffset.y, 0f);
             glowFootprintDiameter = Mathf.Max(0.1f, footprintDiameter) * Mathf.Clamp(towerScale, 0.4f, 1.5f);
@@ -171,7 +171,6 @@ namespace CatDogTD
             ApplyTowerSprite(towerSprite);
 
             CreateGroundGlow(glowFootprintDiameter);
-            CreateGroundShadow(glowFootprintDiameter);
             CreateBaseDetails(glowFootprintDiameter);
             CreateConstructionCover();
 
@@ -185,7 +184,7 @@ namespace CatDogTD
             archerSpriteObject.transform.SetParent(archerObject.transform, false);
             archerSpriteTransform = archerSpriteObject.transform;
             archerRenderer = archerSpriteObject.AddComponent<SpriteRenderer>();
-            archerRenderer.sortingOrder = 12;
+            archerRenderer.sortingOrder = 29;
             archerRenderer.enabled = false;
             state = CatState.Idle;
             stateTime = 0f;
@@ -197,7 +196,7 @@ namespace CatDogTD
             flashObject.transform.localScale = Vector3.one * GetMuzzleScale(visualLevel);
             muzzleFlash = flashObject.AddComponent<SpriteRenderer>();
             muzzleFlash.sprite = muzzleSprite != null ? muzzleSprite : GlowSprite();
-            muzzleFlash.sortingOrder = 14;
+            muzzleFlash.sortingOrder = 30;
             muzzleFlash.enabled = false;
 
             buildAnimation = StartCoroutine(BuildTowerAnimation());
@@ -247,10 +246,12 @@ namespace CatDogTD
                     Sprite smokeFrame = Frame(upgradeSmokeFrames, 0);
                     Sprite coverSprite = smokeFrame != null ? smokeFrame : buildCloudSprite;
                     buildCloudRenderer.sprite = coverSprite;
-                    float coverHeight = Mathf.Max(previousTowerHeight, towerHeight) * 1.7f;
+                    // Keep the smoke cloud low and broad enough to hide the tower base
+                    // while the old tier fades out and the new tier appears.
+                    float coverHeight = Mathf.Max(previousTowerHeight, towerHeight) * 2.1f;
                     buildCloudStartPosition = new Vector3(
                         visualBaseOffset.x,
-                        visualBaseOffset.y + Mathf.Max(previousTowerHeight, towerHeight) * 0.58f,
+                        visualBaseOffset.y + Mathf.Max(previousTowerHeight, towerHeight) * 0.32f,
                         0f);
                     buildCloudStartScale = new Vector3(
                         coverHeight / Mathf.Max(0.01f, coverSprite.bounds.size.x),
@@ -259,7 +260,7 @@ namespace CatDogTD
                     buildCloudRenderer.transform.localPosition = buildCloudStartPosition;
                     buildCloudRenderer.transform.localScale = buildCloudStartScale * 0.72f;
                     buildCloudRenderer.color = new Color(1f, 0.97f, 0.9f, 0f);
-                    buildCloudRenderer.sortingOrder = 16;
+                    buildCloudRenderer.sortingOrder = 31;
                     buildCloudRenderer.enabled = true;
                 }
                 if (archerRenderer != null)
@@ -1251,14 +1252,17 @@ namespace CatDogTD
                 1f);
             buildCloudRenderer.transform.localScale = buildCloudStartScale * 0.82f;
             buildCloudRenderer.sprite = buildCloudSprite;
-            buildCloudRenderer.sortingOrder = 12;
-            buildCloudRenderer.color = new Color(1f, 0.92f, 0.8f, 0.9f);
+            buildCloudRenderer.sortingOrder = 31;
+            buildCloudRenderer.color = new Color(1f, 0.92f, 0.8f, 0.48f);
             buildCloudRenderer.enabled = true;
         }
 
         private IEnumerator BuildTowerAnimation()
         {
             isBuilding = true;
+            // Keep the tower art fully visible; construction particles provide the build cue.
+            if (towerRenderer != null) towerRenderer.color = towerFinalColor;
+            if (constructionOverlay != null) constructionOverlay.enabled = false;
             SpawnBuildParticle(
                 dustSprite,
                 new Vector3(visualBaseOffset.x, visualBaseOffset.y, 0f),
@@ -1275,22 +1279,10 @@ namespace CatDogTD
             {
                 float t = Mathf.Clamp01(elapsed / constructionDuration);
                 float reveal = Mathf.SmoothStep(0f, 1f, t);
-                if (towerRenderer != null)
-                {
-                    Color bodyColor = towerFinalColor;
-                    bodyColor.a = reveal;
-                    towerRenderer.color = bodyColor;
-                }
-                if (constructionOverlay != null)
-                {
-                    Color overlayColor = constructionOverlayColor;
-                    overlayColor.a = constructionOverlayColor.a * (1f - reveal);
-                    constructionOverlay.color = overlayColor;
-                }
                 if (buildCloudRenderer != null)
                 {
                     Color cloudColor = buildCloudRenderer.color;
-                    cloudColor.a = 0.9f * (1f - reveal);
+                    cloudColor.a = 0.48f * (1f - reveal);
                     buildCloudRenderer.color = cloudColor;
                     buildCloudRenderer.transform.localPosition = buildCloudStartPosition +
                         Vector3.up * glowFootprintDiameter * 0.12f * reveal;

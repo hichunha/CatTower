@@ -57,14 +57,22 @@ namespace CatDogTD
             ApplyTowerSpotLayout();
             ApplyBuildPadVisuals();
 
+            WaveData selectedWaveConfig = waveConfig;
+            if (levelNumber >= 3)
+            {
+                selectedWaveConfig = Resources.Load<WaveData>($"CampaignWaves/CampaignLevel{levelNumber:D2}_Waves");
+                if (selectedWaveConfig == null)
+                    Debug.LogError($"[{nameof(BaseMapLevel)}] Missing WaveData for level {levelNumber}; refusing to use a template level's waves.");
+            }
+
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.ConfigureLevel(startingGold, startingLives, nextSceneName);
             }
 
-            if (WaveSpawner.Instance != null && waveConfig != null)
+            if (WaveSpawner.Instance != null)
             {
-                WaveSpawner.Instance.SetWaveConfig(waveConfig);
+                WaveSpawner.Instance.SetWaveConfig(selectedWaveConfig);
             }
         }
 

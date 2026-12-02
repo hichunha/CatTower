@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
+  m_LocalScale: {x: 0.48, y: 0.48, z: 0.48}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 30
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 1b109364db2207a43bfd168147be8035, type: 3}
-  m_Color: {r: 0.6, g: 1, b: 0.55, a: 1}
+  m_Sprite: {fileID: -4992253644556689869, guid: 16d54339ccbd3bd4abf857606465a496, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9facc4ec3368e8348b447d507d941775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.Projectile
-  speed: 7.5
+  speed: 5.5
   arcHeight: 0
   hitRadius: 0.25
   maxLifetime: 4

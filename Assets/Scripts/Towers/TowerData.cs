@@ -39,6 +39,8 @@ namespace CatDogTD
         public int variantIndex;
         public int projectileCount = 1;
         public RuntimeAnimatorController animatorOverride;
+        // Barracks (KnightDog) tower building animation; separate from the spawned defender's animator.
+        public RuntimeAnimatorController towerAnimatorOverride;
         public Projectile projectilePrefab;
     }
 

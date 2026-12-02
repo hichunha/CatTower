@@ -154,14 +154,41 @@ namespace CatDogTD
         public int GetGroundLaneIndexByName(string laneObjectName)
         {
             if (string.IsNullOrEmpty(laneObjectName)) return -1;
+            string buttonLane = laneObjectName.Replace("Lane_", string.Empty).Replace("_", string.Empty);
             for (int i = 0; i < lanes.Count; i++)
             {
                 Lane lane = lanes[i];
-                if (lane != null && !lane.isFlyingLane && lane.waypointsRoot != null &&
-                    string.Equals(lane.waypointsRoot.name, laneObjectName, System.StringComparison.OrdinalIgnoreCase))
-                    return i;
+                if (lane == null || lane.isFlyingLane) continue;
+                if (lane.waypointsRoot != null &&
+                    string.Equals(lane.waypointsRoot.name, laneObjectName, System.StringComparison.OrdinalIgnoreCase)) return i;
+
+                string displayName = lane.laneName ?? string.Empty;
+                if (MatchesLaneAlias(buttonLane, displayName)) return i;
             }
             return -1;
+        }
+
+        private static bool MatchesLaneAlias(string buttonLane, string displayName)
+        {
+            if (string.IsNullOrEmpty(buttonLane) || string.IsNullOrEmpty(displayName)) return false;
+            string[] aliases;
+            if (ContainsAny(buttonLane, "top", "north")) aliases = new[] { "top", "north", "trên", "bắc" };
+            else if (ContainsAny(buttonLane, "middle", "mid", "center", "centre")) aliases = new[] { "middle", "mid", "center", "centre", "giữa", "trung" };
+            else if (ContainsAny(buttonLane, "bottom", "bot", "south")) aliases = new[] { "bottom", "bot", "south", "dưới", "nam" };
+            else if (buttonLane.IndexOf("west", System.StringComparison.OrdinalIgnoreCase) >= 0) aliases = new[] { "west", "tây" };
+            else if (buttonLane.IndexOf("east", System.StringComparison.OrdinalIgnoreCase) >= 0) aliases = new[] { "east", "đông" };
+            else return false;
+
+            foreach (string alias in aliases)
+                if (displayName.IndexOf(alias, System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
+        }
+
+        private static bool ContainsAny(string value, params string[] candidates)
+        {
+            foreach (string candidate in candidates)
+                if (value.IndexOf(candidate, System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
         }
 
         public int GetGroundLaneCount()

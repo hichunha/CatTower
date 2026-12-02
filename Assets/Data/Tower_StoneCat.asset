@@ -22,7 +22,7 @@ MonoBehaviour:
     cost: 95
     sellRefund: 60
     damage: 32
-    range: 3.5
+    range: 2.98
     fireRate: 0.65
     canHitFlying: 0
     aoeRadius: 1.25
@@ -35,6 +35,10 @@ MonoBehaviour:
     defenderRespawnTime: 6
     icon: {fileID: 8295964767755077029, guid: 465a4b5a6d3db8c41a936c84f44e2be9, type: 3}
     idleSprite: {fileID: 8295964767755077029, guid: 465a4b5a6d3db8c41a936c84f44e2be9, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
     animatorOverride: {fileID: 22100000, guid: c55bdbbdc06ed71409b787e9fcf5ebdf, type: 2}
     projectilePrefab: {fileID: 8887719646191178583, guid: 30defd79f2b97ea40ad87ac7c89ecc5b, type: 3}
   level2:
@@ -43,7 +47,7 @@ MonoBehaviour:
     cost: 130
     sellRefund: 140
     damage: 50
-    range: 3.9
+    range: 3.32
     fireRate: 0.75
     canHitFlying: 0
     aoeRadius: 1.5
@@ -56,6 +60,10 @@ MonoBehaviour:
     defenderRespawnTime: 6
     icon: {fileID: 982853306717151465, guid: 540dad8fa7cc0e44caffc189bc121680, type: 3}
     idleSprite: {fileID: 982853306717151465, guid: 540dad8fa7cc0e44caffc189bc121680, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
     animatorOverride: {fileID: 22100000, guid: ff5a7ad057b4a3a4dac2c6e3e13fdab5, type: 2}
     projectilePrefab: {fileID: 8887719646191178583, guid: 30defd79f2b97ea40ad87ac7c89ecc5b, type: 3}
   level3Branches:
@@ -64,7 +72,7 @@ MonoBehaviour:
     cost: 185
     sellRefund: 260
     damage: 72
-    range: 4.2
+    range: 3.57
     fireRate: 0.85
     canHitFlying: 0
     aoeRadius: 1.8
@@ -77,6 +85,10 @@ MonoBehaviour:
     defenderRespawnTime: 6
     icon: {fileID: -7232440833586394517, guid: f6c51f939ddca114098fddae98021a17, type: 3}
     idleSprite: {fileID: -7232440833586394517, guid: f6c51f939ddca114098fddae98021a17, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
     animatorOverride: {fileID: 22100000, guid: 627c15bec73c8514ca5b3d36a022e627, type: 2}
     projectilePrefab: {fileID: 8887719646191178583, guid: 30defd79f2b97ea40ad87ac7c89ecc5b, type: 3}
   - tierName: "B\u0103ng"
@@ -84,7 +96,7 @@ MonoBehaviour:
     cost: 175
     sellRefund: 250
     damage: 62
-    range: 4.2
+    range: 3.57
     fireRate: 0.85
     canHitFlying: 0
     aoeRadius: 1.8
@@ -97,6 +109,10 @@ MonoBehaviour:
     defenderRespawnTime: 6
     icon: {fileID: -8989556153805720299, guid: 4887de7324f552742b4730124b6534cb, type: 3}
     idleSprite: {fileID: -8989556153805720299, guid: 4887de7324f552742b4730124b6534cb, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
     animatorOverride: {fileID: 22100000, guid: e209d7767d12bea4cb4f8a4e8d0e73ee, type: 2}
     projectilePrefab: {fileID: 8887719646191178583, guid: 30defd79f2b97ea40ad87ac7c89ecc5b, type: 3}
   - tierName: "\u0110\u1EA5t"
@@ -104,7 +120,7 @@ MonoBehaviour:
     cost: 195
     sellRefund: 270
     damage: 90
-    range: 4.1
+    range: 3.48
     fireRate: 0.8
     canHitFlying: 0
     aoeRadius: 2
@@ -117,5 +133,10 @@ MonoBehaviour:
     defenderRespawnTime: 6
     icon: {fileID: -6509525673381356499, guid: 95de5d209f61ec547a9656d86af43d1a, type: 3}
     idleSprite: {fileID: -6509525673381356499, guid: 95de5d209f61ec547a9656d86af43d1a, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
     animatorOverride: {fileID: 22100000, guid: 139c801fbf626e14fa8b57fcdffb7f56, type: 2}
     projectilePrefab: {fileID: 8887719646191178583, guid: 30defd79f2b97ea40ad87ac7c89ecc5b, type: 3}
+  level4Variants: []

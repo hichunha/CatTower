@@ -5,9 +5,8 @@ namespace CatDogTD
 {
     /// <summary>
     /// Kingdom Rush-style Skull icon placed in front of enemy spawn portals.
-    /// - Hiển thị khi wave kế tiếp có thể gọi (sau khi wave hiện tại xong)
-    /// - Có vòng tròn đếm ngược 10s (circular fill ring), khi hết → wave tự spawn
-    /// - Nhấn vào skull bất cứ lúc nào → gọi wave ngay + nhận bonus vàng
+    /// - Hiển thị khi hết thời gian wave hiện tại và wave kế tiếp sẵn sàng
+    /// - Nhấn vào skull để gọi wave kế tiếp
     /// </summary>
     [RequireComponent(typeof(CircleCollider2D))]
     public class WaveSkullButton : MonoBehaviour
@@ -63,6 +62,9 @@ namespace CatDogTD
 
             // --- Circular Progress Ring (World Space Canvas) ---
             BuildRingCanvas();
+
+            // Ẩn mặc định; Update sẽ bật lại nếu đường có quái ở đợt kế tiếp.
+            SetVisible(false);
         }
 
         private void BuildRingCanvas()
@@ -129,6 +131,9 @@ namespace CatDogTD
 
         private void Update()
         {
+            // Luôn đồng bộ hiển thị theo đợt kế tiếp để đầu lâu chỉ hiện ở đường có quái.
+            RefreshAvailability();
+
             if (!isVisible) return;
             // Pulse skull icon nhẹ
             float pulse = 1f + Mathf.Sin(Time.unscaledTime * pulseSpeed) * 0.035f;
@@ -162,21 +167,26 @@ namespace CatDogTD
 
         private void RefreshAvailability()
         {
-            if (laneIndex < 0) ResolveLaneIndex();
+            ResolveLaneIndex();
             bool hasEnemyOnLane = WaveSpawner.Instance != null &&
                                   WaveSpawner.Instance.HasEnemiesOnLaneInNextWave(laneIndex);
+            if (hasEnemyOnLane == isVisible) return;
             SetVisible(hasEnemyOnLane);
         }
 
         private void ResolveLaneIndex()
         {
             if (PathManager.Instance == null) return;
-            if (laneIndex >= 0) return;
 
             string laneObjectName = gameObject.name.StartsWith("Skull_", System.StringComparison.OrdinalIgnoreCase)
                 ? gameObject.name.Substring("Skull_".Length)
                 : gameObject.name;
-            laneIndex = PathManager.Instance.GetGroundLaneIndexByName(laneObjectName);
+            int namedLaneIndex = PathManager.Instance.GetGroundLaneIndexByName(laneObjectName);
+            if (namedLaneIndex >= 0)
+            {
+                laneIndex = namedLaneIndex;
+                return;
+            }
 
             if (laneIndex < 0)
                 laneIndex = PathManager.Instance.GetClosestGroundLaneIndex(transform.position);

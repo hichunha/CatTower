@@ -27,6 +27,7 @@ namespace CatDogTD
         [SerializeField] private Animator animator;
         [SerializeField] private Transform firePoint;
         [SerializeField] private LineRenderer rangeCircle;
+        private SpriteRenderer rangeFill;
         [SerializeField] private GameObject slashEffectPrefab;
         [SerializeField] private KnightDefender knightDefenderPrefab;
 
@@ -54,6 +55,9 @@ namespace CatDogTD
         private SpriteRenderer rallyFlagRenderer;
         private static Sprite cachedFlagSprite;
         private ArcherTowerVisual archerVisual;
+        private SpriteRenderer depthRenderer;
+        private const float RangeDisplayScale = 0.97f;
+        private static Sprite rangeFillSprite;
 
         public bool IsBarracksTower => Data != null && Data.isBarracksTower;
 
@@ -63,10 +67,28 @@ namespace CatDogTD
             if (animator == null) animator = GetComponentInChildren<Animator>();
             if (firePoint == null) firePoint = transform;
 
+            // Đảm bảo tháp luôn vẽ TRÊN quái (đất 15 / bay 25) để quái không đè lên tháp.
+            if (spriteRenderer != null) spriteRenderer.sortingOrder = 28;
+
             if (rangeCircle != null)
             {
                 rangeCircle.enabled = false;
+                rangeCircle.sortingLayerID = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
+                rangeCircle.sortingOrder = -10; // Map order: keep every enemy sprite in front of the range.
+                rangeCircle.widthMultiplier = 0.6f; // Prefab curve is 0.05, giving a 0.03 world-space line.
+                rangeCircle.startColor = new Color(0.30f, 1f, 0.38f, 0.68f);
+                rangeCircle.endColor = new Color(0.30f, 1f, 0.38f, 0.68f);
+                rangeCircle.numCornerVertices = 2;
+                rangeCircle.numCapVertices = 2;
             }
+
+            CreateRangeFill();
+        }
+
+        private void OnDestroy()
+        {
+            if (OwnerSpot != null && OwnerSpot.CurrentTower == this)
+                OwnerSpot.ClearTower();
         }
 
         public void SetKnightDefenderPrefab(KnightDefender prefab)
@@ -82,8 +104,11 @@ namespace CatDogTD
             TotalInvestedGold = data.level1.cost;
             ApplyStats(data.level1);
             if (data.category != TowerCategory.DogArcher)
+            {
                 CreateGroundShadow(spot);
-            PlayPopAnimation();
+                CreateDepthExtrusion();
+            }
+            PlayTierUpEffect();
             SoundManager.Instance?.PlayBuild();
 
             if (data.category == TowerCategory.DogArcher)
@@ -128,40 +153,69 @@ namespace CatDogTD
 
             var renderer = shadowObject.AddComponent<SpriteRenderer>();
             renderer.sprite = shadowSprite;
-            renderer.color = new Color(0.12f, 0.1f, 0.08f, 0.36f);
+            renderer.color = new Color(0.12f, 0.1f, 0.08f, 0.42f);
             renderer.sortingLayerID = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
-            renderer.sortingOrder = spriteRenderer != null ? spriteRenderer.sortingOrder - 1 : 9;
+            // Bóng nằm trên mặt đất (dưới quái 15) nên quái đi qua che bóng là đúng.
+            renderer.sortingOrder = 5;
         }
 
-        private void PlayPopAnimation()
+        // Tạo bản sao tối màu của tháp, lệch xuống dưới, để tạo cảm giác 3D (chiều dày).
+        private void CreateDepthExtrusion()
+        {
+            if (spriteRenderer == null || depthRenderer != null) return;
+
+            var depthObject = new GameObject("TowerDepth");
+            depthObject.transform.SetParent(transform, false);
+            depthObject.transform.localPosition = new Vector3(0.09f, -0.16f, 0f);
+            depthRenderer = depthObject.AddComponent<SpriteRenderer>();
+            depthRenderer.color = new Color(0.16f, 0.14f, 0.13f, 0.8f);
+            depthRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+            depthRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
+        }
+
+        private void LateUpdate()
+        {
+            if (depthRenderer == null || spriteRenderer == null) return;
+            depthRenderer.sprite = spriteRenderer.sprite;
+            depthRenderer.flipX = spriteRenderer.flipX;
+            depthRenderer.enabled = spriteRenderer.enabled;
+        }
+
+        private void PlayTierUpEffect()
         {
             if (gameObject.activeInHierarchy)
-            {
-                StopCoroutine(nameof(PopScaleRoutine));
-                StartCoroutine(nameof(PopScaleRoutine));
-            }
-        }
-
-        private IEnumerator PopScaleRoutine()
-        {
-            // Intentionally no scaling: the tower must never zoom in/out.
-            yield return null;
+                ElementVfx.SpawnTowerTierUpEffect(transform.position);
         }
 
         protected virtual void ApplyStats(TowerTierStats stats)
         {
             CurrentStats = stats;
+            bool dogArcherTower = Data != null && Data.category == TowerCategory.DogArcher;
+            bool staticBarracksTower = Data != null && Data.category == TowerCategory.KnightDog;
 
-            if (spriteRenderer != null && stats.idleSprite != null)
+            if (spriteRenderer != null)
             {
-                spriteRenderer.sprite = stats.idleSprite;
+                Sprite towerSprite = stats.idleSprite != null ? stats.idleSprite : stats.icon;
+                if (towerSprite != null) spriteRenderer.sprite = towerSprite;
+                // Archer art is drawn by ArcherTowerVisual; all other tower categories
+                // use the prefab's main SpriteRenderer for their artwork.
+                spriteRenderer.enabled = !dogArcherTower;
             }
 
             if (animator != null)
             {
-                animator.runtimeAnimatorController = Data != null && Data.category == TowerCategory.DogArcher
-                    ? null
-                    : stats.animatorOverride;
+                if (staticBarracksTower)
+                {
+                    // Tháp KnightDog có animation riêng (towerAnimatorOverride); nếu không có thì đứng yên.
+                    bool hasTowerAnim = stats.towerAnimatorOverride != null;
+                    animator.enabled = hasTowerAnim;
+                    animator.runtimeAnimatorController = hasTowerAnim ? stats.towerAnimatorOverride : null;
+                }
+                else
+                {
+                    animator.enabled = !dogArcherTower;
+                    animator.runtimeAnimatorController = dogArcherTower ? null : stats.animatorOverride;
+                }
             }
             ApplyArcherTier(stats);
 
@@ -569,7 +623,7 @@ namespace CatDogTD
             CurrentLevel = 2;
             TotalInvestedGold += Data.level2.cost;
             ApplyStats(Data.level2);
-            PlayPopAnimation();
+            PlayTierUpEffect();
             SoundManager.Instance?.PlayUpgrade();
             return true;
         }
@@ -584,7 +638,8 @@ namespace CatDogTD
             CurrentLevel = 3;
             TotalInvestedGold += branch.cost;
             ApplyStats(branch);
-            PlayPopAnimation();
+            PlayTierUpEffect();
+            SoundManager.Instance?.PlayUpgrade();
             return true;
         }
 
@@ -597,7 +652,7 @@ namespace CatDogTD
             CurrentLevel = 4;
             TotalInvestedGold += variant.cost;
             ApplyStats(variant);
-            PlayPopAnimation();
+            PlayTierUpEffect();
             SoundManager.Instance?.PlayUpgrade();
             return true;
         }
@@ -777,7 +832,65 @@ namespace CatDogTD
                 rangeCircle.enabled = visible;
                 if (visible) UpdateRangeVisual();
             }
+            if (rangeFill != null) rangeFill.enabled = visible;
             UpdateRallyFlagVisual(visible && IsBarracksTower);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRangeFillSprite()
+        {
+            rangeFillSprite = null;
+        }
+
+        private void CreateRangeFill()
+        {
+            if (rangeCircle == null) return;
+
+            var fillObject = new GameObject("RangeFill");
+            fillObject.transform.SetParent(transform, false);
+            fillObject.transform.localPosition = Vector3.zero;
+            rangeFill = fillObject.AddComponent<SpriteRenderer>();
+            rangeFill.sprite = GetRangeFillSprite();
+            rangeFill.color = new Color(0.48f, 1f, 0.56f, 0.42f);
+            rangeFill.sortingLayerID = rangeCircle.sortingLayerID;
+            rangeFill.sortingOrder = rangeCircle.sortingOrder;
+            rangeFill.enabled = false;
+        }
+
+        private static Sprite GetRangeFillSprite()
+        {
+            if (rangeFillSprite != null) return rangeFillSprite;
+
+            const int size = 128;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "TowerRangeFill",
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+
+            Vector2 center = new Vector2((size - 1) * 0.5f, (size - 1) * 0.5f);
+            // Reach the sprite edge so the fill meets the outline instead of leaving a clear gap.
+            float radius = size * 0.5f;
+            float edgeFade = size * 0.015f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float distance = Vector2.Distance(new Vector2(x, y), center);
+                    float alpha = Mathf.Clamp01((radius - distance) / edgeFade);
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha * 0.45f));
+                }
+            }
+
+            texture.Apply();
+            rangeFillSprite = Sprite.Create(
+                texture,
+                new Rect(0f, 0f, size, size),
+                new Vector2(0.5f, 0.5f),
+                size);
+            rangeFillSprite.name = "TowerRangeFill";
+            return rangeFillSprite;
         }
 
         private bool AllDefendersAtRallyPoint()
@@ -894,12 +1007,14 @@ namespace CatDogTD
         private void UpdateRangeVisual()
         {
             if (rangeCircle == null || CurrentStats == null) return;
-            const int segments = 48;
+            const int segments = 64;
             rangeCircle.useWorldSpace = false;
             rangeCircle.loop = true;
             rangeCircle.positionCount = segments;
 
-            float r = CurrentStats.range;
+            float r = CurrentStats.range * RangeDisplayScale;
+            if (rangeFill != null)
+                rangeFill.transform.localScale = Vector3.one * (r * 2f);
             for (int i = 0; i < segments; i++)
             {
                 float angle = (i / (float)segments) * Mathf.PI * 2f;

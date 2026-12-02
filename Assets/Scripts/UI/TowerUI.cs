@@ -481,7 +481,8 @@ namespace CatDogTD
         {
             if (selectedTower != null && selectedTower.TryUpgradeToLevel2())
             {
-                RefreshUpgradePanel();
+                if (TowerSelectionManager.Instance != null)
+                    TowerSelectionManager.Instance.DeselectAll();
             }
         }
 
@@ -498,14 +499,18 @@ namespace CatDogTD
         {
             if (selectedTower != null && selectedTower.TryUpgradeToLevel3(element))
             {
-                RefreshUpgradePanel();
+                if (TowerSelectionManager.Instance != null)
+                    TowerSelectionManager.Instance.DeselectAll();
             }
         }
 
         private void OnUpgradeLv4Clicked(int variantIndex)
         {
             if (selectedTower != null && selectedTower.TryUpgradeToLevel4(variantIndex))
-                RefreshUpgradePanel();
+            {
+                if (TowerSelectionManager.Instance != null)
+                    TowerSelectionManager.Instance.DeselectAll();
+            }
         }
 
         private void OnSellClicked()

@@ -818,7 +818,7 @@ MonoBehaviour:
   nextSceneName: Level4
   startingGold: 260
   startingLives: 20
-  waveConfig: {fileID: 11400000, guid: 2c530483e319f2b48a17da09a80e4021, type: 2}
+  waveConfig: {fileID: 11400000, guid: 31c77d4724be4d758bfb112ae1e3e2ee, type: 2}
   mapMinBounds: {x: -8.36, y: -4.705}
   mapMaxBounds: {x: 8.36, y: 4.705}
   pathManager: {fileID: 657775165}
@@ -853,7 +853,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b575a2b954bb2cd47b26201cfc0aa8df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.WaveSpawner
-  waveConfig: {fileID: 11400000, guid: 2c530483e319f2b48a17da09a80e4021, type: 2}
+  waveConfig: {fileID: 11400000, guid: 31c77d4724be4d758bfb112ae1e3e2ee, type: 2}
   enemyPrefab: {fileID: 2736189495074452708, guid: 9c0f72bd77a1d234ea835d72aa9469a6, type: 3}
   waveCountdownSeconds: 10
   enableAutoWaveCountdown: 1

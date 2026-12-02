@@ -141,12 +141,12 @@ namespace CatDogTD.EditorTools
                 var wsCfg = wsSO.FindProperty("waveConfig");
                 if (wsCfg != null && wsCfg.objectReferenceValue == null)
                 {
-                    bool isL2 = SceneManager.GetActiveScene().name == "Level2";
-                    var autoWave = isL2
-                        ? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset")
-                        : null;
-                    if (autoWave == null)
-                        autoWave = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset");
+                    string sceneName = SceneManager.GetActiveScene().name;
+                    var autoWave = sceneName == "Level1"
+                        ? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset")
+                        : sceneName == "Level2"
+                            ? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset")
+                            : null;
 
                     if (autoWave != null)
                     {

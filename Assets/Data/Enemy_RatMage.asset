@@ -26,9 +26,10 @@ MonoBehaviour:
   enemyProjectilePrefab: {fileID: 7182733897773282784, guid: 301eb8c81c2c43c40b51f6c5b6105c99, type: 3}
   showProjectileWhenAttackingBlocker: 1
   randomizeMeleeAttackAnimation: 0
-  defaultSprite: {fileID: -1774748722196859830, guid: 7c93660b9123e02458e1dd509bc68570, type: 3}
+  projectileSpawnOffset: {x: 0, y: 0}
+  defaultSprite: {fileID: -880790317234044666, guid: 1c9912e0e989321448ebc332260484d9, type: 3}
   animatorController: {fileID: 22100000, guid: ba549f5c585cdb6468b961fa526c038a, type: 2}
-  visualScale: 0.22
+  visualScale: 0.18
   isBoss: 0
   bossOrder: 0
   bossSkill: 0

@@ -20,6 +20,9 @@ namespace CatDogTD
         public float enemySpeedScale;
         public float enemyDamageScale;
         public float enemyCountScale;
+        public float enemySpawnRateScale;
+        public float enemyAttackIntervalScale;
+        public float enemyAttackRangeScale;
         public float bossHpMultiplier;
         public int bonusStartGold;
         public int rewardCoins;
@@ -36,6 +39,25 @@ namespace CatDogTD
         private const string KeyClearedPrefix = "CatDogTD_Cleared_";
 
         public static int SelectedLevel { get; set; } = 1;
+
+        /// <summary>
+        /// Suy ra màn hiện tại từ tên scene (Level5 / CampaignLevel05).
+        /// Gọi sớm (Awake) để GameManager/HUD dùng đúng màn thay vì mặc định 1.
+        /// </summary>
+        public static void DetectLevelFromScene()
+        {
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (sceneName.StartsWith("CampaignLevel", System.StringComparison.OrdinalIgnoreCase))
+            {
+                if (int.TryParse(sceneName.Substring(13), out int n))
+                    SelectedLevel = Mathf.Clamp(n, 1, TotalLevels);
+            }
+            else if (sceneName.StartsWith("Level", System.StringComparison.OrdinalIgnoreCase))
+            {
+                if (int.TryParse(sceneName.Substring(5), out int n))
+                    SelectedLevel = Mathf.Clamp(n, 1, TotalLevels);
+            }
+        }
 
         public static CampaignLevelInfo GetLevelInfo(int levelNumber)
         {
@@ -57,12 +79,18 @@ namespace CatDogTD
             else region = MapRegion.RatDemonRealm;
 
             bool isBoss = idx % 5 == 0;
-            float progress = idx - 1;
-            float hpScale = 1f + progress * 0.032f + (isBoss ? 0.12f : 0f);
-            float speedScale = 1f + progress * 0.0035f;
-            float damageScale = 1f + progress * 0.015f + (isBoss ? 0.10f : 0f);
-            float countScale = 1f + progress * 0.008f + (isBoss ? 0.08f : 0f);
-            float bossHpScale = isBoss ? 1.25f + (idx / 5 - 1) * 0.045f : 1f;
+            float progress = (idx - 1f) / (TotalLevels - 1f);
+            // Campaign WaveData already contains authored per-level group counts and HP
+            // multipliers. Runtime scaling adds a gentler stat curve without multiplying
+            // those authored enemy counts a second time.
+            float hpScale = 1f + progress * 0.70f + (isBoss ? 0.08f : 0f);
+            float speedScale = 1f + progress * 0.12f;
+            float damageScale = 1f + progress * 0.35f + (isBoss ? 0.08f : 0f);
+            const float countScale = 1f;
+            float spawnRateScale = 1f + progress * 0.12f;
+            float attackIntervalScale = 1f - progress * 0.10f;
+            float attackRangeScale = 1f + progress * 0.10f;
+            float bossHpScale = isBoss ? 1.10f + (idx / 5 - 1) * 0.04f : 1f;
             int startGold = 240 + (idx - 1) * 5;
             int coins = 100 + idx * 7 + (isBoss ? 50 + (idx / 5) * 15 : 0);
 
@@ -76,6 +104,9 @@ namespace CatDogTD
                 enemySpeedScale = speedScale,
                 enemyDamageScale = damageScale,
                 enemyCountScale = countScale,
+                enemySpawnRateScale = spawnRateScale,
+                enemyAttackIntervalScale = attackIntervalScale,
+                enemyAttackRangeScale = attackRangeScale,
                 bossHpMultiplier = bossHpScale,
                 bonusStartGold = startGold,
                 rewardCoins = coins,

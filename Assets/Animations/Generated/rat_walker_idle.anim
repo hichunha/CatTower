@@ -21,7 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -159075349636435223, guid: f3f4aabed72b2a44faa1aa46bb744865, type: 3}
+      value: {fileID: -159075349636435223, guid: 24b1300b777e59c40bee5f4572c7c1b3, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212

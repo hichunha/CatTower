@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tower_DogArcher
   m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.TowerData
   category: 0
-  displayName: "M\xE8o Cung Th\u1EE7"
+  displayName: "Ch\xF3 Cung Th\u1EE7"
   isBarracksTower: 0
   description: "X\u1EA1 th\u1EE7 m\xE8o b\u1EAFn t\xEAn nhanh. N\xE2ng c\u1EA5p t\u1EDBi C\u1EA5p 3 \u0111\u1EC3 ch\u1ECDn k\u1EF9 n\u0103ng nguy\xEAn t\u1ED1: L\u1EEDa (thi\xEAu \u0111\u1ED1t), B\u0103ng (l\xE0m ch\u1EADm), B\xF3ng t\u1ED1i."
   level1:
@@ -22,7 +22,7 @@ MonoBehaviour:
     cost: 70
     sellRefund: 45
     damage: 16
-    range: 3.6
+    range: 3.06
     fireRate: 1.35
     canHitFlying: 1
     aoeRadius: 0
@@ -33,11 +33,13 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 7085c9eb423746578f7372502b74e631, type: 3}
+    icon: {fileID: 6420184226161530241, guid: 38edbb189e6beaa4984f6179f5e4eabe, type: 3}
+    idleSprite: {fileID: 6420184226161530241, guid: 38edbb189e6beaa4984f6179f5e4eabe, type: 3}
+    projectileSprite: {fileID: 0}
     skillSprite: {fileID: 0}
-    animatorOverride: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 22100000, guid: 0228e7e4d67936f4f8c201ee7cff38b6, type: 2}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   level2:
     tierName: "C\u1EA5p 2"
@@ -45,7 +47,7 @@ MonoBehaviour:
     cost: 100
     sellRefund: 110
     damage: 26
-    range: 4.1
+    range: 3.48
     fireRate: 1.65
     canHitFlying: 1
     aoeRadius: 0
@@ -56,228 +58,13 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: 49d9a29b6df8482e8bf150b0036fa2a1, type: 3}
-    idleSprite: {fileID: 21300000, guid: 49d9a29b6df8482e8bf150b0036fa2a1, type: 3}
-    projectileSprite: {fileID: 21300000, guid: b182a558504448ac9b2e6b73a5f6838a, type: 3}
+    icon: {fileID: -1663541482368020753, guid: ea10869c39f213445accf22eab9bcdb6, type: 3}
+    idleSprite: {fileID: -1663541482368020753, guid: ea10869c39f213445accf22eab9bcdb6, type: 3}
+    projectileSprite: {fileID: 0}
     skillSprite: {fileID: 0}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  level4Variants:
-  - tierName: "Cấp 4 - Cường Hóa"
-    element: 1
     variantIndex: 0
     projectileCount: 1
-    cost: 230
-    sellRefund: 300
-    damage: 58
-    range: 4.8
-    fireRate: 2.05
-    canHitFlying: 1
-    aoeRadius: 0.8
-    attackMotion: 0
-    elementPower: 18
-    elementDuration: 3.5
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đa Mục Tiêu"
-    element: 1
-    variantIndex: 1
-    projectileCount: 3
-    cost: 240
-    sellRefund: 320
-    damage: 38
-    range: 4.7
-    fireRate: 1.9
-    canHitFlying: 1
-    aoeRadius: 0.2
-    attackMotion: 0
-    elementPower: 14
-    elementDuration: 3
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đạn Xuyên"
-    element: 1
-    variantIndex: 2
-    projectileCount: 1
-    cost: 250
-    sellRefund: 340
-    damage: 44
-    range: 5
-    fireRate: 1.65
-    canHitFlying: 1
-    aoeRadius: 1.15
-    attackMotion: 0
-    elementPower: 17
-    elementDuration: 3.2
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Cường Hóa"
-    element: 2
-    variantIndex: 0
-    projectileCount: 1
-    cost: 230
-    sellRefund: 300
-    damage: 48
-    range: 5
-    fireRate: 1.95
-    canHitFlying: 1
-    aoeRadius: 0.35
-    attackMotion: 0
-    elementPower: 0.56
-    elementDuration: 3.4
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đa Mục Tiêu"
-    element: 2
-    variantIndex: 1
-    projectileCount: 3
-    cost: 240
-    sellRefund: 320
-    damage: 34
-    range: 4.8
-    fireRate: 1.85
-    canHitFlying: 1
-    aoeRadius: 0.2
-    attackMotion: 0
-    elementPower: 0.4
-    elementDuration: 2.8
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đạn Xuyên"
-    element: 2
-    variantIndex: 2
-    projectileCount: 1
-    cost: 250
-    sellRefund: 340
-    damage: 40
-    range: 5
-    fireRate: 1.65
-    canHitFlying: 1
-    aoeRadius: 1.15
-    attackMotion: 0
-    elementPower: 0.48
-    elementDuration: 3.1
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Cường Hóa"
-    element: 4
-    variantIndex: 0
-    projectileCount: 1
-    cost: 230
-    sellRefund: 300
-    damage: 66
-    range: 4.8
-    fireRate: 1.8
-    canHitFlying: 1
-    aoeRadius: 0.35
-    attackMotion: 0
-    elementPower: 0.55
-    elementDuration: 1.5
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
-    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
-    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
-    skillSprite: {fileID: 0}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đa Mục Tiêu"
-    element: 4
-    variantIndex: 1
-    projectileCount: 3
-    cost: 240
-    sellRefund: 320
-    damage: 42
-    range: 4.7
-    fireRate: 1.75
-    canHitFlying: 1
-    aoeRadius: 0.2
-    attackMotion: 0
-    elementPower: 0.33
-    elementDuration: 1
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
-    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
-    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
-    skillSprite: {fileID: 0}
-    animatorOverride: {fileID: 0}
-    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "Cấp 4 - Đạn Xuyên"
-    element: 4
-    variantIndex: 2
-    projectileCount: 1
-    cost: 250
-    sellRefund: 340
-    damage: 50
-    range: 5
-    fireRate: 1.55
-    canHitFlying: 1
-    aoeRadius: 1.2
-    attackMotion: 0
-    elementPower: 0.48
-    elementDuration: 1.35
-    defenderCount: 1
-    defenderMaxHP: 180
-    defenderArmor: 4
-    defenderRespawnTime: 6
-    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
-    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
-    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
-    skillSprite: {fileID: 0}
-    animatorOverride: {fileID: 0}
+    animatorOverride: {fileID: 22100000, guid: 0da03262bab159a4aa84eb0387a1effd, type: 2}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   level3Branches:
   - tierName: "L\u1EEDa"
@@ -285,7 +72,7 @@ MonoBehaviour:
     cost: 155
     sellRefund: 210
     damage: 40
-    range: 4.4
+    range: 3.74
     fireRate: 1.8
     canHitFlying: 1
     aoeRadius: 0.7
@@ -296,18 +83,20 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
-    animatorOverride: {fileID: 0}
+    icon: {fileID: 568083923175668464, guid: 1c0b392b5976f4745990a344d8672228, type: 3}
+    idleSprite: {fileID: 568083923175668464, guid: 1c0b392b5976f4745990a344d8672228, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 22100000, guid: 54b6e2421901da64aaad548eff1c44ae, type: 2}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
   - tierName: "B\u0103ng"
     element: 2
     cost: 145
     sellRefund: 200
     damage: 34
-    range: 4.5
+    range: 3.83
     fireRate: 1.75
     canHitFlying: 1
     aoeRadius: 0
@@ -318,18 +107,20 @@ MonoBehaviour:
     defenderMaxHP: 180
     defenderArmor: 4
     defenderRespawnTime: 6
-    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
-    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
-    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
-    animatorOverride: {fileID: 0}
+    icon: {fileID: -8512175247701216710, guid: 1f01359b75905a146989d088ba41fb69, type: 3}
+    idleSprite: {fileID: -8512175247701216710, guid: 1f01359b75905a146989d088ba41fb69, type: 3}
+    projectileSprite: {fileID: 0}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 22100000, guid: 433c45fd2ce074a46b8a1ea270fb570f, type: 2}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
-  - tierName: "B\u00F3ng t\u1ED1i"
+  - tierName: "B\xF3ng t\u1ED1i"
     element: 4
     cost: 160
     sellRefund: 215
     damage: 48
-    range: 4.3
+    range: 3.66
     fireRate: 1.5
     canHitFlying: 1
     aoeRadius: 0
@@ -344,5 +135,224 @@ MonoBehaviour:
     idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
     projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
     skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  level4Variants:
+  - tierName: "C\u1EA5p 4 - C\u01B0\u1EDDng H\xF3a"
+    element: 1
+    cost: 230
+    sellRefund: 300
+    damage: 58
+    range: 4.08
+    fireRate: 2.05
+    canHitFlying: 1
+    aoeRadius: 0.8
+    attackMotion: 0
+    elementPower: 18
+    elementDuration: 3.5
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110a M\u1EE5c Ti\xEAu"
+    element: 1
+    cost: 240
+    sellRefund: 320
+    damage: 38
+    range: 4
+    fireRate: 1.9
+    canHitFlying: 1
+    aoeRadius: 0.2
+    attackMotion: 0
+    elementPower: 14
+    elementDuration: 3
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
+    variantIndex: 1
+    projectileCount: 3
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110\u1EA1n Xuy\xEAn"
+    element: 1
+    cost: 250
+    sellRefund: 340
+    damage: 44
+    range: 4.25
+    fireRate: 1.65
+    canHitFlying: 1
+    aoeRadius: 1.15
+    attackMotion: 0
+    elementPower: 17
+    elementDuration: 3.2
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 0828de8fb98f4858b608bc0e1d1d27ab, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4258e7f9f64f4894aaadd69b9c7a0fbd, type: 3}
+    variantIndex: 2
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - C\u01B0\u1EDDng H\xF3a"
+    element: 2
+    cost: 230
+    sellRefund: 300
+    damage: 48
+    range: 4.25
+    fireRate: 1.95
+    canHitFlying: 1
+    aoeRadius: 0.35
+    attackMotion: 0
+    elementPower: 0.56
+    elementDuration: 3.4
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110a M\u1EE5c Ti\xEAu"
+    element: 2
+    cost: 240
+    sellRefund: 320
+    damage: 34
+    range: 4.08
+    fireRate: 1.85
+    canHitFlying: 1
+    aoeRadius: 0.2
+    attackMotion: 0
+    elementPower: 0.4
+    elementDuration: 2.8
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
+    variantIndex: 1
+    projectileCount: 3
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110\u1EA1n Xuy\xEAn"
+    element: 2
+    cost: 250
+    sellRefund: 340
+    damage: 40
+    range: 4.25
+    fireRate: 1.65
+    canHitFlying: 1
+    aoeRadius: 1.15
+    attackMotion: 0
+    elementPower: 0.48
+    elementDuration: 3.1
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    idleSprite: {fileID: 21300000, guid: fd0f70efe1e14f3997788dce445d5fff, type: 3}
+    projectileSprite: {fileID: 21300000, guid: 07791df8b9814e97bb03a10a23661375, type: 3}
+    skillSprite: {fileID: 21300000, guid: 4fdadc70bcc2455693c994fd4fcd09fb, type: 3}
+    variantIndex: 2
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - C\u01B0\u1EDDng H\xF3a"
+    element: 4
+    cost: 230
+    sellRefund: 300
+    damage: 66
+    range: 4.08
+    fireRate: 1.8
+    canHitFlying: 1
+    aoeRadius: 0.35
+    attackMotion: 0
+    elementPower: 0.55
+    elementDuration: 1.5
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
+    variantIndex: 0
+    projectileCount: 1
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110a M\u1EE5c Ti\xEAu"
+    element: 4
+    cost: 240
+    sellRefund: 320
+    damage: 42
+    range: 4
+    fireRate: 1.75
+    canHitFlying: 1
+    aoeRadius: 0.2
+    attackMotion: 0
+    elementPower: 0.33
+    elementDuration: 1
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
+    variantIndex: 1
+    projectileCount: 3
+    animatorOverride: {fileID: 0}
+    projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}
+  - tierName: "C\u1EA5p 4 - \u0110\u1EA1n Xuy\xEAn"
+    element: 4
+    cost: 250
+    sellRefund: 340
+    damage: 50
+    range: 4.25
+    fireRate: 1.55
+    canHitFlying: 1
+    aoeRadius: 1.2
+    attackMotion: 0
+    elementPower: 0.48
+    elementDuration: 1.35
+    defenderCount: 1
+    defenderMaxHP: 180
+    defenderArmor: 4
+    defenderRespawnTime: 6
+    icon: {fileID: -12239832957434248, guid: 0b7c3c7c885646aa93bbef6988c096d7, type: 3}
+    idleSprite: {fileID: -4326715834190842581, guid: 6adc033ebc334455b6d27f85073eab68, type: 3}
+    projectileSprite: {fileID: 2376043607701019079, guid: a63c7dcf6ebf4e059f9b0c6628f91529, type: 3}
+    skillSprite: {fileID: 0}
+    variantIndex: 2
+    projectileCount: 1
     animatorOverride: {fileID: 0}
     projectilePrefab: {fileID: 343887414879334019, guid: c82d42c66e754cb4897f3f7a698c5792, type: 3}

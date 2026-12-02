@@ -12,13 +12,16 @@ namespace CatDogTD
     public class Enemy : CombatEntity
     {
         private const float StageMovementSpeedScale = 0.8f;
+        private const int SortingTieStride = 64;
+        private const int SortingOrderBase = 3600;
         // Giữ quái gần đường đi chính khi giao chiến với KnightDefender.
-        private const float MaxPathLeash = 0.6f;
+        private const float MaxPathLeash = 0.8f;
         // Nếu sprite quái mặc định nhìn sang PHẢI, set false. Mặc định true (nhìn sang trái).
         [Header("Sprite Direction")]
         [SerializeField] private bool defaultFacingLeft = true;
         private static readonly List<Enemy> activeEnemies = new List<Enemy>();
         public static IReadOnlyList<Enemy> ActiveEnemies => activeEnemies;
+        private int sortingTieBreaker;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetRuntimeState()
@@ -41,9 +44,14 @@ namespace CatDogTD
         public bool IsFlying => Data != null && Data.isFlying;
         public float RemainingPathDistance { get; private set; }
         public KnightDefender CurrentBlocker { get; private set; }
+        public float EffectiveAttackRange => Data != null
+            ? Data.attackRange * campaignAttackRangeScale
+            : 0f;
         private float campaignSpeedScale = 1f;
+        private float attackIntervalScale = 1f;
         private float campaignDamageScale = 1f;
         private float campaignArmorScale = 1f;
+        private float campaignAttackRangeScale = 1f;
         private int scaledGoldReward;
         private float bossSkillCooldown;
         private float bossSpeedMultiplier = 1f;
@@ -54,6 +62,10 @@ namespace CatDogTD
             ? Mathf.Max(1, Mathf.RoundToInt(Data.damageToBase * campaignDamageScale))
             : 1;
 
+        // Quái bay / boss / quái đánh xa phải đi tới điểm cuối mới được giảm tym (không bắn xa).
+        private bool MustReachBaseToDamageBase =>
+            IsFlying || (Data != null && (Data.isBoss || Data.attackMotion != AttackMotionType.Slash));
+
         private IReadOnlyList<Vector3> pathPoints;
         private int waypointIndex;
         private Vector3 baseTargetPos;
@@ -63,6 +75,9 @@ namespace CatDogTD
         private bool waitingForAttackEvent;
         private float lastHitAnimTime = -10f;
         private const float HitAnimThrottle = 0.35f;
+        private float walkDustTimer;
+        private Transform groundShadowTransform;
+        private SpriteRenderer groundShadowRenderer;
 
         // Status effects
         private float burnDps;
@@ -82,12 +97,21 @@ namespace CatDogTD
         {
             base.Awake();
             if (attackOrigin == null) attackOrigin = transform;
+            CreateGroundShadow();
         }
 
         private void OnEnable()
         {
             if (!activeEnemies.Contains(this))
                 activeEnemies.Add(this);
+
+            sortingTieBreaker = 0;
+            while (sortingTieBreaker < SortingTieStride &&
+                   activeEnemies.Exists(enemy => enemy != this && enemy.sortingTieBreaker == sortingTieBreaker))
+            {
+                sortingTieBreaker++;
+            }
+            sortingTieBreaker %= SortingTieStride;
         }
 
         private void OnDisable()
@@ -98,12 +122,16 @@ namespace CatDogTD
         public virtual void Initialize(EnemyData data, PathManager.Lane lane, float hpMultiplier = 1f)
         {
             darkTimer = 0f;
+            walkDustTimer = 0f;
             Data = data;
             defaultFacingLeft = data.defaultFacingLeft;
             var campaignLevel = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel);
             campaignSpeedScale = campaignLevel.enemySpeedScale;
             campaignDamageScale = campaignLevel.enemyDamageScale;
-            campaignArmorScale = 1f + (campaignLevel.levelNumber - 1) * 0.01f;
+            campaignArmorScale = 1f + (campaignLevel.levelNumber - 1f) /
+                (CampaignConfig.TotalLevels - 1f) * 0.23f;
+            campaignAttackRangeScale = campaignLevel.enemyAttackRangeScale;
+            attackIntervalScale = campaignLevel.enemyAttackIntervalScale;
             scaledGoldReward = Mathf.Max(1, Mathf.RoundToInt(data.goldReward * (1f + (campaignLevel.levelNumber - 1) * 0.008f)));
             currentBossSkillInterval = Mathf.Max(4f, data.bossSkillInterval * (1f - (campaignLevel.levelNumber - 1) * 0.0035f));
             bossSkillCooldown = data.isBoss ? Mathf.Max(1.5f, currentBossSkillInterval * 0.25f) : 0f;
@@ -112,12 +140,14 @@ namespace CatDogTD
             if (spriteRenderer != null)
             {
                 if (data.defaultSprite != null) spriteRenderer.sprite = data.defaultSprite;
-                spriteRenderer.sortingOrder = data.isFlying ? 25 : 15;
+                UpdateSpriteSortingOrder();
             }
 
-            if (animator != null && data.animatorController != null)
+            if (animator != null)
             {
-                animator.runtimeAnimatorController = data.animatorController;
+                if (data.animatorController != null)
+                    animator.runtimeAnimatorController = data.animatorController;
+                animator.speed = data.isFlying ? 0.75f : 1f;
             }
 
             transform.localScale = Vector3.one * Mathf.Max(0.1f, data.visualScale);
@@ -135,6 +165,60 @@ namespace CatDogTD
             UpdateHealthBar();
         }
 
+        private void UpdateSpriteSortingOrder()
+        {
+            if (spriteRenderer == null || Data == null) return;
+            // All enemies use the same baseline so vertical position decides which one
+            // appears in front, regardless of whether it is flying or on the ground.
+            // The scene map uses sorting order -10. Keep enemies above it even on high lanes;
+            // lower Y still produces a higher order and therefore draws in front.
+            int depthBucket = Mathf.RoundToInt(-transform.position.y * 10f);
+            spriteRenderer.sortingOrder = Mathf.Max(
+                -9, SortingOrderBase + depthBucket * SortingTieStride + sortingTieBreaker);
+        }
+
+        private void CreateGroundShadow()
+        {
+            Sprite shadowSprite = ArcherTowerVisual.SharedGroundShadowSprite;
+            if (shadowSprite == null) return;
+
+            var shadowObject = new GameObject("EnemyGroundShadow");
+            groundShadowTransform = shadowObject.transform;
+            groundShadowTransform.SetParent(transform, false);
+
+            groundShadowRenderer = shadowObject.AddComponent<SpriteRenderer>();
+            groundShadowRenderer.sprite = shadowSprite;
+            groundShadowRenderer.color = new Color(0.08f, 0.07f, 0.06f, 0.34f);
+            groundShadowRenderer.sortingLayerID = spriteRenderer != null
+                ? spriteRenderer.sortingLayerID
+                : 0;
+        }
+
+        private void LateUpdate()
+        {
+            if (groundShadowRenderer == null || groundShadowTransform == null || spriteRenderer == null)
+                return;
+
+            Bounds bodyBounds = spriteRenderer.bounds;
+            Vector3 shadowPosition = new Vector3(
+                bodyBounds.center.x,
+                bodyBounds.min.y + 0.025f,
+                transform.position.z + 0.01f);
+            groundShadowTransform.position = shadowPosition;
+
+            Vector3 shadowSpriteSize = groundShadowRenderer.sprite.bounds.size;
+            float parentScaleX = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.x));
+            float parentScaleY = Mathf.Max(0.001f, Mathf.Abs(transform.lossyScale.y));
+            groundShadowTransform.localScale = new Vector3(
+                bodyBounds.size.x * 1.05f / (shadowSpriteSize.x * parentScaleX),
+                bodyBounds.size.y * 0.24f / (shadowSpriteSize.y * parentScaleY),
+                1f);
+            groundShadowRenderer.sortingOrder = Mathf.Max(-9, spriteRenderer.sortingOrder - 1);
+            groundShadowRenderer.color = IsFlying
+                ? new Color(0.08f, 0.07f, 0.06f, 0.18f)
+                : new Color(0.08f, 0.07f, 0.06f, 0.34f);
+        }
+
         public void AssignBlocker(KnightDefender blocker)
         {
             CurrentBlocker = blocker;
@@ -149,6 +233,7 @@ namespace CatDogTD
         private void Update()
         {
             if (!IsAlive || Data == null) return;
+            UpdateSpriteSortingOrder();
             if (GameManager.Instance != null &&
                 (GameManager.Instance.CurrentState == GameState.Victory ||
                  GameManager.Instance.CurrentState == GameState.Defeat))
@@ -272,13 +357,27 @@ namespace CatDogTD
                 spriteRenderer.flipX = defaultFacingLeft ? blockerOnRight : !blockerOnRight;
             }
 
-            // Quái bay luôn áp sát knight khi bị block (không treo ở tầm bắn trên cao).
-            bool isRangedAttacker = Data.attackMotion != AttackMotionType.Slash && !IsFlying;
+            // Quái đánh xa (kể cả quái bay) giữ khoảng cách và bắn tới knight thay vì áp sát cận chiến.
+            bool isRangedAttacker = Data.attackMotion != AttackMotionType.Slash;
             if (isRangedAttacker)
             {
-                if (Vector2.Distance(transform.position, CurrentBlocker.transform.position) > Data.attackRange)
+                // Quái bay ở lane cao: chỉ xét khoảng cách NGANG để không bị chênh Y làm hỏng tầm bắn.
+                float distToBlocker = IsFlying
+                    ? Mathf.Abs(CurrentBlocker.transform.position.x - transform.position.x)
+                    : Vector2.Distance(transform.position, CurrentBlocker.transform.position);
+                if (distToBlocker > EffectiveAttackRange)
                 {
-                    SetMovingAnim(false);
+                    // A defender can aggro a flyer before it is close enough to attack.
+                    // Do not leave the enemy parked forever outside its firing range.
+                    if (isAttackingBase)
+                    {
+                        CurrentBlocker = null;
+                        UpdateBaseAttack();
+                    }
+                    else
+                    {
+                        MoveAlongPath();
+                    }
                     return;
                 }
             }
@@ -287,11 +386,30 @@ namespace CatDogTD
                 Vector3 attackPosition = CurrentBlocker.GetEnemyAttackPosition(this);
                 if (Vector2.Distance(transform.position, attackPosition) > 0.08f)
                 {
-                    SetMovingAnim(true);
                     float speed = Data.moveSpeed * campaignSpeedScale * bossSpeedMultiplier * slowMultiplier * StageMovementSpeedScale;
-                    transform.position = Vector3.MoveTowards(transform.position, attackPosition, speed * Time.deltaTime);
-                    ClampNearPath();
-                    return;
+                    Vector3 prevPos = transform.position;
+                    Vector3 nextPos = Vector3.MoveTowards(prevPos, attackPosition, speed * Time.deltaTime);
+
+                    // Không chạy lùi về cổng hiện quái khi đã trong tầm đánh: nếu bước đi
+                    // làm tăng khoảng cách tới base (rời xa mục tiêu) mà vẫn với tới knight
+                    // thì giữ nguyên và đánh luôn thay vì lùi về sau rồi mới đi tiếp.
+                    bool movesAwayFromBase =
+                        Vector3.Distance(nextPos, baseTargetPos) > Vector3.Distance(prevPos, baseTargetPos) + 0.0001f;
+                    bool inAttackRange =
+                        Vector2.Distance(prevPos, CurrentBlocker.transform.position) <= EffectiveAttackRange;
+
+                    if (movesAwayFromBase && inAttackRange)
+                    {
+                        SetMovingAnim(false);
+                    }
+                    else
+                    {
+                        SetMovingAnim(true);
+                        transform.position = nextPos;
+                        EmitWalkDust(Vector3.Distance(prevPos, transform.position));
+                        ClampNearPath();
+                        return;
+                    }
                 }
             }
 
@@ -306,13 +424,13 @@ namespace CatDogTD
                 if (Data.showProjectileWhenAttackingBlocker && Data.enemyProjectilePrefab != null)
                 {
                     Projectile projectile = Instantiate(
-                        Data.enemyProjectilePrefab, attackOrigin.position, Quaternion.identity);
+                        Data.enemyProjectilePrefab, GetProjectileSpawnPosition(), Quaternion.identity);
                     projectile.InitVisualOnly(CurrentBlocker.transform.position, Data.attackMotion);
                 }
 
                 float defenderDamage = Mathf.Max(8f, ScaledBaseDamage * 12f);
                 CurrentBlocker.TakeDamage(defenderDamage);
-                attackCooldown = Mathf.Max(0.4f, Data.attackInterval);
+                attackCooldown = Mathf.Max(0.4f, Data.attackInterval * attackIntervalScale);
             }
 
             ClampNearPath();
@@ -356,7 +474,8 @@ namespace CatDogTD
         {
             if (pathPoints == null || pathPoints.Count == 0) return;
 
-            if (!Data.despawnOnReachBase && Vector3.Distance(transform.position, baseTargetPos) <= Data.attackRange)
+            if (!Data.despawnOnReachBase && !MustReachBaseToDamageBase &&
+                Vector3.Distance(transform.position, baseTargetPos) <= EffectiveAttackRange)
             {
                 EnterBaseAttackMode();
                 return;
@@ -379,6 +498,7 @@ namespace CatDogTD
 
             float moved = Vector3.Distance(prevPos, transform.position);
             RemainingPathDistance = Mathf.Max(0f, RemainingPathDistance - moved);
+            EmitWalkDust(moved);
 
             if (spriteRenderer != null && Mathf.Abs(target.x - prevPos.x) > 0.02f)
             {
@@ -400,19 +520,21 @@ namespace CatDogTD
 
         private void HandleReachedEnd()
         {
-            if (Data.despawnOnReachBase)
+            // Boss tới base -> thua ngay.
+            if (Data.isBoss)
             {
                 if (GameManager.Instance != null)
-                {
-                    GameManager.Instance.DamageBase(ScaledBaseDamage);
-                }
+                    GameManager.Instance.TriggerDefeat();
                 IsAlive = false;
                 Destroy(gameObject);
+                return;
             }
-            else
-            {
-                EnterBaseAttackMode();
-            }
+
+            // Mỗi quái (không phải boss) tới base: quái biến mất và -1 tym.
+            if (GameManager.Instance != null)
+                GameManager.Instance.DamageBase(1);
+            IsAlive = false;
+            Destroy(gameObject);
         }
 
         private void EnterBaseAttackMode()
@@ -435,7 +557,7 @@ namespace CatDogTD
             if (attackCooldown <= 0f)
             {
                 TriggerBaseAttack();
-                attackCooldown = Mathf.Max(0.3f, Data.attackInterval);
+                attackCooldown = Mathf.Max(0.3f, Data.attackInterval * attackIntervalScale);
             }
         }
 
@@ -515,13 +637,29 @@ namespace CatDogTD
             if ((Data.attackMotion == AttackMotionType.Shoot || Data.attackMotion == AttackMotionType.Throw)
                 && Data.enemyProjectilePrefab != null)
             {
-                Projectile proj = Instantiate(Data.enemyProjectilePrefab, attackOrigin.position, Quaternion.identity);
+                Projectile proj = Instantiate(Data.enemyProjectilePrefab, GetProjectileSpawnPosition(), Quaternion.identity);
                 proj.InitForBase(baseTargetPos, ScaledBaseDamage, Data.attackMotion);
             }
             else if (GameManager.Instance != null)
             {
                 GameManager.Instance.DamageBase(ScaledBaseDamage);
             }
+        }
+
+        private Vector3 GetProjectileSpawnPosition()
+        {
+            if (Data == null || Data.projectileSpawnOffset.sqrMagnitude <= 0.0001f)
+                return attackOrigin != null ? attackOrigin.position : transform.position;
+
+            Vector2 offset = Data.projectileSpawnOffset;
+            if (spriteRenderer != null && spriteRenderer.flipX)
+                offset.x = -offset.x;
+
+            Vector3 scaledOffset = new Vector3(
+                offset.x * Mathf.Abs(transform.lossyScale.x),
+                offset.y * Mathf.Abs(transform.lossyScale.y),
+                0f);
+            return transform.position + transform.rotation * scaledOffset;
         }
 
         private void PlayAttackSound()
@@ -688,6 +826,21 @@ namespace CatDogTD
             if (animator != null && animator.runtimeAnimatorController != null)
             {
                 animator.SetBool(AnimIsMoving, moving);
+            }
+        }
+
+        // Quái dưới đất khi đi bộ sẽ đá bụi + một ít khói ở chân.
+        private void EmitWalkDust(float moved)
+        {
+            if (IsFlying || moved <= 0.0001f) return;
+            walkDustTimer -= Time.deltaTime;
+            if (walkDustTimer <= 0f)
+            {
+                walkDustTimer = Random.Range(0.18f, 0.28f);
+                // Đặt bụi tại mép dưới sprite (chân) để không bị sprite che khuất.
+                float feetY = spriteRenderer != null ? spriteRenderer.bounds.min.y : transform.position.y;
+                var feetPos = new Vector3(transform.position.x, feetY, transform.position.z);
+                ElementVfx.SpawnWalkDust(feetPos, spriteRenderer);
             }
         }
     }

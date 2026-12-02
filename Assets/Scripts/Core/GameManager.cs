@@ -17,6 +17,9 @@ namespace CatDogTD
         [Header("Speed Settings")]
         [SerializeField] private float fastForwardMultiplier = 2f;
 
+        [Header("Wave Settings")]
+        [SerializeField, Min(1f)] private float waveDurationSeconds = 40f;
+
         public int Gold { get; private set; }
         public int Lives { get; private set; }
         public int MaxLives => startingLives;
@@ -25,6 +28,7 @@ namespace CatDogTD
         public int LastEarnedCoins { get; private set; }
         public GameState CurrentState { get; private set; } = GameState.Preparing;
         public bool IsFastForward { get; private set; }
+        public float WaveDurationSeconds => Mathf.Max(1f, waveDurationSeconds);
 
         public event Action<int> OnGoldChanged;
         public event Action<int, int> OnLivesChanged;
@@ -45,6 +49,9 @@ namespace CatDogTD
                 return;
             }
             Instance = this;
+
+            // Xác định màn từ tên scene trước khi dùng SelectedLevel (vàng, stage...).
+            CampaignConfig.DetectLevelFromScene();
 
 #if UNITY_EDITOR
             // Keep Game View playback, audio, and frame-based animations alive when
@@ -100,6 +107,13 @@ namespace CatDogTD
                 SoundManager.Instance?.PlayDefeat();
                 SetGameState(GameState.Defeat);
             }
+        }
+
+        public void TriggerDefeat()
+        {
+            if (CurrentState == GameState.Victory || CurrentState == GameState.Defeat) return;
+            SoundManager.Instance?.PlayDefeat();
+            SetGameState(GameState.Defeat);
         }
 
         public void StartPlaying()

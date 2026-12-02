@@ -23,20 +23,36 @@ namespace CatDogTD.EditorTools
         private const string AnimDir = "Assets/Animations/Generated";
         private const string ControllerDir = "Assets/Animations/Controllers";
         private const string PrefabDir = "Assets/Prefabs";
+        private const float TowerRangeScale = 0.85f;
         private const string DataDir = "Assets/Data";
-        private const string KnightMouseDir = "Assets/Art/SVGs/KnightMouse";
-        private const string MageMouseDir = "Assets/Art/SVGs/MageMouse";
-        private const string FlyingMouseDir = "Assets/Art/SVGs/FlyingMouse";
-        private const string ArcherMouseDir = "Assets/Art/SVGs/ArcherMouse";
-        private const string DogRiderMouseDir = "Assets/Art/SVGs/DogRiderMouse";
+        private const string KnightMouseDir = "Assets/Art/SVGs/KnightMouse_Villain";
+        private const string MageMouseDir = "Assets/Art/SVGs/MageMouse_Villain";
+        private const string FlyingMouseDir = "Assets/Art/SVGs/FlyingMouse_Villain";
+        private const string ArcherMouseDir = "Assets/Art/SVGs/ArcherMouse_Villain_Final";
+        private const string DogRiderMouseDir = "Assets/Art/SVGs/DogRiderMouse_Villain";
+        private const string CatDefenseDir = "Assets/Art/SVGs/CatDefense/TowerLevel1/catDefense1";
+        private const string CatDefenseLevel1SheetPath = CatDefenseDir + "/1796188351323_2076538084929511995_1306841157685305288_832f8acfeb83f7ea8f3287220f66a61b.jpg";
+        private const string CatDefense2Dir = "Assets/Art/SVGs/CatDefense/bo_binh_cap_2/catDefense2";
+        private const string CatDefenseTowerSpritePath = "Assets/Art/Sprites/cat_defense_tower_lv1.png";
+        private const string CatDefense2TowerSpritePath = "Assets/Art/Sprites/cat_defense_tower_lv2.png";
+        private const float CatDefenseTowerPixelsPerUnit = 768f;
+        private const int CatDefenseTowerFrameCount = 6;
+        private const string CatArcherLevel1ArtDir = "Assets/Art/SVGs/CatArcher/archer_lv1";
+        private const string CatArcherLevel1ResourceDir = "Assets/Resources/CatArcher/Lv1";
 
         private const int ColumnsPerSheet = 8;
         private const float DefaultPPU = 420f;
+        private static Sprite catDefenseIdleSprite;
+        private static Sprite catDefenseTowerSprite;
+        private static Sprite catDefense2TowerSprite;
 
         [MenuItem("Tools/CatDog TD/1. Auto-Build Assets & Prefabs")]
         public static void BuildAllAssetsAndPrefabs()
         {
             EnsureFolders();
+            EnsureCatArcherLevel1Resources();
+            ConfigureDogRiderMouseSpriteImporters();
+            ConfigureArcherMouseSpriteImporters();
 
             // 1. Slice sprite sheets (8x1) and configure projectile sprites
             var sheetSprites = SliceAllSheets();
@@ -52,8 +68,12 @@ namespace CatDogTD.EditorTools
             var flyingMouseClips = BuildFlyingMouseClips(out List<Sprite> flyingMouseFlyFrames);
             foreach (var clip in flyingMouseClips)
                 clips[clip.Key] = clip.Value;
-            var archerMouseClips = BuildArcherMouseClips(out List<Sprite> archerMouseIdleFrames);
+            var archerMouseClips = BuildArcherMouseClips(out List<Sprite> archerMouseWalkFrames);
             foreach (var clip in archerMouseClips)
+                clips[clip.Key] = clip.Value;
+            var catDefenseClips = BuildCatDefenseClips(
+                out catDefenseIdleSprite, out catDefenseTowerSprite, out catDefense2TowerSprite);
+            foreach (var clip in catDefenseClips)
                 clips[clip.Key] = clip.Value;
 
             // 3. Create Base AnimatorControllers + Overrides
@@ -76,7 +96,7 @@ namespace CatDogTD.EditorTools
             var mageMouseBolt = BuildMageMouseBoltPrefab(
                 mageMouseClips["mage_mouse_magic_bolt_vfx"], mageMouseProjectileController);
 
-            var knightDefenderPrefab = BuildKnightDefenderPrefab(knightBaseCtrl, GetFirstFrame(sheetSprites, "knight_attack_sheet"));
+            var knightDefenderPrefab = BuildKnightDefenderPrefab(knightBaseCtrl, catDefenseIdleSprite);
             var towerPrefab = BuildTowerPrefab(towerBaseCtrl, knightDefenderPrefab);
             var spotPrefab = BuildTowerSpotPrefab();
             var enemyPrefab = BuildEnemyPrefab(enemyBaseCtrl, knightMouseMovement[0]);
@@ -87,13 +107,16 @@ namespace CatDogTD.EditorTools
             var stoneData = CreateStoneCatData(sheetSprites, overrides, stoneProj);
             var knightData = CreateKnightDogData(sheetSprites, overrides);
 
-            var ratWalker = CreateEnemyData("Enemy_RatWalker", "Hiệp Sĩ Chuột", false, 110f, 1.7f, 1f, 15, 1, AttackMotionType.Slash, 0.45f, 1.2f, null, knightMouseMovement[0], overrides["rat_walker"], randomizeMeleeAttackAnimation: true, defaultFacingLeft: false, visualScale: 0.28f);
+            var ratWalker = CreateEnemyData("Enemy_RatWalker", "Hiệp Sĩ Chuột", false, 110f, 1.7f, 1f, 15, 1, AttackMotionType.Slash, 0.45f, 1.2f, null, knightMouseMovement[0], overrides["rat_walker"], randomizeMeleeAttackAnimation: false, defaultFacingLeft: false, visualScale: 0.28f);
             var ratFlyer = CreateEnemyData("Enemy_RatFlyer", "Chuột Cánh Dơi", true, 85f, 2.3f, 0f, 18, 1, AttackMotionType.Shoot, 3.0f, 1.0f, ratBirdBolt, flyingMouseFlyFrames[0], overrides["rat_flyer"], defaultFacingLeft: false, visualScale: 0.33f);
             ratFlyer.despawnOnReachBase = false;
             ratFlyer.showProjectileWhenAttackingBlocker = true;
+            ratFlyer.projectileSpawnOffset = new Vector2(1.2f, 0.75f);
             EditorUtility.SetDirty(ratFlyer);
-            var ratArcher = CreateEnemyData("Enemy_RatArcher", "Chuột Xạ Thủ", false, 80f, 1.6f, 0f, 20, 1, AttackMotionType.Shoot, 3.2f, 1.5f, ratArcherArrow, archerMouseIdleFrames[0], overrides["rat_archer"], defaultFacingLeft: false, visualScale: 0.28f);
+            var ratArcherController = BuildArcherMouseController(archerMouseClips);
+            var ratArcher = CreateEnemyData("Enemy_RatArcher", "Chuột Xạ Thủ", false, 80f, 1.6f, 0f, 20, 1, AttackMotionType.Shoot, 3.2f, 1.5f, ratArcherArrow, archerMouseWalkFrames[0], ratArcherController, defaultFacingLeft: false, visualScale: 0.28f);
             ratArcher.showProjectileWhenAttackingBlocker = true;
+            ratArcher.projectileSpawnOffset = new Vector2(0.85f, 0.95f);
             EditorUtility.SetDirty(ratArcher);
             var ratMage = CreateEnemyData("Enemy_RatMage", "Chuột Pháp Sư", false, 130f, 1.4f, 2f, 28, 2, AttackMotionType.Throw, 3.0f, 1.8f, mageMouseBolt, mageMouseIdleFrames[0], overrides["rat_mage"], defaultFacingLeft: false, visualScale: 0.35f);
             ratMage.showProjectileWhenAttackingBlocker = true;
@@ -117,6 +140,117 @@ namespace CatDogTD.EditorTools
                 "OK");
         }
 
+        [MenuItem("Tools/CatDog TD/Update Cat Defender Level 1 Only")]
+        public static void UpdateCatDefenderLevel1Only()
+        {
+            AssetDatabase.Refresh();
+
+            List<Sprite> frames = SliceCatDefenseLevel1Sheet();
+            List<Sprite> walkFrames = frames.GetRange(0, 6);
+            List<Sprite> attackFrames = frames.GetRange(6, 6);
+            List<Sprite> deathFrames = frames.GetRange(12, 6);
+            var clips = new Dictionary<string, AnimationClip>
+            {
+                ["cat_defense_idle"] = CreateSpriteClip(
+                    "cat_defense_idle", new List<Sprite> { walkFrames[0] }, 4f, true),
+                ["cat_defense_walk"] = CreateSpriteClip("cat_defense_walk", walkFrames, 10f, true),
+                ["cat_defense_attack"] = CreateSpriteClip("cat_defense_attack", attackFrames, 12f, false),
+                ["cat_defense_death"] = CreateSpriteClip("cat_defense_death", deathFrames, 10f, false)
+            };
+
+            const string knightBasePath = ControllerDir + "/Knight_Base.controller";
+            const string knightOverridePath = ControllerDir + "/knight_lv1_Override.overrideController";
+            AnimatorController knightBase = AssetDatabase.LoadAssetAtPath<AnimatorController>(knightBasePath);
+            AnimatorOverrideController knightOverride = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(knightOverridePath);
+            if (knightBase == null || knightOverride == null)
+                throw new InvalidOperationException("Knight base/level 1 animator controller is missing. Run the full builder once to create them.");
+
+            knightOverride.runtimeAnimatorController = knightBase;
+            SetOverrideClip(knightOverride, "Idle", clips, "cat_defense_idle");
+            SetOverrideClip(knightOverride, "Walk", clips, "cat_defense_walk");
+            SetOverrideClip(knightOverride, "Attack", clips, "cat_defense_attack");
+            SetOverrideClip(knightOverride, "Hit", clips, "cat_defense_idle");
+            SetOverrideClip(knightOverride, "Die", clips, "cat_defense_death");
+            EditorUtility.SetDirty(knightOverride);
+
+            string towerDataPath = $"{DataDir}/Tower_KnightDog.asset";
+            TowerData towerData = AssetDatabase.LoadAssetAtPath<TowerData>(towerDataPath);
+            if (towerData == null || towerData.level1 == null)
+                throw new InvalidOperationException($"Could not load level 1 tower data at {towerDataPath}.");
+            towerData.level1.idleSprite = walkFrames[0];
+            towerData.level1.animatorOverride = knightOverride;
+            EditorUtility.SetDirty(towerData);
+
+            UpdateKnightDefenderPrefabSprite(walkFrames[0]);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            EditorUtility.DisplayDialog(
+                "Cat Defender Level 1 updated",
+                "Updated only the Cat Defender level 1 sprites, animations, controller references, and default prefab sprite.",
+                "OK");
+        }
+
+        private static void UpdateKnightDefenderPrefabSprite(Sprite idleSprite)
+        {
+            string prefabPath = $"{PrefabDir}/KnightDefender.prefab";
+            GameObject prefabContents = PrefabUtility.LoadPrefabContents(prefabPath);
+            if (prefabContents == null)
+                throw new InvalidOperationException($"Could not load KnightDefender prefab at {prefabPath}.");
+
+            try
+            {
+                SpriteRenderer renderer = prefabContents.GetComponentInChildren<SpriteRenderer>(true);
+                if (renderer == null)
+                    throw new InvalidOperationException("KnightDefender prefab has no SpriteRenderer.");
+                renderer.sprite = idleSprite;
+                PrefabUtility.SaveAsPrefabAsset(prefabContents, prefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(prefabContents);
+            }
+        }
+
+        private static void EnsureCatArcherLevel1Resources()
+        {
+            var files = new List<(string source, string destination)>
+            {
+                ($"{CatArcherLevel1ArtDir}/tower/tower_lv1_empty.png", "tower_lv1_empty.png"),
+                ($"{CatArcherLevel1ArtDir}/props/rocks_moss.png", "rocks_moss.png"),
+                ($"{CatArcherLevel1ArtDir}/fx/muzzle_burst.png", "muzzle_burst.png"),
+                ($"{CatArcherLevel1ArtDir}/fx/dust_puff_small.png", "dust_puff_small.png"),
+                ($"{CatArcherLevel1ArtDir}/fx/dust_cloud_big.png", "dust_cloud_big.png"),
+                ($"{CatArcherLevel1ArtDir}/fx/sparkles.png", "sparkles.png"),
+                ($"{CatArcherLevel1ArtDir}/cat_aligned/draw.png", "draw.png"),
+                ($"{CatArcherLevel1ArtDir}/cat_aligned/aim.png", "aim.png"),
+                ($"{CatArcherLevel1ArtDir}/cat_aligned/shoot.png", "shoot.png"),
+                ($"{CatArcherLevel1ArtDir}/cat_aligned/recover.png", "recover.png")
+            };
+
+            for (int i = 1; i <= 6; i++)
+            {
+                string frame = $"{i:D2}.png";
+                files.Add(($"{CatArcherLevel1ArtDir}/cat_aligned/idle_a_{frame}", $"idle_a_{frame}"));
+            }
+            for (int i = 1; i <= 3; i++)
+            {
+                string frame = $"{i:D2}.png";
+                files.Add(($"{CatArcherLevel1ArtDir}/cat_aligned/ready_{frame}", $"ready_{frame}"));
+            }
+
+            Directory.CreateDirectory(CatArcherLevel1ResourceDir);
+            foreach (var file in files)
+            {
+                if (!File.Exists(file.source))
+                    throw new FileNotFoundException($"Missing Cat Archer level 1 source art: {file.source}");
+
+                string destination = $"{CatArcherLevel1ResourceDir}/{file.destination}";
+                File.Copy(file.source, destination, true);
+                AssetDatabase.ImportAsset(destination, ImportAssetOptions.ForceUpdate);
+            }
+        }
+
         [MenuItem("Tools/CatDog TD/Update Rat Mage to MageMouse")]
         public static void UpdateRatMageToMageMouse()
         {
@@ -138,7 +272,7 @@ namespace CatDogTD.EditorTools
             Projectile mageMouseBolt = BuildMageMouseBoltPrefab(boltClip, projectileController);
 
             SetOverrideClip(animatorOverride, "Idle", clips, "mage_mouse_idle");
-            SetOverrideClip(animatorOverride, "Walk", clips, "mage_mouse_idle");
+            SetOverrideClip(animatorOverride, "Walk", clips, "mage_mouse_walk");
             SetOverrideClip(animatorOverride, "Attack", clips, "mage_mouse_cast_spell");
             SetOverrideClip(animatorOverride, "Hit", clips, "mage_mouse_idle");
             SetOverrideClip(animatorOverride, "Die", clips, "mage_mouse_death_ghost");
@@ -159,7 +293,7 @@ namespace CatDogTD.EditorTools
 
             EditorUtility.DisplayDialog(
                 "MageMouse đã cập nhật",
-                "Rat Mage đã dùng hoạt ảnh Idle, Cast Spell, Magic Bolt VFX và Death Ghost từ Assets/Art/SVGs/MageMouse.",
+                "Rat Mage đã dùng hoạt ảnh Walk, Cast Spell, Magic Bolt VFX và Death Ghost từ Assets/Art/SVGs/MageMouse_Villain.",
                 "OK");
         }
 
@@ -194,7 +328,7 @@ namespace CatDogTD.EditorTools
             data.enemyName = "Hiệp Sĩ Chuột";
             data.defaultSprite = movementFrames[0];
             data.animatorController = animatorOverride;
-            data.randomizeMeleeAttackAnimation = true;
+            data.randomizeMeleeAttackAnimation = false;
             data.visualScale = 0.28f;
             data.defaultFacingLeft = false;
             EditorUtility.SetDirty(data);
@@ -204,7 +338,7 @@ namespace CatDogTD.EditorTools
 
             EditorUtility.DisplayDialog(
                 "KnightMouse đã cập nhật",
-                "Rat Walker đã có hoạt ảnh đi bộ, chém, đâm và chết của KnightMouse. Chém/đâm được chọn ngẫu nhiên khi chiến đấu.",
+                "Rat Walker đã dùng bộ KnightMouse mới với hoạt ảnh đi bộ, một đòn tấn công hợp nhất và hoạt ảnh chết.",
                 "OK");
         }
 
@@ -212,6 +346,8 @@ namespace CatDogTD.EditorTools
         public static void UpdateDogRiderMouseEnemy()
         {
             AssetDatabase.Refresh();
+
+            ConfigureDogRiderMouseSpriteImporters();
 
             var clips = new Dictionary<string, AnimationClip>();
             List<Sprite> walkFrames = BuildDogRiderMouseClips(clips);
@@ -230,6 +366,43 @@ namespace CatDogTD.EditorTools
                 "DogMouse đã được thêm",
                 "DogMouse đã có animation đi bộ, chiến đấu, chết và được thêm vào các wave mặt đất của Level1, Level2.",
                 "OK");
+        }
+
+        private static void ConfigureDogRiderMouseSpriteImporters()
+        {
+            var folders = new[]
+            {
+                $"{DogRiderMouseDir}/di_bo",
+                $"{DogRiderMouseDir}/chien_dau",
+                $"{DogRiderMouseDir}/chet"
+            };
+            foreach (string folder in folders)
+            {
+                foreach (string path in Directory.GetFiles(folder, "*.png").OrderBy(path => path, StringComparer.Ordinal))
+                {
+                    string assetPath = path.Replace('\\', '/');
+                    var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                    if (importer == null)
+                        throw new InvalidOperationException($"Could not load sprite importer at {assetPath}.");
+
+                    var settings = new TextureImporterSettings();
+                    importer.ReadTextureSettings(settings);
+                    if (importer.textureType == TextureImporterType.Sprite &&
+                        importer.spriteImportMode == SpriteImportMode.Single &&
+                        importer.alphaIsTransparency &&
+                        settings.spriteAlignment == (int)SpriteAlignment.BottomCenter)
+                        continue;
+
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    settings.spriteMode = (int)SpriteImportMode.Single;
+                    settings.spriteAlignment = (int)SpriteAlignment.BottomCenter;
+                    settings.spritePivot = new Vector2(0.5f, 0f);
+                    importer.SetTextureSettings(settings);
+                    importer.SaveAndReimport();
+                }
+            }
         }
 
         private static void UpdateEnemyPrefabSprite(Sprite sprite)
@@ -432,18 +605,16 @@ namespace CatDogTD.EditorTools
         private static List<Sprite> BuildKnightMouseWalkerClips(Dictionary<string, AnimationClip> clips)
         {
             List<Sprite> movementFrames = LoadKnightMouseFrames("01_Movement", "01_", 6);
-            List<Sprite> thrustFrames = LoadKnightMouseFrames("02_Thrust_Attack", "02_", 5);
-            List<Sprite> slashFrames = LoadKnightMouseFrames("03_Slash_Attack", "03_", 6);
-            List<Sprite> deathFrames = LoadKnightMouseFrames("04_Death", "04_", 6);
+            List<Sprite> attackFrames = LoadKnightMouseFrames("02_Attack", "02_", 6);
+            List<Sprite> deathFrames = LoadKnightMouseFrames("03_Death", "03_", 6);
 
             clips["rat_walker_idle"] = CreateSpriteClip(
                 "rat_walker_idle", new List<Sprite> { movementFrames[0] }, 4f, true);
             clips["rat_walker_walk_sheet"] = CreateSpriteClip(
                 "rat_walker_walk_sheet", movementFrames, 10f, true);
             clips["rat_walker_attack_sheet"] = CreateSpriteClip(
-                "rat_walker_attack_sheet", slashFrames, 8f, false);
-            clips["rat_walker_thrust_sheet"] = CreateSpriteClip(
-                "rat_walker_thrust_sheet", thrustFrames, 8f, false);
+                "rat_walker_attack_sheet", attackFrames, 8f, false);
+            clips["rat_walker_thrust_sheet"] = clips["rat_walker_attack_sheet"];
             clips["rat_walker_hit_sheet"] = CreateSpriteClip(
                 "rat_walker_hit_sheet", new List<Sprite> { movementFrames[0] }, 14f, false);
             clips["rat_walker_death_sheet"] = CreateSpriteClip(
@@ -461,7 +632,7 @@ namespace CatDogTD.EditorTools
             clips["dog_rider_mouse_idle"] = CreateSpriteClip(
                 "dog_rider_mouse_idle", new List<Sprite> { walkFrames[0] }, 4f, true);
             clips["dog_rider_mouse_walk"] = CreateSpriteClip(
-                "dog_rider_mouse_walk", walkFrames, 10f, true);
+                "dog_rider_mouse_walk", walkFrames, 12f, true);
             clips["dog_rider_mouse_attack"] = CreateSpriteClip(
                 "dog_rider_mouse_attack", attackFrames, 8f, false);
             clips["dog_rider_mouse_hit"] = CreateSpriteClip(
@@ -474,10 +645,16 @@ namespace CatDogTD.EditorTools
 
         private static List<Sprite> LoadDogRiderMouseFrames(string actionFolder, string prefix, int count)
         {
+            return LoadDogRiderMouseFramesFrom(DogRiderMouseDir, actionFolder, prefix, count);
+        }
+
+        private static List<Sprite> LoadDogRiderMouseFramesFrom(
+            string root, string actionFolder, string prefix, int count)
+        {
             var frames = new List<Sprite>(count);
             for (int i = 1; i <= count; i++)
             {
-                string path = $"{DogRiderMouseDir}/{actionFolder}/{prefix}{i:D2}.png";
+                string path = $"{root}/{actionFolder}/{prefix}{i:D2}.png";
                 Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path)
                     .OfType<Sprite>()
                     .OrderByDescending(candidate => candidate.rect.width * candidate.rect.height)
@@ -512,25 +689,82 @@ namespace CatDogTD.EditorTools
                 defaultFacingLeft: false, visualScale: 0.3f);
         }
 
-        // Clip keys (được tạo mỗi lần chạy builder):
-        //   flying_mouse_fly         → Idle + Walk (bay)
-        //   flying_mouse_attack      → Attack (chuẩn bị bắn)
-        //   flying_mouse_orb_vfx     → hiệu ứng orb năng lượng
-        //   flying_mouse_death       → Die
-        private static Dictionary<string, AnimationClip> BuildArcherMouseClips(out List<Sprite> idleFrames)
+        // ArcherMouse uses separate six-frame walk, attack, arrow-flight, and death sequences.
+        private static Dictionary<string, AnimationClip> BuildArcherMouseClips(out List<Sprite> walkFrames)
         {
-            idleFrames = LoadArcherMouseFrames("01_Idle", "01_idle_", 6);
-            List<Sprite> bowFrames = LoadArcherMouseFrames("02_Attack_Bow", "02_attack_bow_", 6);
-            List<Sprite> arrowFrames = LoadArcherMouseFrames("03_Arrow_VFX", "03_arrow_vfx_", 6);
-            List<Sprite> deathFrames = LoadArcherMouseFrames("04_Death_Ghost", "04_death_ghost_", 6);
+            walkFrames = LoadArcherMouseFrames("01_di_bo", "di_bo_", 6);
+            List<Sprite> bowFrames = LoadArcherMouseFrames("02_chien_dau", "chien_dau_", 6);
+            List<Sprite> arrowFrames = LoadArcherMouseFrames("03_mui_ten", "mui_ten_", 6);
+            List<Sprite> deathFrames = LoadArcherMouseFrames("04_chet", "chet_", 6);
 
             return new Dictionary<string, AnimationClip>
             {
-                ["archer_mouse_idle"] = CreateSpriteClip("archer_mouse_idle", idleFrames, 8f, true),
+                ["archer_mouse_walk"] = CreateSpriteClip("archer_mouse_walk", walkFrames, 9f, true),
                 ["archer_mouse_attack_bow"] = CreateSpriteClip("archer_mouse_attack_bow", bowFrames, 10f, false),
-                ["archer_mouse_arrow_vfx"] = CreateSpriteClip("archer_mouse_arrow_vfx", arrowFrames, 12f, true),
-                ["archer_mouse_death_ghost"] = CreateSpriteClip("archer_mouse_death_ghost", deathFrames, 10f, false)
+                ["archer_mouse_arrow_vfx"] = CreateSpriteClip("archer_mouse_arrow_vfx", arrowFrames, 18f, true),
+                ["archer_mouse_death"] = CreateSpriteClip("archer_mouse_death", deathFrames, 10f, false)
             };
+        }
+
+        private static void ConfigureArcherMouseSpriteImporters()
+        {
+            string[] actionFolders = { "01_di_bo", "02_chien_dau", "03_mui_ten", "04_chet" };
+            foreach (string actionFolder in actionFolders)
+            {
+                string folder = $"{ArcherMouseDir}/{actionFolder}";
+                if (!Directory.Exists(folder))
+                    throw new DirectoryNotFoundException($"Missing ArcherMouse action folder: {folder}.");
+                Vector2 pivot = actionFolder == "03_mui_ten"
+                    ? new Vector2(0.5f, 0.5f)
+                    : new Vector2(0.5f, 0f);
+
+                foreach (string path in Directory.GetFiles(folder, "*.png").OrderBy(path => path, StringComparer.Ordinal))
+                {
+                    string assetPath = path.Replace('\\', '/');
+                    var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                    if (importer == null)
+                        throw new InvalidOperationException($"Could not load ArcherMouse sprite importer at {assetPath}.");
+
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Multiple;
+                    importer.alphaIsTransparency = true;
+
+                    importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+                    var factories = new SpriteDataProviderFactories();
+                    factories.Init();
+                    var dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                    dataProvider.InitSpriteEditorDataProvider();
+
+                    string spriteName = Path.GetFileNameWithoutExtension(assetPath);
+                    SpriteRect[] existingRects = dataProvider.GetSpriteRects();
+                    bool correctImport = existingRects.Length == 1 &&
+                        existingRects[0].name == spriteName &&
+                        existingRects[0].rect == new Rect(0f, 0f, width, height) &&
+                        existingRects[0].alignment == SpriteAlignment.Custom &&
+                        Vector2.Distance(existingRects[0].pivot, pivot) < 0.001f &&
+                        importer.alphaIsTransparency;
+                    if (correctImport)
+                        continue;
+
+                    var spriteId = GUID.Generate();
+                    dataProvider.SetSpriteRects(new[]
+                    {
+                        new SpriteRect
+                        {
+                            name = spriteName,
+                            rect = new Rect(0f, 0f, width, height),
+                            alignment = SpriteAlignment.Custom,
+                            pivot = pivot,
+                            spriteID = spriteId
+                        }
+                    });
+                    var nameProvider = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+                    nameProvider?.SetNameFileIdPairs(new[] { new SpriteNameFileIdPair(spriteName, spriteId) });
+                    dataProvider.Apply();
+                    EditorUtility.SetDirty(importer);
+                    importer.SaveAndReimport();
+                }
+            }
         }
 
         private static List<Sprite> LoadArcherMouseFrames(string actionFolder, string prefix, int count)
@@ -539,10 +773,10 @@ namespace CatDogTD.EditorTools
             for (int i = 1; i <= count; i++)
             {
                 string path = $"{ArcherMouseDir}/{actionFolder}/{prefix}{i:D2}.png";
+                string expectedName = Path.GetFileNameWithoutExtension(path);
                 Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path)
                     .OfType<Sprite>()
-                    .OrderByDescending(candidate => candidate.rect.width * candidate.rect.height)
-                    .FirstOrDefault();
+                    .FirstOrDefault(candidate => candidate.name == expectedName);
                 if (sprite == null)
                     throw new InvalidOperationException($"Missing ArcherMouse sprite at {path}.");
                 frames.Add(sprite);
@@ -551,7 +785,48 @@ namespace CatDogTD.EditorTools
             return frames;
         }
 
-        [MenuItem("Tools/CatDog TD/Update Rat Archer to ArcherMouse")]
+        private static AnimatorController BuildArcherMouseController(Dictionary<string, AnimationClip> clips)
+        {
+            string path = $"{ControllerDir}/rat_archer_Scarred.controller";
+            if (AssetDatabase.LoadAssetAtPath<AnimatorController>(path) != null)
+                AssetDatabase.DeleteAsset(path);
+
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+            controller.AddParameter("IsMoving", AnimatorControllerParameterType.Bool);
+            controller.AddParameter("Attack", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("AttackType", AnimatorControllerParameterType.Int);
+            controller.AddParameter("Hit", AnimatorControllerParameterType.Trigger);
+            controller.AddParameter("Die", AnimatorControllerParameterType.Trigger);
+
+            var stateMachine = controller.layers[0].stateMachine;
+            var walk = stateMachine.AddState("Walk");
+            walk.motion = clips["archer_mouse_walk"];
+            var attack = stateMachine.AddState("Attack");
+            attack.motion = clips["archer_mouse_attack_bow"];
+            var die = stateMachine.AddState("Die");
+            die.motion = clips["archer_mouse_death"];
+            stateMachine.defaultState = walk;
+
+            var toAttack = stateMachine.AddAnyStateTransition(attack);
+            toAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
+            toAttack.hasExitTime = false;
+            toAttack.duration = 0f;
+
+            var attackToWalk = attack.AddTransition(walk);
+            attackToWalk.hasExitTime = true;
+            attackToWalk.exitTime = 0.95f;
+            attackToWalk.duration = 0f;
+
+            var toDie = stateMachine.AddAnyStateTransition(die);
+            toDie.AddCondition(AnimatorConditionMode.If, 0f, "Die");
+            toDie.hasExitTime = false;
+            toDie.duration = 0f;
+
+            EditorUtility.SetDirty(controller);
+            return controller;
+        }
+
+        [MenuItem("Tools/CatDog TD/Update Rat Archer to ArcherMouse Villain")]
         public static void UpdateRatArcherToArcherMouse()
         {
             RunRatArcherUpdate();
@@ -577,33 +852,26 @@ namespace CatDogTD.EditorTools
         private static void RunRatArcherUpdate()
         {
             AssetDatabase.Refresh();
+            ConfigureArcherMouseSpriteImporters();
+            AssetDatabase.Refresh();
 
-            var clips = BuildArcherMouseClips(out List<Sprite> idleFrames);
+            var clips = BuildArcherMouseClips(out List<Sprite> walkFrames);
             string dataPath = $"{DataDir}/Enemy_RatArcher.asset";
             var data = AssetDatabase.LoadAssetAtPath<EnemyData>(dataPath);
             if (data == null)
                 throw new InvalidOperationException($"Could not load enemy data at {dataPath}.");
 
-            string overridePath = $"{ControllerDir}/rat_archer_Override.overrideController";
-            var animatorOverride = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(overridePath);
-            if (animatorOverride == null)
-                throw new InvalidOperationException($"Could not load animator override at {overridePath}.");
-
-            SetOverrideClip(animatorOverride, "Idle", clips, "archer_mouse_idle");
-            SetOverrideClip(animatorOverride, "Walk", clips, "archer_mouse_idle");
-            SetOverrideClip(animatorOverride, "Attack", clips, "archer_mouse_attack_bow");
-            SetOverrideClip(animatorOverride, "Hit", clips, "archer_mouse_idle");
-            SetOverrideClip(animatorOverride, "Die", clips, "archer_mouse_death_ghost");
-            EditorUtility.SetDirty(animatorOverride);
+            var animatorController = BuildArcherMouseController(clips);
 
             data.enemyName = "Chuột Xạ Thủ";
-            data.defaultSprite = idleFrames[0];
-            data.animatorController = animatorOverride;
-            data.visualScale = 0.35f;
+            data.defaultSprite = walkFrames[0];
+            data.animatorController = animatorController;
+            data.visualScale = 0.28f;
             data.defaultFacingLeft = false;
             data.attackMotion = AttackMotionType.Shoot;
             data.enemyProjectilePrefab = BuildArcherMouseArrowPrefab(clips["archer_mouse_arrow_vfx"]);
             data.showProjectileWhenAttackingBlocker = true;
+            data.projectileSpawnOffset = new Vector2(0.85f, 0.95f);
             EditorUtility.SetDirty(data);
 
             AssetDatabase.SaveAssets();
@@ -612,8 +880,8 @@ namespace CatDogTD.EditorTools
             AssetDatabase.Refresh();
 
             EditorUtility.DisplayDialog(
-                "ArcherMouse đã cập nhật",
-                "Rat Archer đã dùng hoạt ảnh Idle, Attack Bow và Death Ghost của ArcherMouse, kèm mũi tên VFX.",
+                "ArcherMouse Villain đã cập nhật",
+                "Rat Archer đã được thay bằng bộ ArcherMouse Villain: đi bộ, bắn cung, mũi tên và chết; mỗi trạng thái dùng đủ 6 frame.",
                 "OK");
         }
 
@@ -631,6 +899,11 @@ namespace CatDogTD.EditorTools
             var serializedProjectile = new SerializedObject(projectile);
             serializedProjectile.FindProperty("speed").floatValue = 9f;
             serializedProjectile.FindProperty("arcHeight").floatValue = 0f;
+            Sprite[] arrowFrames = GetClipSprites(arrowClip);
+            SerializedProperty flightFrames = serializedProjectile.FindProperty("defaultFlightFrames");
+            flightFrames.arraySize = arrowFrames.Length;
+            for (int i = 0; i < arrowFrames.Length; i++)
+                flightFrames.GetArrayElementAtIndex(i).objectReferenceValue = arrowFrames[i];
             serializedProjectile.ApplyModifiedPropertiesWithoutUndo();
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -667,7 +940,7 @@ namespace CatDogTD.EditorTools
 
             return new Dictionary<string, AnimationClip>
             {
-                ["flying_mouse_fly"] = CreateSpriteClip("flying_mouse_fly", flyFrames, 6f, true),
+                ["flying_mouse_fly"] = CreateSpriteClip("flying_mouse_fly", flyFrames, 12f, true),
                 ["flying_mouse_attack"] = CreateSpriteClip("flying_mouse_attack", attackFrames, 6f, false),
                 ["flying_mouse_orb_vfx"] = CreateSpriteClip("flying_mouse_orb_vfx", orbFrames, 8f, true),
                 ["flying_mouse_death"] = CreateSpriteClip("flying_mouse_death", deathFrames, 7f, false)
@@ -696,18 +969,18 @@ namespace CatDogTD.EditorTools
         {
             string path = $"{PrefabDir}/Proj_BirdEnergyBolt.prefab";
             var go = new GameObject("Proj_BirdEnergyBolt");
-            go.transform.localScale = Vector3.one * 0.55f;
+            go.transform.localScale = Vector3.one * 0.48f;
 
             var spriteRenderer = go.AddComponent<SpriteRenderer>();
-            spriteRenderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/mage_orb.png");
+            spriteRenderer.sprite = LoadFlyingMouseFrames("energy_orb", "energy_orb_", 5)[0];
             if (spriteRenderer.sprite == null)
                 throw new InvalidOperationException("Could not load the energy projectile sprite.");
-            spriteRenderer.color = new Color(0.75f, 1f, 0.7f, 1f);
+            spriteRenderer.color = Color.white;
             spriteRenderer.sortingOrder = 30;
 
             var projectile = go.AddComponent<Projectile>();
             var serializedProjectile = new SerializedObject(projectile);
-            serializedProjectile.FindProperty("speed").floatValue = 7.5f;
+            serializedProjectile.FindProperty("speed").floatValue = 5.5f;
             serializedProjectile.FindProperty("arcHeight").floatValue = 0f;
             serializedProjectile.ApplyModifiedPropertiesWithoutUndo();
 
@@ -751,6 +1024,7 @@ namespace CatDogTD.EditorTools
             data.defaultFacingLeft = false;
             data.enemyProjectilePrefab = BuildBirdEnergyBoltPrefab();
             data.showProjectileWhenAttackingBlocker = true;
+            data.projectileSpawnOffset = new Vector2(1.2f, 0.75f);
             EditorUtility.SetDirty(data);
 
             AssetDatabase.SaveAssets();
@@ -802,18 +1076,192 @@ namespace CatDogTD.EditorTools
 
         private static Dictionary<string, AnimationClip> BuildMageMouseClips(out List<Sprite> idleFrames)
         {
-            idleFrames = LoadMageMouseFrames("01_Idle", "01_idle_", 6);
+            List<Sprite> walkFrames = LoadMageMouseFrames("01_Walk", "01_walk_", 6);
+            idleFrames = walkFrames;
             List<Sprite> castFrames = LoadMageMouseFrames("02_Cast_Spell", "02_cast_spell_", 6);
             List<Sprite> boltFrames = LoadMageMouseFrames("03_Magic_Bolt_VFX", "03_magic_bolt_vfx_", 6);
             List<Sprite> deathFrames = LoadMageMouseFrames("04_Death_Ghost", "04_death_ghost_", 6);
 
             return new Dictionary<string, AnimationClip>
             {
-                ["mage_mouse_idle"] = CreateSpriteClip("mage_mouse_idle", idleFrames, 8f, true),
+                ["mage_mouse_idle"] = CreateSpriteClip("mage_mouse_idle", new List<Sprite> { idleFrames[0] }, 4f, true),
+                ["mage_mouse_walk"] = CreateSpriteClip("mage_mouse_walk", walkFrames, 10f, true),
                 ["mage_mouse_cast_spell"] = CreateSpriteClip("mage_mouse_cast_spell", castFrames, 8f, false),
                 ["mage_mouse_magic_bolt_vfx"] = CreateSpriteClip("mage_mouse_magic_bolt_vfx", boltFrames, 12f, true),
                 ["mage_mouse_death_ghost"] = CreateSpriteClip("mage_mouse_death_ghost", deathFrames, 10f, false)
             };
+        }
+
+        private static Dictionary<string, AnimationClip> BuildCatDefenseClips(
+            out Sprite idleSprite, out Sprite towerSprite, out Sprite tower2Sprite)
+        {
+            // Cấp 1: sprite sheet mới gồm 3 hàng x 6 cột (walk, attack, death).
+            List<Sprite> level1Frames = SliceCatDefenseLevel1Sheet();
+            List<Sprite> walkFrames = level1Frames.GetRange(0, 6);
+            List<Sprite> attackFrames = level1Frames.GetRange(6, 6);
+            List<Sprite> deathFrames = level1Frames.GetRange(12, 6);
+
+            idleSprite = walkFrames[0];
+
+            // Tháp cấp 1: ảnh là sprite sheet 1 hàng gồm 6 frame animation.
+            List<Sprite> towerFrames = SliceTowerSheet(CatDefenseTowerSpritePath, CatDefenseTowerFrameCount, CatDefenseTowerPixelsPerUnit);
+            towerSprite = towerFrames[0];
+
+            // Cấp 2 (catDefense2)
+            List<Sprite> walkFrames2 = LoadCatDefenseFrames(CatDefense2Dir, "walk", "walk_", 8);
+            List<Sprite> attackFrames2 = LoadCatDefenseFrames(CatDefense2Dir, "attack", "attack_", 8);
+            List<Sprite> deathFrames2 = LoadCatDefenseFrames(CatDefense2Dir, "death", "death_", 6);
+
+            List<Sprite> towerFrames2 = SliceTowerSheet(CatDefense2TowerSpritePath, CatDefenseTowerFrameCount, CatDefenseTowerPixelsPerUnit);
+            tower2Sprite = towerFrames2[0];
+
+            return new Dictionary<string, AnimationClip>
+            {
+                ["cat_defense_idle"] = CreateSpriteClip("cat_defense_idle", new List<Sprite> { idleSprite }, 4f, true),
+                ["cat_defense_walk"] = CreateSpriteClip("cat_defense_walk", walkFrames, 10f, true),
+                ["cat_defense_attack"] = CreateSpriteClip("cat_defense_attack", attackFrames, 12f, false),
+                ["cat_defense_death"] = CreateSpriteClip("cat_defense_death", deathFrames, 10f, false),
+
+                ["cat_defense2_idle"] = CreateSpriteClip("cat_defense2_idle", new List<Sprite> { walkFrames2[0] }, 4f, true),
+                ["cat_defense2_walk"] = CreateSpriteClip("cat_defense2_walk", walkFrames2, 10f, true),
+                ["cat_defense2_attack"] = CreateSpriteClip("cat_defense2_attack", attackFrames2, 12f, false),
+                ["cat_defense2_death"] = CreateSpriteClip("cat_defense2_death", deathFrames2, 10f, false),
+
+                ["tower_lv1"] = CreateSpriteClip("tower_lv1", towerFrames, 8f, true),
+                ["tower_lv2"] = CreateSpriteClip("tower_lv2", towerFrames2, 8f, true)
+            };
+        }
+
+        // Cắt sprite sheet 1 hàng (frameCount cột) thành các Sprite con, sắp theo trục X.
+        private static List<Sprite> SliceTowerSheet(string path, int frameCount, float pixelsPerUnit)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+                throw new InvalidOperationException($"Missing tower sprite sheet at {path}.");
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = pixelsPerUnit;
+            importer.mipmapEnabled = false;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.alphaIsTransparency = true;
+            importer.maxTextureSize = 2048;
+
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            float cellWidth = width / (float)frameCount;
+
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            var dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            dataProvider.InitSpriteEditorDataProvider();
+
+            string baseName = Path.GetFileNameWithoutExtension(path);
+            var rects = new List<SpriteRect>(frameCount);
+            var nameFileIdPairs = new List<SpriteNameFileIdPair>(frameCount);
+            for (int i = 0; i < frameCount; i++)
+            {
+                string spriteName = $"{baseName}_{i}";
+                var spriteId = GUID.Generate();
+                rects.Add(new SpriteRect
+                {
+                    name = spriteName,
+                    rect = new Rect(i * cellWidth, 0f, cellWidth, height),
+                    alignment = SpriteAlignment.Custom,
+                    pivot = new Vector2(0.5f, 0.12f),
+                    spriteID = spriteId
+                });
+                nameFileIdPairs.Add(new SpriteNameFileIdPair(spriteName, spriteId));
+            }
+
+            dataProvider.SetSpriteRects(rects.ToArray());
+            dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(nameFileIdPairs);
+            dataProvider.Apply();
+            EditorUtility.SetDirty(importer);
+            importer.SaveAndReimport();
+
+            List<Sprite> sprites = AssetDatabase.LoadAllAssetsAtPath(path)
+                .OfType<Sprite>()
+                .OrderBy(sprite => sprite.rect.x)
+                .ToList();
+            if (sprites.Count != frameCount)
+                throw new InvalidOperationException($"Tower sheet {path} should have {frameCount} sprites, found {sprites.Count}.");
+            return sprites;
+        }
+
+        private static List<Sprite> LoadCatDefenseFrames(string directory, string action, string prefix, int count)
+        {
+            var frames = new List<Sprite>(count);
+            for (int i = 1; i <= count; i++)
+            {
+                string path = $"{directory}/{action}/{prefix}{i:D2}.png";
+                Sprite sprite = LoadSingleSprite(path);
+                if (sprite == null)
+                    throw new InvalidOperationException($"Missing CatDefense {action} frame at {path}.");
+                frames.Add(sprite);
+            }
+            return frames;
+        }
+
+        private static List<Sprite> SliceCatDefenseLevel1Sheet()
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(CatDefenseLevel1SheetPath) as TextureImporter;
+            if (importer == null)
+                throw new InvalidOperationException($"Missing CatDefense level 1 sprite sheet at {CatDefenseLevel1SheetPath}.");
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = 100f;
+            importer.mipmapEnabled = false;
+            importer.filterMode = FilterMode.Bilinear;
+
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            const int columns = 6;
+            const int rows = 3;
+            float cellWidth = width / (float)columns;
+            float cellHeight = height / (float)rows;
+
+            var factories = new SpriteDataProviderFactories();
+            factories.Init();
+            var dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            dataProvider.InitSpriteEditorDataProvider();
+
+            string baseName = Path.GetFileNameWithoutExtension(CatDefenseLevel1SheetPath);
+            var rects = new List<SpriteRect>(columns * rows);
+            var nameFileIdPairs = new List<SpriteNameFileIdPair>(columns * rows);
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    // Sprite rect coordinates start at the bottom-left; the source sheet is top-first.
+                    int sourceRow = rows - 1 - row;
+                    string spriteName = $"cat_defense1_{row}_{column}";
+                    var spriteId = GUID.Generate();
+                    rects.Add(new SpriteRect
+                    {
+                        name = spriteName,
+                        rect = new Rect(column * cellWidth, sourceRow * cellHeight, cellWidth, cellHeight),
+                        alignment = SpriteAlignment.Custom,
+                        pivot = new Vector2(0.5f, 0.12f),
+                        spriteID = spriteId
+                    });
+                    nameFileIdPairs.Add(new SpriteNameFileIdPair(spriteName, spriteId));
+                }
+            }
+
+            dataProvider.SetSpriteRects(rects.ToArray());
+            dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(nameFileIdPairs);
+            dataProvider.Apply();
+            EditorUtility.SetDirty(importer);
+            importer.SaveAndReimport();
+
+            List<Sprite> sprites = AssetDatabase.LoadAllAssetsAtPath(CatDefenseLevel1SheetPath)
+                .OfType<Sprite>()
+                .OrderByDescending(sprite => sprite.rect.y)
+                .ThenBy(sprite => sprite.rect.x)
+                .ToList();
+            if (sprites.Count != columns * rows)
+                throw new InvalidOperationException($"CatDefense level 1 sheet should have {columns * rows} sprites, found {sprites.Count}.");
+            return sprites;
         }
 
         private static List<Sprite> LoadMageMouseFrames(string actionFolder, string prefix, int count)
@@ -822,16 +1270,64 @@ namespace CatDogTD.EditorTools
             for (int i = 1; i <= count; i++)
             {
                 string path = $"{MageMouseDir}/{actionFolder}/{prefix}{i:D2}.png";
-                Sprite sprite = AssetDatabase.LoadAllAssetsAtPath(path)
-                    .OfType<Sprite>()
-                    .OrderByDescending(candidate => candidate.rect.width * candidate.rect.height)
-                    .FirstOrDefault();
+                Sprite sprite = LoadFirstSprite(path);
+                if (sprite == null)
+                {
+                    // Chỉ reimport khi texture chưa có sprite con (vd: walk mới import).
+                    EnsureSingleSpriteImport(path);
+                    sprite = LoadFirstSprite(path);
+                }
                 if (sprite == null)
                     throw new InvalidOperationException($"Missing MageMouse sprite at {path}.");
                 frames.Add(sprite);
             }
 
             return frames;
+        }
+
+        private static Sprite LoadFirstSprite(string path)
+        {
+            return AssetDatabase.LoadAllAssetsAtPath(path)
+                .OfType<Sprite>()
+                .OrderByDescending(candidate => candidate.rect.width * candidate.rect.height)
+                .FirstOrDefault();
+        }
+
+        private static Sprite LoadSingleSprite(string path, float pixelsPerUnit = 100f)
+        {
+            Sprite sprite = LoadFirstSprite(path);
+            if (sprite == null)
+            {
+                EnsureSingleSpriteImport(path, pixelsPerUnit);
+                sprite = LoadFirstSprite(path);
+            }
+            else
+            {
+                EnsureSingleSpriteImport(path, pixelsPerUnit);
+                sprite = LoadFirstSprite(path);
+            }
+            return sprite;
+        }
+
+        // Ép texture import thành Sprite (Single) với PPU chỉ định để LoadAllAssetsAtPath trả về 1 sprite.
+        private static void EnsureSingleSpriteImport(string path, float pixelsPerUnit = 100f)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) return;
+            bool needsReimport = importer.textureType != TextureImporterType.Sprite ||
+                importer.spriteImportMode != SpriteImportMode.Single ||
+                !Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit);
+            if (!needsReimport)
+                return;
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = pixelsPerUnit;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.maxTextureSize = 2048;
+            importer.SaveAndReimport();
         }
 
         private static AnimatorController BuildMageMouseProjectileController(AnimationClip boltClip)
@@ -889,6 +1385,14 @@ namespace CatDogTD.EditorTools
 
         private static Sprite GetClipFirstSprite(AnimationClip clip)
         {
+            Sprite[] sprites = GetClipSprites(clip);
+            if (sprites.Length == 0)
+                throw new InvalidOperationException($"Animation clip has no first sprite frame: {clip.name}.");
+            return sprites[0];
+        }
+
+        private static Sprite[] GetClipSprites(AnimationClip clip)
+        {
             var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip)
                 .FirstOrDefault(candidate => candidate.type == typeof(SpriteRenderer) &&
                     candidate.propertyName == "m_Sprite");
@@ -896,9 +1400,9 @@ namespace CatDogTD.EditorTools
                 throw new InvalidOperationException($"Animation clip has no SpriteRenderer frames: {clip.name}.");
 
             ObjectReferenceKeyframe[] frames = AnimationUtility.GetObjectReferenceCurve(clip, binding);
-            if (frames == null || frames.Length == 0 || !(frames[0].value is Sprite sprite))
-                throw new InvalidOperationException($"Animation clip has no first sprite frame: {clip.name}.");
-            return sprite;
+            if (frames == null || frames.Length == 0)
+                return Array.Empty<Sprite>();
+            return frames.Select(frame => frame.value as Sprite).Where(sprite => sprite != null).ToArray();
         }
 
         private static void DeleteObsoleteRatMageClips()
@@ -1164,39 +1668,53 @@ namespace CatDogTD.EditorTools
                 map[k] = ovr;
             }
 
-            // KnightDog tiers (Idle + Attack + Hit + Die)
-            var knightMapping = new (string key, string atk, string hit, string die)[] {
-                ("knight_lv1", "knight_attack_sheet", "knight_dog_hit_sheet", "knight_dog_death_sheet"),
-                ("knight_lv2", "knight_dog_lv2_attack_sheet", "knight_dog_lv2_hit_sheet", "knight_dog_lv2_death_sheet"),
-                ("knight_lv3_fire", "knight_dog_lv3_fire_attack_sheet", "knight_dog_lv3_fire_hit_sheet", "knight_dog_lv3_fire_death_sheet"),
-                ("knight_lv3_ice", "knight_dog_lv3_ice_attack_sheet", "knight_dog_lv3_ice_hit_sheet", "knight_dog_lv3_ice_death_sheet"),
-                ("knight_lv3_earth", "knight_dog_lv3_earth_attack_sheet", "knight_dog_lv3_earth_hit_sheet", "knight_dog_lv3_earth_death_sheet")
-            };
-
-            foreach (var km in knightMapping)
+            // KnightDog uses the CatDefense unit animations; tower artwork stays a static fort.
+            // Cấp 1 dùng catDefense1, cấp 2 & 3 dùng catDefense2.
+            string[] knightKeys =
             {
-                var ovr = CreateOverride($"{km.key}_Override", knightBase);
-                string idleKey = km.atk.Replace("_attack_sheet", "_idle");
-                SetOverrideClip(ovr, "Idle", clips, idleKey);
-                SetOverrideClip(ovr, "Attack", clips, km.atk);
-                SetOverrideClip(ovr, "Hit", clips, km.hit);
-                SetOverrideClip(ovr, "Die", clips, km.die);
+                "knight_lv1", "knight_lv2", "knight_lv3_fire", "knight_lv3_ice", "knight_lv3_earth"
+            };
+            foreach (string key in knightKeys)
+            {
+                bool level1 = key == "knight_lv1";
+                string prefix = level1 ? "cat_defense" : "cat_defense2";
+                var ovr = CreateOverride($"{key}_Override", knightBase);
+                SetOverrideClip(ovr, "Idle", clips, $"{prefix}_idle");
+                SetOverrideClip(ovr, "Walk", clips, $"{prefix}_walk");
+                SetOverrideClip(ovr, "Attack", clips, $"{prefix}_attack");
+                SetOverrideClip(ovr, "Hit", clips, $"{prefix}_idle");
+                SetOverrideClip(ovr, "Die", clips, $"{prefix}_death");
                 EditorUtility.SetDirty(ovr);
-                map[km.key] = ovr;
+                map[key] = ovr;
             }
 
-            // 4 Rat enemies
+            // Thân tháp KnightDog có animation riêng (dùng Tower_Base, chỉ cần Idle loop).
+            string[] towerBuildingKeys =
+            {
+                "knight_tower_lv1", "knight_tower_lv2",
+                "knight_tower_lv3_fire", "knight_tower_lv3_ice", "knight_tower_lv3_earth"
+            };
+            foreach (string key in towerBuildingKeys)
+            {
+                bool level1 = key == "knight_tower_lv1";
+                string clipName = level1 ? "tower_lv1" : "tower_lv2";
+                var ovr = CreateOverride($"{key}_Override", towerBase);
+                SetOverrideClip(ovr, "Idle", clips, clipName);
+                SetOverrideClip(ovr, "Attack", clips, clipName);
+                EditorUtility.SetDirty(ovr);
+                map[key] = ovr;
+            }
             string[] ratKeys = { "rat_walker", "rat_flyer", "rat_archer", "rat_mage" };
             foreach (string rk in ratKeys)
             {
                 var ovr = CreateOverride($"{rk}_Override", enemyBase);
                 if (rk == "rat_archer")
                 {
-                    SetOverrideClip(ovr, "Idle", clips, "archer_mouse_idle");
-                    SetOverrideClip(ovr, "Walk", clips, "archer_mouse_idle");
+                    SetOverrideClip(ovr, "Idle", clips, "archer_mouse_walk");
+                    SetOverrideClip(ovr, "Walk", clips, "archer_mouse_walk");
                     SetOverrideClip(ovr, "Attack", clips, "archer_mouse_attack_bow");
-                    SetOverrideClip(ovr, "Hit", clips, "archer_mouse_idle");
-                    SetOverrideClip(ovr, "Die", clips, "archer_mouse_death_ghost");
+                    SetOverrideClip(ovr, "Hit", clips, "archer_mouse_walk");
+                    SetOverrideClip(ovr, "Die", clips, "archer_mouse_death");
                     EditorUtility.SetDirty(ovr);
                     map[rk] = ovr;
                     continue;
@@ -1217,7 +1735,7 @@ namespace CatDogTD.EditorTools
                 if (rk == "rat_mage")
                 {
                     SetOverrideClip(ovr, "Idle", clips, "mage_mouse_idle");
-                    SetOverrideClip(ovr, "Walk", clips, "mage_mouse_idle");
+                    SetOverrideClip(ovr, "Walk", clips, "mage_mouse_walk");
                     SetOverrideClip(ovr, "Attack", clips, "mage_mouse_cast_spell");
                     SetOverrideClip(ovr, "Hit", clips, "mage_mouse_idle");
                     SetOverrideClip(ovr, "Die", clips, "mage_mouse_death_ghost");
@@ -1294,6 +1812,7 @@ namespace CatDogTD.EditorTools
         {
             string path = $"{PrefabDir}/KnightDefender.prefab";
             var go = new GameObject("KnightDefender");
+            go.transform.localScale = Vector3.one * 0.5f;
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = defaultSprite;
             sr.sortingOrder = 16;
@@ -1358,48 +1877,21 @@ namespace CatDogTD.EditorTools
 
         private static TowerSpot BuildTowerSpotPrefab()
         {
-            string spritePath = $"{PrefabDir}/TowerSpotSprite.png";
-            if (!File.Exists(spritePath))
-            {
-                Texture2D tex = new Texture2D(128, 128, TextureFormat.RGBA32, false);
-                Color[] pixels = new Color[128 * 128];
-                Vector2 center = new Vector2(64f, 64f);
-                for (int y = 0; y < 128; y++)
-                {
-                    for (int x = 0; x < 128; x++)
-                    {
-                        float d = Vector2.Distance(new Vector2(x, y), center);
-                        if (d < 54f) pixels[y * 128 + x] = new Color(0.55f, 0.42f, 0.25f, 0.78f);
-                        else if (d < 60f) pixels[y * 128 + x] = new Color(0.95f, 0.85f, 0.55f, 0.9f);
-                        else pixels[y * 128 + x] = Color.clear;
-                    }
-                }
-                tex.SetPixels(pixels);
-                tex.Apply();
-                File.WriteAllBytes(spritePath, tex.EncodeToPNG());
-                UnityEngine.Object.DestroyImmediate(tex);
-                AssetDatabase.ImportAsset(spritePath);
-
-                var imp = AssetImporter.GetAtPath(spritePath) as TextureImporter;
-                if (imp != null)
-                {
-                    imp.textureType = TextureImporterType.Sprite;
-                    imp.spritePixelsPerUnit = 100f;
-                    imp.SaveAndReimport();
-                }
-            }
-
             string path = $"{PrefabDir}/TowerSpot.prefab";
             var go = new GameObject("TowerSpot");
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            Sprite buildPadSprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{MapDir}/build_pad.png");
+            sr.sprite = buildPadSprite;
             sr.sortingOrder = 2;
 
             var col = go.AddComponent<CircleCollider2D>();
             col.radius = 0.45f;
             col.isTrigger = true;
 
-            go.AddComponent<TowerSpot>();
+            var spot = go.AddComponent<TowerSpot>();
+            var spotSO = new SerializedObject(spot);
+            spotSO.FindProperty("defaultBuildPadSprite").objectReferenceValue = buildPadSprite;
+            spotSO.ApplyModifiedPropertiesWithoutUndo();
 
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
             UnityEngine.Object.DestroyImmediate(go);
@@ -1587,13 +2079,15 @@ namespace CatDogTD.EditorTools
             data.displayName = "Chó Hiệp Sĩ";
             data.isBarracksTower = true;
 
-            data.level1 = MakeBarracksTier("Cấp 1", ElementType.None, 80, 50, 14f, 2.8f, 1.1f, 1, 180f, 4f, 6f, 0f, 0f, GetFirstFrame(sheets, "knight_attack_sheet"), ovr["knight_lv1"]);
-            data.level2 = MakeBarracksTier("Cấp 2", ElementType.None, 115, 120, 22f, 3.0f, 1.25f, 2, 260f, 7f, 5.5f, 0f, 0f, GetFirstFrame(sheets, "knight_dog_lv2_attack_sheet"), ovr["knight_lv2"]);
+            Sprite towerSprite = catDefenseTowerSprite != null ? catDefenseTowerSprite : catDefenseIdleSprite;
+            Sprite towerSprite2 = catDefense2TowerSprite != null ? catDefense2TowerSprite : towerSprite;
+            data.level1 = MakeBarracksTier("Cấp 1", ElementType.None, 80, 50, 14f, 2.8f, 1.1f, 1, 180f, 4f, 6f, 0f, 0f, towerSprite, ovr["knight_lv1"], ovr["knight_tower_lv1"]);
+            data.level2 = MakeBarracksTier("Cấp 2", ElementType.None, 115, 120, 22f, 3.0f, 1.25f, 2, 260f, 7f, 5.5f, 0f, 0f, towerSprite2, ovr["knight_lv2"], ovr["knight_tower_lv2"]);
             data.level3Branches = new List<TowerTierStats>
             {
-                MakeBarracksTier("Lửa", ElementType.Fire, 170, 230, 36f, 3.2f, 1.4f, 2, 340f, 9f, 5f, 15f, 3f, GetFirstFrame(sheets, "knight_dog_lv3_fire_attack_sheet"), ovr["knight_lv3_fire"]),
-                MakeBarracksTier("Băng", ElementType.Ice, 160, 220, 28f, 3.2f, 1.35f, 2, 380f, 12f, 5f, 0.45f, 2.5f, GetFirstFrame(sheets, "knight_dog_lv3_ice_attack_sheet"), ovr["knight_lv3_ice"]),
-                MakeBarracksTier("Đất", ElementType.Earth, 175, 235, 32f, 3.2f, 1.2f, 2, 480f, 16f, 4.5f, 0.4f, 1.2f, GetFirstFrame(sheets, "knight_dog_lv3_earth_attack_sheet"), ovr["knight_lv3_earth"])
+                MakeBarracksTier("Lửa", ElementType.Fire, 170, 230, 36f, 3.2f, 1.4f, 2, 340f, 9f, 5f, 15f, 3f, towerSprite2, ovr["knight_lv3_fire"], ovr["knight_tower_lv3_fire"]),
+                MakeBarracksTier("Băng", ElementType.Ice, 160, 220, 28f, 3.2f, 1.35f, 2, 380f, 12f, 5f, 0.45f, 2.5f, towerSprite2, ovr["knight_lv3_ice"], ovr["knight_tower_lv3_ice"]),
+                MakeBarracksTier("Đất", ElementType.Earth, 175, 235, 32f, 3.2f, 1.2f, 2, 480f, 16f, 4.5f, 0.4f, 1.2f, towerSprite2, ovr["knight_lv3_earth"], ovr["knight_tower_lv3_earth"])
             };
 
             EditorUtility.SetDirty(data);
@@ -1612,7 +2106,7 @@ namespace CatDogTD.EditorTools
                 cost = cost,
                 sellRefund = refund,
                 damage = dmg,
-                range = range,
+                range = range * TowerRangeScale,
                 fireRate = rate,
                 canHitFlying = true,
                 aoeRadius = aoe,
@@ -1634,7 +2128,7 @@ namespace CatDogTD.EditorTools
         private static TowerTierStats MakeBarracksTier(
             string name, ElementType elem, int cost, int refund, float dmg, float range, float rate,
             int count, float hp, float armor, float respawn, float elemPow, float elemDur,
-            Sprite sprite, RuntimeAnimatorController ctrl)
+            Sprite sprite, RuntimeAnimatorController ctrl, RuntimeAnimatorController towerCtrl = null)
         {
             return new TowerTierStats
             {
@@ -1643,7 +2137,7 @@ namespace CatDogTD.EditorTools
                 cost = cost,
                 sellRefund = refund,
                 damage = dmg,
-                range = range,
+                range = range * TowerRangeScale,
                 fireRate = rate,
                 canHitFlying = false,
                 attackMotion = AttackMotionType.Slash,
@@ -1655,7 +2149,8 @@ namespace CatDogTD.EditorTools
                 elementDuration = elemDur,
                 icon = sprite,
                 idleSprite = sprite,
-                animatorOverride = ctrl
+                animatorOverride = ctrl,
+                towerAnimatorOverride = towerCtrl
             };
         }
 
@@ -1782,6 +2277,10 @@ namespace CatDogTD.EditorTools
 
             AddDogRiderMouseGroupsToWaveData($"{DataDir}/Level1_Waves.asset", dogRiderMouse, 1, level1Groups);
             AddDogRiderMouseGroupsToWaveData($"{DataDir}/Level2_Waves.asset", dogRiderMouse, 0, level2Groups);
+            AddDogRiderMouseGroupsToWaveData(
+                "Assets/Resources/CampaignWaves/CampaignLevel01_Waves.asset", dogRiderMouse, 1, level1Groups);
+            AddDogRiderMouseGroupsToWaveData(
+                "Assets/Resources/CampaignWaves/CampaignLevel02_Waves.asset", dogRiderMouse, 0, level2Groups);
         }
 
         private static void AddDogRiderMouseGroupsToWaveData(

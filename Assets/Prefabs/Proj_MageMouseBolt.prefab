@@ -83,12 +83,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 30
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8330376604062129588, guid: f9da00874ce3b7b4ea0b4b9c89fe7872, type: 3}
+  m_Sprite: {fileID: -8330376604062129588, guid: 1b91a2b803d0f284ab26839c52c9b175, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.4, y: 0.64}
+  m_Size: {x: 1.42, y: 0.66}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

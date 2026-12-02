@@ -71,6 +71,33 @@ namespace CatDogTD
             }
         }
 
+        public static void SpawnTowerTierUpEffect(Vector3 position)
+        {
+            Color gold = new Color(1f, 0.78f, 0.24f, 1f);
+            Sprite ring = Resources.Load<Sprite>("PowerUps/earthquake_ring");
+            if (ring == null) ring = GetRingFallbackSprite();
+
+            var ringObject = new GameObject("TowerTierUpRing");
+            ringObject.transform.position = new Vector3(position.x, position.y, 0f);
+            ringObject.transform.localScale = Vector3.one * 0.18f;
+            var ringRenderer = ringObject.AddComponent<SpriteRenderer>();
+            ringRenderer.sprite = ring;
+            ringRenderer.color = gold;
+            ringRenderer.sortingOrder = 88;
+            ringObject.AddComponent<PowerUpSpriteFx>().Play(Vector3.one * 1.55f, 0.48f);
+
+            const int sparkCount = 10;
+            for (int i = 0; i < sparkCount; i++)
+            {
+                float angle = i * Mathf.PI * 2f / sparkCount + Random.Range(-0.12f, 0.12f);
+                float speed = Random.Range(1.1f, 2f);
+                Vector3 velocity = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * speed;
+                Color spark = Color.Lerp(gold, Color.white, Random.Range(0.15f, 0.55f));
+                SpawnAnimatedParticle(position, spark, 0.14f, 0.015f, 0.38f,
+                    velocity, gravity: -0.35f, sortingOrder: 89, useStar: true, unscaledTime: true);
+            }
+        }
+
         public static void SpawnEarthCrack(Vector3 position)
         {
             Sprite crack = Resources.Load<Sprite>("PowerUps/earthquake_crack");
@@ -193,6 +220,48 @@ namespace CatDogTD
                 enemyPos + offset, c, startScale, 0.03f, 0.42f,
                 vel, gravity: -0.3f, sortingOrder: 68, useStar: element == ElementType.Ice
             );
+        }
+
+        /// <summary>
+        /// Spawns a small dust puff plus a faint smoke wisp at a walking ground enemy's feet.
+        /// Uses the walker's sorting layer and appears at foot height so the puff stays visible.
+        /// </summary>
+        public static void SpawnWalkDust(Vector3 pos, SpriteRenderer walkerRenderer = null)
+        {
+            int sortingLayer = walkerRenderer != null ? walkerRenderer.sortingLayerID : 0;
+            int sortingOrder = walkerRenderer != null ? walkerRenderer.sortingOrder + 1 : 16;
+            Color dustColor = new Color(0.72f, 0.6f, 0.44f, 0.76f);
+            SpawnGroundParticle(
+                pos + new Vector3(Random.Range(-0.12f, 0.12f), 0.03f, 0f),
+                dustColor, 0.18f, 0.5f, 0.62f,
+                new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(0.05f, 0.22f), 0f),
+                gravity: -0.1f, sortingLayer: sortingLayer, sortingOrder: sortingOrder);
+
+            if (Random.value < 0.6f)
+            {
+                Color smokeColor = new Color(0.6f, 0.6f, 0.62f, 0.46f);
+                SpawnGroundParticle(
+                    pos + new Vector3(Random.Range(-0.1f, 0.1f), 0.16f, 0f),
+                    smokeColor, 0.14f, 0.42f, 0.8f,
+                    new Vector3(Random.Range(-0.12f, 0.12f), Random.Range(0.35f, 0.6f), 0f),
+                    gravity: -0.12f, sortingLayer: sortingLayer, sortingOrder: sortingOrder);
+            }
+        }
+
+        private static void SpawnGroundParticle(
+            Vector3 pos, Color color, float startScale, float endScale,
+            float duration, Vector3 velocity, float gravity, int sortingLayer, int sortingOrder)
+        {
+            var go = new GameObject("GroundDust");
+            go.transform.position = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = GetSoftCircleSprite();
+            sr.color = color;
+            sr.sortingLayerID = sortingLayer;
+            sr.sortingOrder = sortingOrder;
+
+            var runner = go.AddComponent<VfxParticleRunner>();
+            runner.Run(sr, color, startScale, endScale, duration, velocity, gravity, false);
         }
 
         /// <summary>

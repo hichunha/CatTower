@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CampaignLevel05_Waves
   m_EditorClassIdentifier: Assembly-CSharp::CatDogTD.WaveData
   waves:
-  - waveName: "Man 5 - Dot 1"
+  - waveName: Man 5 - Dot 1
     bonusGoldOnClear: 50
     groups:
     - enemyData: {fileID: 11400000, guid: 500852c74c5b28a489cccee656b27787, type: 2}
@@ -34,7 +34,25 @@ MonoBehaviour:
       delayBeforeGroup: 2.5
       laneIndex: 2
       hpMultiplier: 1.026
-  - waveName: "Man 5 - Dot 2"
+    - enemyData: {fileID: 11400000, guid: 70ec8ae4efcc0a24b9ccaed5f156f214, type: 2}
+      count: 5
+      spawnInterval: 1
+      delayBeforeGroup: 2.5
+      laneIndex: 2
+      hpMultiplier: 1.026
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 5
+      spawnInterval: 1
+      delayBeforeGroup: 2.5
+      laneIndex: 2
+      hpMultiplier: 1.026
+    - enemyData: {fileID: 11400000, guid: 8c8bcc48d5e001b4ab6ad360a4e8b9da, type: 2}
+      count: 5
+      spawnInterval: 1
+      delayBeforeGroup: 2.5
+      laneIndex: 2
+      hpMultiplier: 1.026
+  - waveName: Man 5 - Dot 2
     bonusGoldOnClear: 60
     groups:
     - enemyData: {fileID: 11400000, guid: 01c1c15392b5b4c4c81f66bee04ba456, type: 2}
@@ -55,7 +73,7 @@ MonoBehaviour:
       delayBeforeGroup: 2.5
       laneIndex: 1
       hpMultiplier: 1.051
-  - waveName: "Man 5 - Dot 3"
+  - waveName: Man 5 - Dot 3
     bonusGoldOnClear: 70
     groups:
     - enemyData: {fileID: 11400000, guid: 70ec8ae4efcc0a24b9ccaed5f156f214, type: 2}
@@ -82,7 +100,7 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 0
       hpMultiplier: 1.076
-  - waveName: "Man 5 - Dot 4"
+  - waveName: Man 5 - Dot 4
     bonusGoldOnClear: 85
     groups:
     - enemyData: {fileID: 11400000, guid: 01c1c15392b5b4c4c81f66bee04ba456, type: 2}
@@ -109,7 +127,7 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 2
       hpMultiplier: 1.101
-  - waveName: "Man 5 - Dot 5"
+  - waveName: Man 5 - Dot 5
     bonusGoldOnClear: 100
     groups:
     - enemyData: {fileID: 11400000, guid: 500852c74c5b28a489cccee656b27787, type: 2}
@@ -142,7 +160,7 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 1
       hpMultiplier: 1.126
-  - waveName: "Man 5 - Dot 6"
+  - waveName: Man 5 - Dot 6
     bonusGoldOnClear: 150
     groups:
     - enemyData: {fileID: 11400000, guid: 500852c74c5b28a489cccee656b27787, type: 2}

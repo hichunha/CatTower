@@ -34,6 +34,12 @@ MonoBehaviour:
       delayBeforeGroup: 2.5
       laneIndex: 2
       hpMultiplier: 1.006
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 4
+      spawnInterval: 1.0
+      delayBeforeGroup: 2.5
+      laneIndex: 2
+      hpMultiplier: 1
   - waveName: "Man 2 - Dot 2"
     bonusGoldOnClear: 60
     groups:
@@ -55,6 +61,12 @@ MonoBehaviour:
       delayBeforeGroup: 2.5
       laneIndex: 1
       hpMultiplier: 1.031
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 5
+      spawnInterval: 0.95
+      delayBeforeGroup: 2.5
+      laneIndex: 1
+      hpMultiplier: 1
   - waveName: "Man 2 - Dot 3"
     bonusGoldOnClear: 70
     groups:
@@ -82,6 +94,12 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 0
       hpMultiplier: 1.056
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 6
+      spawnInterval: 0.9
+      delayBeforeGroup: 3.5
+      laneIndex: 0
+      hpMultiplier: 1
   - waveName: "Man 2 - Dot 4"
     bonusGoldOnClear: 85
     groups:
@@ -109,6 +127,12 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 2
       hpMultiplier: 1.081
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 7
+      spawnInterval: 0.85
+      delayBeforeGroup: 3.5
+      laneIndex: 2
+      hpMultiplier: 1
   - waveName: "Man 2 - Dot 5"
     bonusGoldOnClear: 100
     groups:
@@ -142,6 +166,12 @@ MonoBehaviour:
       delayBeforeGroup: 3.5
       laneIndex: 1
       hpMultiplier: 1.106
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 8
+      spawnInterval: 0.8
+      delayBeforeGroup: 3.5
+      laneIndex: 1
+      hpMultiplier: 1
   - waveName: "Man 2 - Dot 6"
     bonusGoldOnClear: 150
     groups:
@@ -181,3 +211,9 @@ MonoBehaviour:
       delayBeforeGroup: 4
       laneIndex: 2
       hpMultiplier: 1.131
+    - enemyData: {fileID: 11400000, guid: 02f850ffb1a5b864aac5a84b08012c01, type: 2}
+      count: 10
+      spawnInterval: 0.75
+      delayBeforeGroup: 4.0
+      laneIndex: 2
+      hpMultiplier: 1

@@ -14,11 +14,12 @@ namespace CatDogTD.EditorTools
         public static void BuildCampaignWaveData()
         {
             EnsureFolder("Assets/Resources", "CampaignWaves");
-            WaveData template = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset")
-                ?? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset");
-            if (template == null || template.waves == null || template.waves.Count == 0)
+            WaveData level1Template = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset");
+            WaveData level2Template = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset");
+            if (level1Template == null || level2Template == null || level1Template.waves == null || level2Template.waves == null ||
+                level1Template.waves.Count == 0 || level2Template.waves.Count == 0)
             {
-                Debug.LogError("[CampaignWaveBuilder] Cannot find Level1_Waves or Level2_Waves.");
+                Debug.LogError("[CampaignWaveBuilder] Need both Level1_Waves and Level2_Waves as stage templates.");
                 return;
             }
 
@@ -33,8 +34,15 @@ namespace CatDogTD.EditorTools
 
             for (int level = 1; level <= CampaignConfig.TotalLevels; level++)
             {
+                // The first ten campaign scenes are copied from Level1/Level2 alternately.
+                // Keep their wave count and lane layout aligned with the matching scene.
+                WaveData template = level <= 10 && level % 2 == 1 ? level1Template : level2Template;
                 string path = $"{OutputFolder}/CampaignLevel{level:D2}_Waves.asset";
                 WaveData data = AssetDatabase.LoadAssetAtPath<WaveData>(path);
+                // Keep authored per-stage wave counts and enemy quantities intact.
+                // This builder only fills missing assets; it must not flatten the campaign back to templates.
+                if (data != null && data.waves != null && data.waves.Count > 0)
+                    continue;
                 if (data == null)
                 {
                     data = ScriptableObject.CreateInstance<WaveData>();

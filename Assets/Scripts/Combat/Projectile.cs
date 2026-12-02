@@ -18,6 +18,7 @@ namespace CatDogTD
         [Header("Visuals")]
         [SerializeField] private bool rotateTowardVelocity = true;
         [SerializeField] private GameObject impactVfxPrefab;
+        [SerializeField] private Sprite[] defaultFlightFrames;
 
         private Enemy targetEnemy;
         private Vector3 startPos;
@@ -66,7 +67,9 @@ namespace CatDogTD
             elementPower = elemPower;
             elementDuration = elemDuration;
             skillSprite = skillEffectSprite;
-            flightFrames = projectileFrames;
+            flightFrames = projectileFrames != null && projectileFrames.Length > 0
+                ? projectileFrames
+                : defaultFlightFrames;
             impactFrames = impactAnimationFrames;
             projectileRenderer = GetComponentInChildren<SpriteRenderer>();
             animationTime = 0f;
@@ -112,6 +115,11 @@ namespace CatDogTD
             element = ElementType.None;
             motionType = motion;
             targetsBase = true;
+            projectileRenderer = GetComponentInChildren<SpriteRenderer>();
+            flightFrames = defaultFlightFrames;
+            animationTime = 0f;
+            if (projectileRenderer != null && flightFrames != null && flightFrames.Length > 0)
+                projectileRenderer.sprite = flightFrames[0];
 
             float dist = Mathf.Max(0.5f, Vector3.Distance(startPos, targetPos));
             flightDuration = dist / EffectiveSpeed;

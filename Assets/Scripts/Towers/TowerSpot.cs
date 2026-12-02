@@ -10,7 +10,7 @@ namespace CatDogTD
     public class TowerSpot : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer plotVisual;
-        [SerializeField] private bool hideDefaultCircle = true;
+        [SerializeField] private Sprite defaultBuildPadSprite;
         [SerializeField, Tooltip("Offset riêng của tháp so với tâm bệ. Chỉnh khi bệ nằm lệch khỏi vị trí đặt tháp trong hình nền.")]
         private Vector2 towerBuildOffset;
         [SerializeField, Tooltip("Drag the Tower Base handle in Scene view to align the sprite with the stone pad.")]
@@ -20,7 +20,6 @@ namespace CatDogTD
         [SerializeField] private Color normalColor = new Color(1f, 1f, 1f, 0f);
         [SerializeField] private Color selectedColor = new Color(1f, 0.95f, 0.45f, 0.28f);
 
-        private SpriteRenderer buildPadVisual;
         private bool isHighlighted;
         private bool isHovered;
 
@@ -69,10 +68,8 @@ namespace CatDogTD
         private void Awake()
         {
             if (plotVisual == null) plotVisual = GetComponent<SpriteRenderer>();
-            if (hideDefaultCircle && plotVisual != null)
-            {
-                plotVisual.enabled = false;
-            }
+            if (defaultBuildPadSprite != null) SetBuildPadVisual(defaultBuildPadSprite);
+            // Không ẩn pad mặc định; RefreshHighlight sẽ luôn hiện bệ khi chưa có tháp.
             SetHighlighted(false);
         }
 
@@ -82,7 +79,6 @@ namespace CatDogTD
             isHighlighted = false;
             isHovered = false;
             if (plotVisual != null) plotVisual.enabled = false;
-            if (buildPadVisual != null) buildPadVisual.enabled = false;
         }
 
         public void ClearTower()
@@ -90,6 +86,8 @@ namespace CatDogTD
             CurrentTower = null;
             isHighlighted = false;
             isHovered = false;
+            if (plotVisual != null && defaultBuildPadSprite != null)
+                plotVisual.sprite = defaultBuildPadSprite;
             RefreshHighlight();
         }
 
@@ -97,20 +95,13 @@ namespace CatDogTD
         {
             if (sprite == null) return;
             if (plotVisual == null) plotVisual = GetComponent<SpriteRenderer>();
+            if (plotVisual == null) return;
 
-            if (buildPadVisual == null)
-            {
-                var padObject = new GameObject("BuildPadVisual");
-                padObject.transform.SetParent(transform, false);
-                buildPadVisual = padObject.AddComponent<SpriteRenderer>();
-            }
-
-            buildPadVisual.sprite = sprite;
-            buildPadVisual.color = Color.white;
-            buildPadVisual.sortingLayerID = plotVisual != null ? plotVisual.sortingLayerID : 0;
-            buildPadVisual.sortingOrder = plotVisual != null ? plotVisual.sortingOrder : 2;
-            buildPadVisual.transform.localScale = Vector3.one;
-            buildPadVisual.transform.localPosition = -sprite.bounds.center;
+            // Keep the pad on the spot's main renderer. A child renderer could inherit a
+            // different draw order from map sorting groups and disappear behind the map.
+            plotVisual.sprite = sprite;
+            plotVisual.color = Color.white;
+            plotVisual.enabled = true;
             RefreshHighlight();
         }
 
@@ -131,38 +122,19 @@ namespace CatDogTD
             if (IsOccupied)
             {
                 if (plotVisual != null) plotVisual.enabled = false;
-                if (buildPadVisual != null) buildPadVisual.enabled = false;
-                return;
-            }
-
-            if (buildPadVisual != null)
-            {
-                if (plotVisual != null && hideDefaultCircle) plotVisual.enabled = false;
-                buildPadVisual.enabled = true;
-                buildPadVisual.color = isHighlighted
-                    ? new Color(1f, 0.83f, 0.52f, 1f)
-                    : isHovered ? new Color(1f, 0.94f, 0.79f, 1f) : Color.white;
                 return;
             }
 
             if (plotVisual == null) return;
-            if (hideDefaultCircle)
-            {
-                bool show = isHighlighted || isHovered;
-                plotVisual.enabled = show;
-                plotVisual.color = isHighlighted
-                    ? selectedColor
-                    : new Color(1f, 0.82f, 0.42f, 0.28f);
-            }
-            else
-            {
-                plotVisual.enabled = true;
-                plotVisual.color = isHighlighted
-                    ? selectedColor
-                    : isHovered
-                        ? new Color(1f, 0.86f, 0.58f, 0.72f)
-                        : normalColor;
-            }
+
+            // Không có buildPadVisual: luôn hiện bệ (pad) mặc định khi chưa xây.
+            plotVisual.enabled = true;
+            Color baseColor = normalColor.a > 0.01f ? normalColor : Color.white;
+            plotVisual.color = isHighlighted
+                ? selectedColor
+                : isHovered
+                    ? new Color(1f, 0.86f, 0.58f, 0.72f)
+                    : baseColor;
         }
     }
 }

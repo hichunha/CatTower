@@ -321,20 +321,23 @@ namespace CatDogTD.EditorTools
             }
 
             bool isLevel2 = activeScene.name == "Level2" || activeScene.path.EndsWith("Level2.unity");
-            var targetWaveData = waveData;
-            if (isLevel2)
+            WaveData targetWaveData = activeScene.name == "Level1"
+                ? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset")
+                : isLevel2
+                    ? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset")
+                    : TryGetCampaignLevelNumber(activeScene.name, out int campaignLevel)
+                        ? AssetDatabase.LoadAssetAtPath<WaveData>(
+                            $"Assets/Resources/CampaignWaves/CampaignLevel{campaignLevel:D2}_Waves.asset")
+                        : null;
+            if (targetWaveData == null)
             {
-                var w2 = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset");
-                if (w2 != null) targetWaveData = w2;
+                EditorUtility.DisplayDialog("Thiếu WaveData", $"Không có dữ liệu wave riêng cho {activeScene.name}.", "OK");
+                return;
             }
 
             var spawner = mgrGo.GetComponent<WaveSpawner>() ?? mgrGo.AddComponent<WaveSpawner>();
             var spawnerSO = new SerializedObject(spawner);
-            var existingWaveProp = spawnerSO.FindProperty("waveConfig");
-            if (existingWaveProp == null || existingWaveProp.objectReferenceValue == null)
-            {
-                SetRef(spawnerSO, "waveConfig", targetWaveData);
-            }
+            SetRef(spawnerSO, "waveConfig", targetWaveData);
             SetRef(spawnerSO, "enemyPrefab", enemyPrefab);
             spawnerSO.ApplyModifiedPropertiesWithoutUndo();
 
@@ -356,18 +359,21 @@ namespace CatDogTD.EditorTools
                 gmSO.ApplyModifiedPropertiesWithoutUndo();
             }
 
-            if (mgrGo.GetComponent<BaseMapLevel>() == null)
+            var baseMap = mgrGo.GetComponent<BaseMapLevel>();
+            if (baseMap == null)
             {
-                var lvl = mgrGo.AddComponent<BaseMapLevel>();
-                var lvlSO = new SerializedObject(lvl);
+                baseMap = mgrGo.AddComponent<BaseMapLevel>();
+                var lvlSO = new SerializedObject(baseMap);
                 var nextProp = lvlSO.FindProperty("nextSceneName");
                 if (nextProp != null) nextProp.stringValue = defaultNextScene;
-                SetRef(lvlSO, "waveConfig", targetWaveData);
                 SetRef(lvlSO, "pathManager", pathMgr);
                 var spotsObj = GameObject.Find("TowerSpots");
                 if (spotsObj != null) SetRef(lvlSO, "towerSpotsRoot", spotsObj.transform);
                 lvlSO.ApplyModifiedPropertiesWithoutUndo();
             }
+            var baseMapSO = new SerializedObject(baseMap);
+            SetRef(baseMapSO, "waveConfig", targetWaveData);
+            baseMapSO.ApplyModifiedPropertiesWithoutUndo();
 
             BuildWaveSkullsFromPaths(pathsGo);
 
@@ -377,6 +383,16 @@ namespace CatDogTD.EditorTools
                 "✅ Đã cập nhật Scene (Giữ nguyên Map/Đường/Tháp)!",
                 "UI và GameManagers đã được cập nhật.\nToàn bộ Map, Đường đi (Paths) và Ô đặt tháp (TowerSpots) của bạn vẫn được giữ nguyên!",
                 "OK");
+        }
+
+        private static bool TryGetCampaignLevelNumber(string sceneName, out int level)
+        {
+            string suffix = sceneName.StartsWith("CampaignLevel", StringComparison.OrdinalIgnoreCase)
+                ? sceneName.Substring("CampaignLevel".Length)
+                : sceneName.StartsWith("Level", StringComparison.OrdinalIgnoreCase)
+                    ? sceneName.Substring("Level".Length)
+                    : string.Empty;
+            return int.TryParse(suffix, out level) && level >= 3;
         }
 
         private static bool CheckRequiredAssets()
@@ -641,13 +657,7 @@ namespace CatDogTD.EditorTools
         {
             if (!CheckRequiredAssets()) return;
 
-            var waveData = AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level2_Waves.asset")
-                        ?? AssetDatabase.LoadAssetAtPath<WaveData>("Assets/Data/Level1_Waves.asset");
-            if (waveData == null)
-            {
-                EditorUtility.DisplayDialog("Thiếu WaveData", "Hãy chạy '1. Auto-Build Assets & Prefabs' trước!", "OK");
-                return;
-            }
+            CampaignWaveBuilder.BuildCampaignWaveData();
 
             (string sceneName, string artPath, string nextScene, int gold)[] maps =
             {
@@ -660,7 +670,15 @@ namespace CatDogTD.EditorTools
 
             foreach (var m in maps)
             {
-                BuildDarkTemplateScene(m.sceneName, m.artPath, waveData, m.nextScene, m.gold);
+                int level = int.Parse(m.sceneName.Substring("Level".Length));
+                WaveData mapWaveData = AssetDatabase.LoadAssetAtPath<WaveData>(
+                    $"Assets/Resources/CampaignWaves/CampaignLevel{level:D2}_Waves.asset");
+                if (mapWaveData == null)
+                {
+                    Debug.LogError($"[SceneBuilder] Thiếu WaveData riêng cho {m.sceneName}; không tạo map dùng data chung.");
+                    continue;
+                }
+                BuildDarkTemplateScene(m.sceneName, m.artPath, mapWaveData, m.nextScene, m.gold);
             }
 
             EditorUtility.DisplayDialog(
@@ -725,7 +743,12 @@ namespace CatDogTD.EditorTools
 
                 var scene = EditorSceneManager.OpenScene(outputPath, OpenSceneMode.Single);
                 WaveData levelWaveData = AssetDatabase.LoadAssetAtPath<WaveData>(
-                    $"Assets/Resources/CampaignWaves/CampaignLevel{level:D2}_Waves.asset") ?? waveData;
+                    $"Assets/Resources/CampaignWaves/CampaignLevel{level:D2}_Waves.asset");
+                if (levelWaveData == null)
+                {
+                    Debug.LogError($"[CampaignBuilder] Thiếu WaveData riêng cho màn {level}; bỏ qua scene này.");
+                    continue;
+                }
                 ConfigureCampaignScene(level, levelWaveData);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene, outputPath))

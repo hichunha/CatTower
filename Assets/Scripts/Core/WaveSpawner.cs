@@ -38,14 +38,20 @@ namespace CatDogTD
         public float CountdownRemaining { get; private set; }
         public float TimeBetweenWaves => waveCountdownSeconds > 0.5f ? waveCountdownSeconds : 10f;
         public bool IsCountingDown => isCountingDown;
-        public bool CanCallNextWave => !IsSpawning && !waitingForWaveClear && waveConfig != null && CurrentWaveIndex + 1 < waveConfig.waves.Count;
+        public bool CanCallNextWave => !IsSpawning && waveConfig != null && CurrentWaveIndex + 1 < waveConfig.waves.Count &&
+            (CurrentWaveIndex < 0 || (!waveTimerActive && waveTimerRemaining <= 0f));
 
         public event Action<int, int> OnWaveChanged;
         public event Action<bool> OnCanCallNextWaveChanged;
         public event Action<float> OnWaveCountdownChanged;
 
-        private bool waitingForWaveClear;
         private bool isCountingDown;
+        private bool waveTimerActive;
+        private bool waveCompletionHandled;
+        private float waveTimerRemaining;
+        private readonly List<SpawnGroupState> pendingCarryover = new List<SpawnGroupState>();
+        private List<SpawnGroupState> activeSpawnGroups;
+        private Coroutine activeSpawnCoroutine;
         private EnemyData[] bossRoster = System.Array.Empty<EnemyData>();
 
         private void Awake()
@@ -71,13 +77,18 @@ namespace CatDogTD
         private void LoadCampaignWaveConfig()
         {
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if (!sceneName.StartsWith("CampaignLevel", StringComparison.OrdinalIgnoreCase)) return;
+            bool isCampaignScene = sceneName.StartsWith("CampaignLevel", StringComparison.OrdinalIgnoreCase);
+            bool isStandaloneCampaignLevel = sceneName.StartsWith("Level", StringComparison.OrdinalIgnoreCase) && CampaignConfig.SelectedLevel >= 3;
+            if (!isCampaignScene && !isStandaloneCampaignLevel) return;
 
             WaveData campaignWaves = Resources.Load<WaveData>($"CampaignWaves/CampaignLevel{CampaignConfig.SelectedLevel:D2}_Waves");
             if (campaignWaves != null)
                 waveConfig = campaignWaves;
             else
-                Debug.LogWarning($"[WaveSpawner] Khong co WaveData rieng cho man {CampaignConfig.SelectedLevel}; dung WaveData trong scene.");
+            {
+                waveConfig = null;
+                Debug.LogError($"[WaveSpawner] Khong co WaveData rieng cho man {CampaignConfig.SelectedLevel}; khong dung data cua man mau.");
+            }
         }
 
         private void AutoDetectLevelFromScene()
@@ -110,12 +121,24 @@ namespace CatDogTD
                 return;
             }
 
-            if (!waitingForWaveClear || IsSpawning) return;
-
-            if (Enemy.ActiveEnemies.Count == 0)
+            if (waveTimerActive)
             {
-                waitingForWaveClear = false;
-                OnWaveCompleted();
+                waveTimerRemaining = Mathf.Max(0f, waveTimerRemaining - Time.deltaTime);
+                if (waveTimerRemaining <= 0f)
+                {
+                    waveTimerActive = false;
+                    StopCurrentWaveSpawningAndCarryOver();
+                    OnWaveTimerExpired();
+                }
+            }
+
+            // The final wave still ends only after all enemies have been defeated.
+            if (CurrentWaveIndex >= 0 && !waveTimerActive && !IsSpawning && CurrentWaveIndex == TotalWaves - 1 &&
+                waveTimerRemaining <= 0f && !waveCompletionHandled && Enemy.ActiveEnemies.Count == 0)
+            {
+                waveCompletionHandled = true;
+                if (GameManager.Instance != null)
+                    GameManager.Instance.TriggerVictory();
             }
         }
 
@@ -143,8 +166,7 @@ namespace CatDogTD
                 foreach (WaveSpawnGroup group in nextWave.groups)
                 {
                     if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
-                    PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
-                    if (groupLane == lane) return true;
+                    if (group.laneIndex == laneIndex) return true;
                 }
             }
 
@@ -152,7 +174,7 @@ namespace CatDogTD
             {
                 int bossCount = GetBossCountForLevel(CampaignConfig.SelectedLevel);
                 for (int i = 0; i < bossCount; i++)
-                    if (PathManager.Instance.GetGroundLaneFrom(-1, i) == lane)
+                    if (PathManager.Instance.GetGroundLaneFrom(-1, i) == PathManager.Instance.GetLane(laneIndex, preferFlying: false))
                         return true;
             }
 
@@ -171,7 +193,7 @@ namespace CatDogTD
 
         private void StartNextWaveInternal(bool calledEarly, int preferredLaneIndex)
         {
-            if (IsSpawning || waitingForWaveClear)
+            if (IsSpawning || !CanCallNextWave)
             {
                 Debug.Log("[WaveSpawner] Đang có đợt quái, chưa thể gọi đợt mới.");
                 return;
@@ -208,49 +230,59 @@ namespace CatDogTD
             // Set the wave state before notifying listeners. Skull buttons query
             // CanCallNextWave while handling this event and must see the wave as active.
             IsSpawning = true;
-            waitingForWaveClear = true;
+            waveTimerRemaining = GameManager.Instance != null ? GameManager.Instance.WaveDurationSeconds : 40f;
+            waveTimerActive = true;
+            waveCompletionHandled = false;
             Debug.Log($"[WaveSpawner] Bắt đầu Đợt {CurrentWaveIndex + 1}/{TotalWaves}");
             SoundManager.Instance?.PlayWaveHorn();
             OnWaveChanged?.Invoke(CurrentWaveIndex + 1, TotalWaves);
             OnCanCallNextWaveChanged?.Invoke(false);
 
-            StartCoroutine(SpawnWaveRoutine(waveConfig.waves[CurrentWaveIndex], preferredLaneIndex));
+            Coroutine routine = StartCoroutine(SpawnWaveRoutine(waveConfig.waves[CurrentWaveIndex], preferredLaneIndex));
+            if (IsSpawning)
+                activeSpawnCoroutine = routine;
         }
 
         private IEnumerator SpawnWaveRoutine(WaveEntry wave, int preferredLaneIndex)
         {
             IsSpawning = true;
-            waitingForWaveClear = true;
             CampaignLevelInfo levelInfo = CampaignConfig.GetLevelInfo(CampaignConfig.SelectedLevel);
-
-            List<WaveSpawnGroup> orderedGroups = GetGroupsWithPreferredLaneFirst(wave, preferredLaneIndex);
-            PathManager.Lane preferredLane = PathManager.Instance != null && preferredLaneIndex >= 0
-                ? PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false)
-                : null;
 
             var spawnGroups = new List<SpawnGroupState>();
             float waveStartTime = Time.time;
-            foreach (WaveSpawnGroup group in orderedGroups)
+            List<WaveSpawnGroup> configuredGroups = GetGroupsWithPreferredLaneFirst(wave, preferredLaneIndex);
+            if (configuredGroups == null) configuredGroups = new List<WaveSpawnGroup>();
+            foreach (WaveSpawnGroup group in configuredGroups)
             {
                 if (group == null || group.enemyData == null) continue;
 
-                PathManager.Lane lane = !group.enemyData.isFlying && preferredLane != null
-                    ? preferredLane
-                    : (PathManager.Instance != null
-                        ? PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying)
-                        : null);
+                PathManager.Lane lane = PathManager.Instance != null
+                    ? PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying)
+                    : null;
 
                 int scaledCount = Mathf.Max(1, Mathf.CeilToInt(group.count * levelInfo.enemyCountScale));
-                float scaledInterval = group.spawnInterval / Mathf.Max(1f, levelInfo.enemyCountScale);
+                float scaledInterval = group.spawnInterval / Mathf.Max(1f, levelInfo.enemySpawnRateScale);
                 spawnGroups.Add(new SpawnGroupState
                 {
                     Group = group,
                     Lane = lane,
                     RemainingCount = scaledCount,
                     SpawnInterval = Mathf.Max(0.1f, scaledInterval),
-                    NextSpawnTime = waveStartTime + Mathf.Max(0f, group.delayBeforeGroup)
+                    NextSpawnTime = waveStartTime + (group.enemyData.isFlying || group.laneIndex != preferredLaneIndex
+                        ? Mathf.Max(0f, group.delayBeforeGroup)
+                        : 0f)
                 });
             }
+
+            // Unspawned enemies from the previous wave join this wave's queue.
+            if (pendingCarryover.Count > 0)
+            {
+                foreach (SpawnGroupState carryover in pendingCarryover)
+                    carryover.NextSpawnTime = waveStartTime;
+                spawnGroups.InsertRange(0, pendingCarryover);
+                pendingCarryover.Clear();
+            }
+            activeSpawnGroups = spawnGroups;
 
             EnemyData lastSpawnedType = null;
             float nextWaveSpawnTime = waveStartTime;
@@ -306,9 +338,7 @@ namespace CatDogTD
                 for (int i = 0; i < bosses.Count; i++)
                 {
                     PathManager.Lane bossLane = PathManager.Instance != null
-                        ? (preferredLaneIndex >= 0
-                            ? PathManager.Instance.GetGroundLaneFrom(preferredLaneIndex, i)
-                            : PathManager.Instance.GetLane(i, preferFlying: false))
+                        ? PathManager.Instance.GetGroundLaneFrom(preferredLaneIndex, i)
                         : null;
                     Debug.Log($"[WaveSpawner] Gọi boss: {bosses[i].enemyName} ({i + 1}/{bosses.Count})");
                     SpawnSingleEnemy(bosses[i], bossLane, levelInfo.bossHpMultiplier);
@@ -317,36 +347,51 @@ namespace CatDogTD
             }
 
             IsSpawning = false;
+            activeSpawnGroups = null;
+            activeSpawnCoroutine = null;
+            if (!waveTimerActive && waveTimerRemaining <= 0f)
+                OnWaveTimerExpired();
+        }
+
+        private void StopCurrentWaveSpawningAndCarryOver()
+        {
+            // The final wave has no following wave to receive its remaining enemies.
+            if (CurrentWaveIndex < 0 || CurrentWaveIndex >= TotalWaves - 1 || !IsSpawning)
+                return;
+
+            if (activeSpawnGroups != null)
+            {
+                foreach (SpawnGroupState state in activeSpawnGroups)
+                {
+                    if (state.RemainingCount > 0)
+                        pendingCarryover.Add(state);
+                }
+            }
+
+            if (activeSpawnCoroutine != null)
+                StopCoroutine(activeSpawnCoroutine);
+
+            activeSpawnCoroutine = null;
+            activeSpawnGroups = null;
+            IsSpawning = false;
+            Debug.Log($"[WaveSpawner] Hết giờ wave {CurrentWaveIndex + 1}; chuyển {pendingCarryover.Sum(state => state.RemainingCount)} quái chưa spawn sang wave kế tiếp.");
         }
 
         private List<WaveSpawnGroup> GetGroupsWithPreferredLaneFirst(WaveEntry wave, int preferredLaneIndex)
         {
             var ordered = new List<WaveSpawnGroup>();
             if (wave == null || wave.groups == null) return ordered;
-            if (preferredLaneIndex < 0 || PathManager.Instance == null)
+            if (preferredLaneIndex < 0)
             {
                 ordered.AddRange(wave.groups);
                 return ordered;
             }
 
-            PathManager.Lane preferredLane = PathManager.Instance.GetLane(preferredLaneIndex, preferFlying: false);
             foreach (WaveSpawnGroup group in wave.groups)
             {
-                if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
-                PathManager.Lane groupLane = PathManager.Instance.GetLane(group.laneIndex, group.enemyData.isFlying);
-                if (groupLane == preferredLane)
+                if (group != null && group.enemyData != null && !group.enemyData.isFlying &&
+                    group.laneIndex == preferredLaneIndex)
                     ordered.Add(group);
-            }
-
-            // A tapped skull routes the mixed ground wave through that lane; flying groups keep their air lane.
-            if (ordered.Count == 0)
-            {
-                foreach (WaveSpawnGroup group in wave.groups)
-                {
-                    if (group == null || group.enemyData == null || group.enemyData.isFlying) continue;
-                    ordered.Add(group);
-                    break;
-                }
             }
 
             foreach (WaveSpawnGroup group in wave.groups)
@@ -416,9 +461,9 @@ namespace CatDogTD
             enemy.Initialize(data, lane, hpMultiplier * campaignScale);
         }
 
-        private void OnWaveCompleted()
+        private void OnWaveTimerExpired()
         {
-            if (waveConfig == null) return;
+            if (waveConfig == null || IsSpawning || CurrentWaveIndex < 0) return;
 
             WaveEntry finishedWave = waveConfig.waves[CurrentWaveIndex];
             if (GameManager.Instance != null && finishedWave.bonusGoldOnClear > 0)
@@ -428,20 +473,16 @@ namespace CatDogTD
 
             if (CurrentWaveIndex + 1 >= waveConfig.waves.Count)
             {
-                if (GameManager.Instance != null)
+                // Keep the last wave active until its enemies are defeated.
+                if (!IsSpawning && Enemy.ActiveEnemies.Count == 0 && GameManager.Instance != null)
                 {
+                    waveCompletionHandled = true;
                     GameManager.Instance.TriggerVictory();
                 }
             }
-            else
+            else if (!IsSpawning)
             {
                 OnCanCallNextWaveChanged?.Invoke(true);
-                if (enableAutoWaveCountdown)
-                {
-                    CountdownRemaining = TimeBetweenWaves;
-                    isCountingDown = true;
-                    OnWaveCountdownChanged?.Invoke(CountdownRemaining);
-                }
             }
         }
     }

@@ -32,6 +32,8 @@ namespace CatDogTD
         public Projectile enemyProjectilePrefab;
         public bool showProjectileWhenAttackingBlocker;
         public bool randomizeMeleeAttackAnimation;
+        [Tooltip("Projectile origin in unscaled sprite-local units; mirrored when the enemy flips.")]
+        public Vector2 projectileSpawnOffset;
 
         [Header("Visuals & SVG Animation")]
         public Sprite defaultSprite;
